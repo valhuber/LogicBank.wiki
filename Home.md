@@ -57,8 +57,6 @@ familiar tools and procedures.
 
 ## Architecture
 
-<figure><img src="../blob/master/images/architecture.png" width="800"></figure>
-<figure><img src="../blob/main/images/architecture.png" width="800"></figure>
 <figure><img src="../raw/master/images/architecture.png" width="800"></figure>
 
  1. **Declare** logic as rules and Python (see example below).
