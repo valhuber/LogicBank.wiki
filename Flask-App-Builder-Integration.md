@@ -1,6 +1,6 @@
 ## Update app module
 
-Alter your [`nw_app/app/__init__.py`](../blob/master/nw_app/app/__init__.py):
+Alter your [`nw/basic_web_app/app/__init__.py`](../blob/master/nw/basic_web_app/app/__init__.py):
 ```
 appbuilder = AppBuilder(app, db.session)
 
