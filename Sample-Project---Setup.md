@@ -1,10 +1,10 @@
-This project is a complement to [logic-bank](https://github.com/valhuber/logic-bank),
+This project is a complement to [logicbank](https://github.com/valhuber/logicbank),
 which explains the concepts of rules, as well being used for 
 development of `logicbank`.
 
 Here we focus on the practicalities of installation and configuration,
 with 2 (unrelated) samples:
-* `nw` (same as in [logicbank](https://github.com/valhuber/logic-bank))
+* `nw` (same as in [logicbank](https://github.com/valhuber/logicbank))
 * `banking`
 
 This page shows the common install / configure tasks common to both.
@@ -13,7 +13,7 @@ which is optional but recommended since it makes it really
 easy to explore your database.
 
 
-## Installing `logicbank-examples`
+## Installing `logicbankexamples`
 You can install this pre-configured example
 as described below.
 
@@ -38,8 +38,8 @@ Issues?  [Try here](https://github.com/valhuber/fab-quick-start/wiki/Mac-Python-
 Using your IDE or command line: 
 ```
 # fork https://github.com/valhuber/logicbank-examples.git -> yourname
-git clone https://github.com/yourname/logicbank-examples.git
-cd logicbank-examples
+git clone https://github.com/yourname/logicbankexamples.git
+cd logicbankexamples
 virtualenv venv
 source venv/bin/activate
 (venv)$ pip install -r requirements.txt
@@ -78,7 +78,7 @@ virtualenv venv
 # windows .env\Scripts\activate
 source venv/bin/activate
 
-(venv)$ pip install -i https://test.pypi.org/simple/ logic-bank
+(venv)$ pip install -i https://test.pypi.org/simple/ logicbank
 (venv)$ pip install SQLAlchemy
 (venv)$ pip install sqlacodegen
 
@@ -89,7 +89,7 @@ source venv/bin/activate
 ```
 
 #### Creating a New Project
-We'll recreate the `logicbank-examples`.
+We'll recreate the `logicbankexamples`.
 We'll follow the same structure to make things definite,
 so you can compare.
 Of course, use whatever structure you like,
@@ -144,7 +144,7 @@ as shown in the diagrams below.
 
 ##### Declare rules using Python
 Logic is declared as spreadsheet-like rules as shown below
-from  [`nw/nw_logic/nw_rules_bank.py`](nw/nw_logic/nw_rules_bank.py),
+from  [`nw/nw_logic/nw_rules_bank.py`](nw/logic/rules_bank.py),
 which implements the *check credit* requirement:
 ```python
 def activate_basic_check_credit_rules():
@@ -174,14 +174,12 @@ It activates the rules using this import:
 from nw.nw_logic import session  # opens db, activates logic listener <--
 ```
  
-This executes [`nw/nw_logic/__init__.py`](nw/nw_logic/__init__.py),
+This executes [`nw/logic/__init__.py`](nw/logic/__init__.py),
 which sets up the rule engine:
 ```python
 by_rules = True  # True => use rules, False => use hand code (for comparison)
 if by_rules:
-    rule_bank_setup.setup(session, engine)     # setup rules engine
-    activate_basic_check_credit_rules()        # loads rules above
-    rule_bank_setup.validate(session, engine)  # checks for cycles, etc
+    LogicBank.activate(session=session, activator=declare_logic)
 else:
     # ... conventional after_flush listeners (to see rules/code contrast)
 ```
@@ -218,7 +216,7 @@ You should see a structure as shown in the screen shot in the next section.
 We now have a well-formed empty project.  We now need to acquire and __configure a database__, set up SQLAlchemy ORM __`models.py`__, and define our pages with __`views.py`__.
 
 #### 2 - Configure Database
-Update your `nw-app/config.py` file to denote this database name (illustrated below).
+Update your `nw/basic_web_app/config.py` file to denote this database name (illustrated below).
 Your project will look something like this:
 
 <figure><img src="images/nw/nw-setup.png" width="700"><figcaption>Project Structure</figcaption></figure>
