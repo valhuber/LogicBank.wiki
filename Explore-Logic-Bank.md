@@ -49,7 +49,7 @@ Using [this reference](https://packaging.python.org/tutorials/packaging-projects
 
 Acquire the setup software (initial, 1-time setup):
 ```
-cd python-rules
+cd LogicBank
 deactivate
 python setup.py install
 python3 -m pip install --user --upgrade twine
