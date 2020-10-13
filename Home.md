@@ -63,6 +63,8 @@ raw/master (as before)
 blob/main
 <figure><img src="../blob/main/images/architecture.png" width="800"></figure>
 
+images (readme)
+<figure><img src="images/architecture.png" width="800"></figure>
 
 
  1. **Declare** logic as rules and Python (see example below).
