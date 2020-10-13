@@ -56,6 +56,8 @@ to be edited, source-controlled and debugged using
 familiar tools and procedures.
 
 ## Architecture
+../images/
+<figure><img src="../images/architecture.png" width="800"></figure>
 
 raw/master (as before)
 <figure><img src="../raw/master/images/architecture.png" width="800"></figure>
