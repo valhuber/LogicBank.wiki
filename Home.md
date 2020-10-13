@@ -56,21 +56,7 @@ to be edited, source-controlled and debugged using
 familiar tools and procedures.
 
 ## Architecture
-..raw/main/images/
 <figure><img src="../raw/main/images/architecture.png" width="800"></figure>
-
-../images/
-<figure><img src="../images/architecture.png" width="800"></figure>
-
-raw/master (as before)
-<figure><img src="../raw/master/images/architecture.png" width="800"></figure>
-
-blob/main
-<figure><img src="../blob/main/images/architecture.png" width="800"></figure>
-
-images (readme)
-<figure><img src="images/architecture.png" width="800"></figure>
-
 
  1. **Declare** logic as rules and Python (see example below).
 
@@ -218,7 +204,7 @@ common logic execution patterns, described in the following sections.
    
 #### Example: Add Order - Multi-Table Adjustment, Chaining
 
-<figure><img src="../raw/master/images/check-credit.png" width="500"><figcaption>
+<figure><img src="../raw/main/images/check-credit.png" width="500"><figcaption>
 
 The <b>Add Order</b> example illustrates chaining as OrderDetails are added:
 </figcaption></figure>
@@ -301,7 +287,7 @@ Logic Phase:		FLUSH   (sqlalchemy flush processing       	 - 2020-10-05 20:23:26
 
 #### Example: Ship Order - Pruning, Adjustment and Cascade
 
-<figure><img src="../raw/master/images/ship-order.png" width="500"></figure>  
+<figure><img src="../raw/main/images/ship-order.png" width="500"></figure>  
   <br/>
 The `upd_order_shipped` example illustrates pruning and adjustment:
 If `DueDate` is altered, nothing is dependent on that,
@@ -387,7 +373,7 @@ _their_ interpretation of working software.
 The [fab-quick-start](https://github.com/valhuber/fab-quick-start/wiki)
 project enables you to build a basic web app in minutes.
 
-<figure><img src="../raw/master/images/fab.png" width="800"></figure>
+<figure><img src="../raw/main/images/fab.png" width="800"></figure>
 
 This project has already generated such an app, which you can run like this
 once you've finished the Installation process:
