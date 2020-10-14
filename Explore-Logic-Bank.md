@@ -68,7 +68,7 @@ python3 -m twine upload --repository testpypi dist/*
 ```
 User is `__token__`, pwd is **Saved API Key** (from above).
 
-This should upload to the [Pypi site](https://test.pypi.org/project/FAB-Quickstart/)
+This should upload to the [test Pypi site](https://test.pypi.org/project/logicbank/)
 
 To **re-upload:**
 1. Delete the `dist` folder (and `build`, and `.egg`)
