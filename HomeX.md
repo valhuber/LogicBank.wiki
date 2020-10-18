@@ -14,7 +14,8 @@ There are ORM frameworks such as SQLAlchemy that simplify database access, but t
 
 #### But the Cocktail Napkin Spec is Clear
 
-It's easy to dismiss this business friction -- "domain-specific logic requires domain-specific code".  But what's hard to dismiss is that we can state specifications that are clear and concise. 
+It's easy to dismiss this business friction -- "domain-specific logic requires domain-specific code".
+But what's hard to dismiss is that we can state specifications that are clear, concise and complete. 
 
 Consider this specification of the _check credit_ requirement, typical of so many transactions - we roll up some values and apply some constraints:
 
@@ -61,12 +62,12 @@ What: Declare Logic as Spreadsheet-like Rules
 ---------------------------------------------
 
 To illustrate, we'll use the _check credit_ example above.
-
-<figure><img src="../raw/main/images/example.png" width="800"></figure>
-
 #### Declare Rules using Python
 
 Logic is declared as spreadsheet-like rules as shown below (lines 34-48) from [`this example`](https://github.com/valhuber/Logic-Bank/blob/master/nw/logic/rules_bank.py), which implements the _check credit_ requirement (the balance - a rollup of unshipped order totals - cannot exceed the credit limit).  This is _exactly our cocktail napkin spec,_ expressed in Python (here shown in PyCharm, a Python IDE):
+
+<figure><img src="../raw/main/images/example.png" width="800"></figure>
+
 
 To activate the rules (`declare_logic` is the function shown in the screen above):
 ```python
