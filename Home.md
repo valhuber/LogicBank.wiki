@@ -117,6 +117,7 @@ The diagram illustrates chaining as each OrderDetail is inserted:
     
 5.  And the Credit Limit constraint (line 34) is checked (exceptions are raised if constraints are violated, and the transaction is rolled back)
     
+Check out more examples - see the menu at right.
 
 Technology Evaluation
 ---------------------
