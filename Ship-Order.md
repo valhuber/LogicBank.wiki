@@ -16,6 +16,8 @@ changes.  See the first rule, below.
 
 ## Logic Definition: Ship Order - Pruning, Adjustment and Cascade
 ### Requirements
+It's aways a good idea map our rules (_what_) to requirements (_why_).
+
 #### Reduce Customer Balance
 The customer balance rule, previously defined for **Add Order**,
 is re-used and ensures the balance is reduced when the shipped date is set:
@@ -26,10 +28,7 @@ Rule.sum(derive=Customer.Balance, as_sum_of=Order.AmountTotal,
 
 #### Reduce Product Units In Stock
 In addition, we want to reduce the UnitsInStock value.  We require
-3 more rules, shown below.
-
-### Rules
-Note these 3 rules in [`our rules_bank`:](https://github.com/valhuber/Logic-Bank/blob/master/nw/logic/rules_bank.py)
+3 more rules in [`our rules_bank`:](https://github.com/valhuber/Logic-Bank/blob/master/nw/logic/rules_bank.py)
 ```python
     Rule.formula(derive=OrderDetail.ShippedDate, as_expression=lambda row: row.OrderHeader.ShippedDate)
     
