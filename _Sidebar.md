@@ -12,6 +12,10 @@ User Project Operations
 
 > [Manual Code Comparison](by-code)
 
+Examples
+
+> [Ship Order](Ship-Order)
+
 > [Banking](Sample-Project---Banking)
 
 Logic Bank Internals
