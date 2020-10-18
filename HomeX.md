@@ -5,7 +5,6 @@ Logic Bank is a Python package for SQLAlchemy ORM that automates transaction log
 *   **Rules - 40X** more concise than legacy code, using a spreadsheet-like paradigm, and
 *   **Python - control and extensibility,** using standard tools and techniques
 
-  
 
 ### Background: Transaction Logic is Slow and Error Prone
 
@@ -19,7 +18,7 @@ It's easy to dismiss this business friction -- "domain-specific logic requires d
 
 Consider this specification of the _check credit_ requirement, typical of so many transactions - we roll up some values and apply some constraints:
 
-![](/storage/temp/14063682-cocktail-rules.png)
+<figure><img src="../raw/main/images/overview/cocktail-rules.png" width="800"></figure>
 
 Our cocktail napkin spec is really nothing more than a set of spreadsheet-like rules that govern how to derive and constrain our data.  And by conceiving of the rules as associated with the _data_ (instead of a UI button), we address all of these Use Cases:
 
@@ -30,7 +29,10 @@ Our cocktail napkin spec is really nothing more than a set of spreadsheet-like r
 *   re-assign an Order Detail to a different Product, with a different quantity
 *   add/delete Order Detail
 
-The legacy implementation of this spec turns our 5 simple, transparent rules into over 200 lines of code ([view them here](https://github.com/valhuber/LogicBank/tree/main/nw/logic/legacy)):
+The legacy implementation of this spec turns our 5 simple, transparent rules into over 200 lines of code
+([view them here](https://github.com/valhuber/LogicBank/tree/main/nw/logic/legacy)):
+
+<figure><img src="../raw/main/images/overview/rules-vs-code.png" width="800"></figure>
 
 And that's the problem Logic Bank is trying to solve: _let's make these rules executable._
 
@@ -60,22 +62,23 @@ What: Declare Logic as Spreadsheet-like Rules
 
 To illustrate, we'll use the _check credit_ example above.
 
-#### [](https://github.com/valhuber/Logic-Bank/wiki#declare-rules-using-python)Declare Rules using Python
+<figure><img src="../raw/main/images/example.png" width="800"></figure>
+
+#### Declare Rules using Python
 
 Logic is declared as spreadsheet-like rules as shown below (lines 34-48) from [`this example`](https://github.com/valhuber/Logic-Bank/blob/master/nw/logic/rules_bank.py), which implements the _check credit_ requirement (the balance - a rollup of unshipped order totals - cannot exceed the credit limit).  This is _exactly our cocktail napkin spec,_ expressed in Python (here shown in PyCharm, a Python IDE):
 
 To activate the rules (`declare_logic` is the function shown in the screen above):
-
+```python
 LogicBank.activate(session=session, activator=`declare_logic`)
-
-#### [](https://github.com/valhuber/Logic-Bank/wiki#logic-execution-watch-react-chain)
+```
 
 Observe these are not simple single-field validations - they address complex multi-field, multi-table logic.
 
-  
-
-[](https://github.com/valhuber/Logic-Bank/wiki#architecture)How: Logic Bank Execution
+How: Logic Bank Execution
 -------------------------------------------------------------------------------------
+
+<figure><img src="../raw/main/images/architecture.png" width="800"></figure>
 
 Logic Bank operates as a plugin to SQLAlchemy:  
 
@@ -96,7 +99,10 @@ Logic  expressed in Logic Bank does not apply to updates _outside_ SQLAlchemy, 
 
 #### Logic Execution: Watch, React, Chain
 
-Let's see how.  Consider inserting the OrderDetails for an order: roll up to AmountTotal / Balance and _check credit:_
+Let's see how.  Consider inserting the OrderDetails for an order: roll up to AmountTotal / Balance and _check credit:
+
+<figure><img src="../raw/main/images/check-credit.png" width="800"></figure>
+
 
 The diagram illustrates chaining as each OrderDetail is inserted:
 
@@ -174,8 +180,6 @@ The screenshot above (see heading - "Declare Rules Using Python") includes a rul
 Scalability: Automatic Pruning and Optimization
 -----------------------------------------------
 
-##### [](https://github.com/valhuber/Logic-Bank/wiki#multi-table-logic)
-
 We typically think of scalability in terms of clustering.  And containers like Flask support that.
 
 But all the clustering in the world cannot cover inefficient database access.
@@ -184,7 +188,7 @@ Let’s face it, many automation initiatives have failed to provide effective au
 
 However, Logic Bank is specifically designed to address this.  Let’s see how.
 
-#### [](https://github.com/valhuber/Logic-Bank/wiki#optimizations-adjustment-vs-nested-sum-queries)Optimizations: Adjustment (vs. nested `sum` queries)
+#### Optimizations: Adjustment (vs. nested `sum` queries)
 
 The `Customer.Balance` sum rule (line 37) "watches" changes to `Order.AmountTotal` - _a different table._  So, the "react" logic has to perform a _multi-table transaction,_ which brings our performance issue to bear.
 
@@ -214,7 +218,7 @@ The "Declare Rules" screenshot shows that rules are defined in Python.  You can
 
 Python has recently been extended with type support, enabling your IDE to provide code completion, and spot many errors.  Logic Bank uses this type support (see line 26).
 
-#### Debugging: Standard Debugger, Logic Logging[](https://github.com/valhuber/Logic-Bank/wiki#logic-logging)
+#### Debugging: Standard Debugger, Logic Logging
 
 The "Declare Rules" screenshot also illustrates that you can stop in your rule logic (the red dot on line 29), and use your IDE (here, PyCharm) to see variables, step through execution, etc.
 
@@ -223,14 +227,14 @@ In addition, Logic Bank logs all rules that fire, to aid in debugging.  If we r
 *   Each line represents a rule execution, showing row state (old/new values), and the _{reason}_ that caused the update (e.g., client, sum adjustment)
 *   Log indention shows multi-table chaining
 
-#### [](https://github.com/valhuber/Logic-Bank/wiki#example-ship-order---pruning-adjustment-and-cascade)
+<figure><img src="../raw/main/images/overview/log.png" width="800"></figure>
 
-[](https://github.com/valhuber/Logic-Bank/wiki#an-agile-perspective)An Agile Perspective
+An Agile Perspective
 ----------------------------------------------------------------------------------------
 
 The core tenant of agile is working software, driving collaboration, for rapid iterations. Here's how Logic Bank can help.
 
-#### [](https://github.com/valhuber/Logic-Bank/wiki#working-software-now)Working Software _Now_
+#### Working Software _Now_
 
 The examples above illustrate how just a few rules can replace pages of code.
 
@@ -240,9 +244,9 @@ Certainly business users are more easily able to read rules than code. But let's
 
 Business users relate best to actual working screens - _their_ interpretation of working software. The [fab-quick-start](https://github.com/valhuber/fab-quick-start/wiki) project enables you to build a basic web app in minutes, like this:
 
-  
+<figure><img src="../raw/main/images/fab.png" width="800"></figure>  
 
-#### [](https://github.com/valhuber/Logic-Bank/wiki#iteration)Iteration Cycles: Automatic Logic Ordering
+#### Iteration Cycles: Automatic Logic Ordering
 
 Rules are _self-ordering_ -  they automatically recognize their interdependencies, and order their execution and database access (pruning, adjustments etc) accordingly. This means:
 
@@ -278,9 +282,6 @@ In far too many web apps, legacy logic is placed in the buttons (controllers). �
 
 Logic Bank encourages logic to be centralized in SQLAlchemy, automatically partitioning it from web apps.
 
-  
-
-[](https://github.com/valhuber/Logic-Bank/wiki#background-note-db-always-refreshed)
 -----------------------------------------------------------------------------------
 
 Summary: a Great Reason to Try Python
