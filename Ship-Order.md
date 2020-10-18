@@ -1,21 +1,5 @@
-
-
-Here is a good example of extensibility - `activate_basic_check_credit_rules` also includes:
-```python
-    def congratulate_sales_rep(row: Order, old_row: Order, logic_row: LogicRow):
-        if logic_row.ins_upd_dlt == "ins" or True:  # logic engine fills parents for insert
-            sales_rep = row.SalesRep  # type : Employee
-            if sales_rep is None:
-                logic_row.log("no salesrep for this order")
-            else:
-                logic_row.log(f'Hi, {sales_rep.Manager.FirstName}, congratulate {sales_rep.FirstName} on their new order')
-
-    Rule.commit_row_event(on_class=Order, calling=congratulate_sales_rep)
-
-```
- 
-And finally, we add 3 more rules to manage UnitsInStock:
-* _when orders are shipped, reduce the UnitsInStock for the ordered items_
+### Logic Definition: Ship Order - Pruning, Adjustment and Cascade
+Note these 3 rules in [`this example`](https://github.com/valhuber/Logic-Bank/blob/master/nw/logic/rules_bank.py)
 ```python
     Rule.formula(derive=OrderDetail.ShippedDate, as_expression=lambda row: row.OrderHeader.ShippedDate)
     
@@ -24,7 +8,7 @@ And finally, we add 3 more rules to manage UnitsInStock:
     Rule.formula(derive=Product.UnitsInStock, calling=units_in_stock)
 ```
 
-#### Example: Ship Order - Pruning, Adjustment and Cascade
+#### Logic Execution: Ship Order - Pruning, Adjustment and Cascade
 
 <figure><img src="../raw/main/images/ship-order.png" width="500"></figure>  
   <br/>
