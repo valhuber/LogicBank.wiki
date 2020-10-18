@@ -1,5 +1,21 @@
-### Logic Definition: Ship Order - Pruning, Adjustment and Cascade
-Note these 3 rules in [`this example`](https://github.com/valhuber/Logic-Bank/blob/master/nw/logic/rules_bank.py)
+## Background: Multi-table Logic
+In the Place Order example, we saw several examples of multi-table logic:
+* **Adjustment** - child changes cause a 1-row adjustment to the parent
+(e.g, adjust customer balance)
+* **Copy** - child rows copy parent data (e.g., OrderDetail.UnitPrice)
+
+#### Cascade (vs. copy)
+The **copy** rule does _not_ propagate parent changes to child rows.
+And for Product UnitPrice, that's exactly what we want:
+Monday's orders should _not_ reflect Tuesday price changes.
+
+In some cases, we _do_ want parent changes to cascade to
+child rows.  Instead of using a _copy_, we merely reference the
+parent attribute. The logic engine will automatically propagate
+changes.  See the first rule, below.
+
+## Logic Definition: Ship Order - Pruning, Adjustment and Cascade
+Note these 3 rules in [`this example`:](https://github.com/valhuber/Logic-Bank/blob/master/nw/logic/rules_bank.py)
 ```python
     Rule.formula(derive=OrderDetail.ShippedDate, as_expression=lambda row: row.OrderHeader.ShippedDate)
     
@@ -8,7 +24,7 @@ Note these 3 rules in [`this example`](https://github.com/valhuber/Logic-Bank/bl
     Rule.formula(derive=Product.UnitsInStock, calling=units_in_stock)
 ```
 
-#### Logic Execution: Ship Order - Pruning, Adjustment and Cascade
+## Logic Execution: Ship Order - Pruning, Adjustment and Cascade
 
 <figure><img src="../raw/main/images/ship-order.png" width="500"></figure>  
   <br/>
