@@ -15,7 +15,21 @@ parent attribute. The logic engine will automatically propagate
 changes.  See the first rule, below.
 
 ## Logic Definition: Ship Order - Pruning, Adjustment and Cascade
-Note these 3 rules in [`this example`:](https://github.com/valhuber/Logic-Bank/blob/master/nw/logic/rules_bank.py)
+### Requirements
+#### Reduce Customer Balance
+The customer balance rule, previously defined for **Add Order**,
+is re-used and ensures the balance is reduced when the shipped date is set:
+```python
+Rule.sum(derive=Customer.Balance, as_sum_of=Order.AmountTotal,
+             where=lambda row: row.ShippedDate is None)  # *not* a sql select sum...
+```
+
+#### Reduce Product Units In Stock
+In addition, we want to reduce the UnitsInStock value.  We require
+3 more rules, shown below.
+
+### Rules
+Note these 3 rules in [`our rules_bank`:](https://github.com/valhuber/Logic-Bank/blob/master/nw/logic/rules_bank.py)
 ```python
     Rule.formula(derive=OrderDetail.ShippedDate, as_expression=lambda row: row.OrderHeader.ShippedDate)
     
