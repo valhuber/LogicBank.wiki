@@ -1,424 +1,297 @@
-Use Logic Bank to govern SQLAlchemy
-update transaction logic - multi-table derivations, constraints,
-and actions such as sending mail or messages. Logic consists of:
+### Abstract
 
-* **Rules - 40X** more concise
-using a spreadsheet-like paradigm, and
+Logic Bank is a Python package for SQLAlchemy ORM that automates transaction logic - complex multi-table derivations, constraints, and actions such as sending mail or messages. Logic consists of:
 
-* **Python - control and extensibility,**
-using standard functions and event handlers
+*   **Rules - 40X** more concise than legacy code, using a spreadsheet-like paradigm, and
+*   **Python - control and extensibility,** using standard tools and techniques
 
 
-Features
---------
+### Background: Transaction Logic is Slow and Error Prone
 
-Logic Bank is:
+If you've ever written a web app on top of a database, you know how much work it is.  About half the effort is in the UI, and about half in backend transaction logic - complex multi-table derivations, constraints, and actions such as sending mail or messages.
 
-- **Extensible:** logic consists of rules (see below), plus standard Python code
+There are ORM frameworks such as SQLAlchemy that simplify database access, but the domain logic itself remains domain-specific code.  You might code it in triggers and stored procedures, in SQLAlchemy events, or in UI controllers.  However you do it, such legacy approaches are slow to build and change, tedious, and error-prone -- business friction.
 
-- **Multi-table:** rules like `sum` automate multi-table transactions
+#### But the Cocktail Napkin Spec is Clear
 
-- **Scalable:** rules are automatically pruned and optimized; for example, sums are processed as *1 row adjustment updates,* rather than expensive SQL aggregate queries
+It's easy to dismiss this business friction -- "domain-specific logic requires domain-specific code".
+But what's hard to dismiss is that we can state specifications that are clear, concise and complete. 
 
-- **Manageable:** develop and debug your rules in IDEs, manage it in SCS systems (such as `git`) using existing procedures
+Consider this specification of the _check credit_ requirement, typical of so many transactions - we roll up some values and apply some constraints:
+
+<figure><img src="../raw/main/images/overview/cocktail-rules.png" width="800"></figure>
+
+Our cocktail napkin spec is really nothing more than a set of spreadsheet-like rules that govern how to derive and constrain our data.  And by conceiving of the rules as associated with the _data_ (instead of a UI button), we address all of these Use Cases:
+
+*   add order
+*   ship / unship order
+*   delete order
+*   assign order to different customer
+*   re-assign an Order Detail to a different Product, with a different quantity
+*   add/delete Order Detail
+
+The legacy implementation of this spec turns our 5 simple, transparent rules into over 200 lines of code
+([view them here](https://github.com/valhuber/LogicBank/tree/main/nw/logic/legacy)):
+
+<figure><img src="../raw/main/images/overview/rules-vs-code.png" width="800"></figure>
+
+And that's the problem Logic Bank is trying to solve: _let's make these rules executable._
+
+#### Logic Bank: The Executable Cocktail Napkin
+
+We're introducing Logic Bank, an open source Python package that automates a shocking amount of this tedium, and goes far beyond the usual CRUD-in-a-box approach offered by other solutions.
+
+Using Logic Bank, you can create -- and customize -- a full-blown back end on top of your database in (literally) a minute, and declare advanced back-end behavior using reactive spreadsheet-like rules.  You can even build a basic web app in literally minutes.  And your logic-aware database access layer is the perfect foundation for creating APIs and custom UIs.
+
+The level of agility offered by this approach is, we believe, unparalleled, with sufficient potential to influence your choice of technology stack.
+
+Why? Meaningful Reduction in Time to Market, Cost
+-------------------------------------------------
+
+Since transaction logic is nearly half of most database systems, and rules automate over **95% of the logic 40X more concisely,** Logic Bank can return remarkable savings in time and cost.  
+
+These are substantial claims.  Let's put them to the test.  First, let's see _what_ you do to use Logic Bank, and _how_ Logic Bank executes your logic.  Then, let's ask:
+
+*   **Does it deliver** - is the 40X real?
+*   **Are There Automation Issues -** many automation technologies have not met real world requirements for:
+    *   **Extensibility -** how do I address logic not automated with rules?
+    *   **Scalability -** does automation reduce performance?
+    *   **Manageability -** how do I debug and source-control logic?
+
+What: Declare Logic as Spreadsheet-like Rules
+---------------------------------------------
+
+To illustrate, we'll use the _check credit_ example above.
+#### Declare Rules using Python
+
+Logic is declared as spreadsheet-like rules as shown below (lines 34-48) from [`this example`](https://github.com/valhuber/Logic-Bank/blob/master/nw/logic/rules_bank.py), which implements the _check credit_ requirement (the balance - a rollup of unshipped order totals - cannot exceed the credit limit).  This is _exactly our cocktail napkin spec,_ expressed in Python (here shown in PyCharm, a Python IDE):
+
+<figure><img src="../raw/main/images/example.png" width="800"></figure>
 
 
-Logic Bank can return meaningful savings in time and cost
-for your database oriented projects, as described below.
+To activate the rules (`declare_logic` is the function shown in the screen above):
+```python
+LogicBank.activate(session=session, activator=`declare_logic`)
+```
 
+Observe these are not simple single-field validations - they address complex multi-field, multi-table logic.
 
-# The Business Case for Logic Bank 
-#### Transaction Logic: half the system
-For most transaction-oriented database applications, backend database logic
-is a substantial portion of the effort.
-It includes _multi-table_ derivation and constraint logic,
-and actions such as sending mail or messages.
+How: Logic Bank Execution
+-------------------------------------------------------------------------------------
 
-Such backend logic is typically coded in `before_flush` events,
-database triggers, and/or stored procedures.
-The prevailing assumption is that such *domain-specific logic must surely be 
-domain-specific code.*  
-
-#### Problem: Code-intensive - time-consuming, error prone
-The problem is that this is a lot of code.  Often nearly half the
-effort for a transactional database-oriented systems,
-it is time-consuming, complex and error-prone.
-
-#### Solution: Rules - 40X more concise, extensible, manageable
-
-Now there is an alternative.  The first 5 rules shown below represent the same logic
-as [this hand-coded legacy approach](by-code).
-
-Logic consists of rules _and_ Python:
-rules are expressed in Python, and can invoke Python.
-This provides extensibility, and enables your logic
-to be edited, source-controlled and debugged using
-familiar tools and procedures.
-
-## Architecture
 <figure><img src="../raw/main/images/architecture.png" width="800"></figure>
 
- 1. **Declare** logic as rules and Python (see example below).
+Logic Bank operates as a plugin to SQLAlchemy:  
 
- 2. Your application makes calls on `sqlalchemy` for inserts, updates and deletes.
-
-    - By bundling transaction logic into SQLAlchemy data access, your logic
-  is automatically shared, whether for hand-written code (Flask apps, APIs)
-  or via generators such as Flask AppBuilder.
-
- 3. The **logic_bank** logic engine handles SQLAlchemy `before_flush` events on
-`Mapped Tables`
-
- 4. The logic engine operates much like a spreadsheet:
-**watch** for changes at the attribute level,
-**react** by running rules that referenced changed attributes,
-which can **chain** to still other attributes that refer to
-_those_ changes.  Note these might be in different tables,
-providing automation for _multi-table logic_.
-
-Logic does not apply to updates outside SQLAlchemy,
-or to SQLAlchemy batch updates or unmapped sql updates.
-
-## Declaring Logic as Spreadsheet-like Rules
-To illustrate, let's use an adaption
-of the Northwind database,
-with a few rollup columns added.
-For those not familiar, this is basically
-Customers, Orders, OrderDetails and Products,
-as shown in the diagrams below.
-
-##### Declare rules using Python
-Logic is declared as spreadsheet-like rules as shown below
-from  [`nw/logic/rules_bank.py`](../blob/master/nw/logic/rules_bank.py),
-which implements the *check credit* requirement:
-```python
-def activate_basic_check_credit_rules():
-    """
-    Issues function calls to activate check credit rules, below.
-        These rules are executed not now, but on commits
-        Order is irrelevant - determined by system based on dependency analysis
-        Their inclusion in classes is for doc / convenience, no semantics
-
-    These rules apply to all transactions (automatic re-use), eg.
-    * place order
-    * change Order Detail product, quantity
-    * add/delete Order Detail
-    * ship / unship order
-    * delete order
-    * move order to new customer, etc
-    """
-
-    def units_in_stock(row: Product, old_row: Product, logic_row: LogicRow):
-        result = row.UnitsInStock - (row.UnitsShipped - old_row.UnitsShipped)
-        return result
-
-    Rule.constraint(validate=Customer,
-                    as_condition=lambda row: row.Balance <= row.CreditLimit,
-                    error_msg="balance ({row.Balance}) exceeds credit ({row.CreditLimit})")
-    Rule.sum(derive=Customer.Balance, as_sum_of=Order.AmountTotal,
-             where=lambda row: row.ShippedDate is None)  # *not* a sql select sum...
-
-    Rule.sum(derive=Order.AmountTotal, as_sum_of=OrderDetail.Amount)
-
-    Rule.formula(derive=OrderDetail.Amount, as_expression=lambda row: row.UnitPrice * row.Quantity)
-    Rule.copy(derive=OrderDetail.UnitPrice, from_parent=Product.UnitPrice)
-```
-
-Here is a good example of extensibility - `activate_basic_check_credit_rules` also includes:
-```python
-    def congratulate_sales_rep(row: Order, old_row: Order, logic_row: LogicRow):
-        if logic_row.ins_upd_dlt == "ins" or True:  # logic engine fills parents for insert
-            sales_rep = row.SalesRep  # type : Employee
-            if sales_rep is None:
-                logic_row.log("no salesrep for this order")
-            else:
-                logic_row.log(f'Hi, {sales_rep.Manager.FirstName}, congratulate {sales_rep.FirstName} on their new order')
-
-    Rule.commit_row_event(on_class=Order, calling=congratulate_sales_rep)
-
-```
- 
-And finally, we add 3 more rules to manage UnitsInStock:
-* _when orders are shipped, reduce the UnitsInStock for the ordered items_
-```python
-    Rule.formula(derive=OrderDetail.ShippedDate, as_expression=lambda row: row.OrderHeader.ShippedDate)
+1.  You **declare** logic as multi-table rules and Python (see "Declare Rules Using Python" as shown above).
     
-    Rule.sum(derive=Product.UnitsShipped, as_sum_of=OrderDetail.Quantity,
-             where="row.ShippedDate is not None")
-    Rule.formula(derive=Product.UnitsInStock, calling=units_in_stock)
-```
-That _defines_ the rules; we _activate_ them as follows.
+2.  Your application makes calls on `sqlalchemy` for inserts, updates and deletes.
+    
+3.  Logic Bank handles SQLAlchemy `before_flush` events on `Mapped Tables.`
+    
+    *   By injecting transaction logic into SQLAlchemy data access, your logic is automatically invoked.  So, it governs updates from hand-written code (Flask apps, APIs) or via generators such as Flask AppBuilder.
+4.  The logic engine operates much like a spreadsheet:
+    
+    *   **Watch** - for inserts, deletes, and updates at the _attribute_ level.
+    *   **React** \- derivation rules referencing changed attributes are (re)executed (forward chaining _rule inference_); rules are pruned if their dependent data is not changed.
+    *   **Chain** - if recomputed values are referenced by still other rules, _these_ are re-executed. Note this can be in other tables, thus automating multi-table transaction logic.
 
-##### Activate Rules
-One of the test programs is 
-[`nw/tests/add_order.py`](../blob/master/nw/tests/add_order.py).
-It activates the rules using this import:
-```python
-from nw.nw_logic import session  # opens db, activates logic listener <--
-```
- 
-This executes [`nw/logic/__init__.py`](../blob/master/nw/logic/__init__.py),
-which sets up the rule engine:
-```python
-by_rules = True  # True => use rules, False => use legacy hand code (for comparison)
-if by_rules:
-    LogicBank.activate(session=session, activator=declare_logic)
-else:
-    # ... conventional after_flush listeners (to see rules/code contrast)
-```
+Logic  expressed in Logic Bank does not apply to updates _outside_ SQLAlchemy, or to SQLAlchemy batch updates or unmapped sql updates.
 
-## Logic Execution: Watch, React, Chain
-The activation does not execute any logic.
-It simply registers some listeners, and loads the rules
-into memory.
+#### Logic Execution: Watch, React, Chain
 
-The rules run when you commit altered SQLAlchemy row.
-No changes are required to the SQLAlchemy API's.
+Let's see how.  Consider inserting the OrderDetails for an order: roll up to AmountTotal / Balance and _check credit:
 
-The engine gains control on SQLAlchemy `after_flush`.
-It operates much as you might imagine a spreadsheet:
+<figure><img src="../raw/main/images/check-credit.png" width="800"></figure>
 
-* **Watch** - for inserts, deletes, and updates at the *attribute* level
 
-* **React** - derivation rules referencing changes are (re)executed
-(forward chaining *rule inference*); unreferenced rules are pruned.
+The diagram illustrates chaining as each OrderDetail is inserted:
 
-* **Chain** - if recomputed values are referenced by still other rules,
-*these* are re-executed.  Note this can be in other tables, thus
-automating multi-table transaction logic.
+1.  The `OrderDetail.UnitPrice` (copy, line 43) references Product, so inserts cause it to be copied
+    
+2.  `Amount` (formula, line 42) watches `UnitPrice`, so its new value recomputes `Amount`
+    
+3.  `AmountTotal` (sum, line 40) watches `Amount`, so `AmountTotal` is adjusted (more on adjustment, below)
+    
+4.  `Balance` (sum, line 37) watches `AmountTotal`, so it is adjusted
+    
+5.  And the Credit Limit constraint (line 34) is checked (exceptions are raised if constraints are violated, and the transaction is rolled back)
+    
 
-Let's see how.
+Technology Evaluation
+---------------------
 
-The specification is fully executable, and governs around a
-dozen transactions.  Here we look at 2 simple examples:
+We have 2 data points:
 
-* **Add Order (Check Credit) -** enter an order/orderdetails,
-and rollup to AmountTotal / Balance to check CreditLimit
+*   the Logic Bank “Add Order” example, and
+*   technology heritage of Logic Bank
 
-* **Ship / Unship an Order (Adjust Balance) -** when an Order's `DateShipped`
-is changed, adjust the Customers `Balance`
+#### Logic Bank “Add Order” Example - Legacy Code Comparison
 
-These representatively complex transactions illustrate
-common logic execution patterns, described in the following sections.
-   
-   
-#### Example: Add Order - Multi-Table Adjustment, Chaining
+The 5 rules above represent the same logic as 200 lines of Python legacy code - [view them here](https://github.com/valhuber/LogicBank/tree/main/nw/logic/legacy).  This 40X (5 rules vs. 200 lines) is proportional - even in a medium sized system, this is tens of thousands of lines of code.  Such code is a corporate liability - it reduces time to market, is costly to develop and maintain, and is not transparent to business users.
 
-<figure><img src="../raw/main/images/check-credit.png" width="500"><figcaption>
+##### **Automated Dependency Management, Automatic Reuse**
 
-The <b>Add Order</b> example illustrates chaining as OrderDetails are added:
-</figcaption></figure>
+This 40X is quite striking.  It comes from automated dependency management, and automatic reuse.
 
-1. The `OrderDetail.UnitPrice` is referenced from the Product
-so it is copied
+Rules automate all of the dependency management -- see which attributes have changed, logic ordering, the SQL commands to read and adjust rows, and chaining are fully automated by the engine, based solely on the rules above.
 
-1. OrderDetails are referenced by the Orders' `AmountTotal` sum rule,
-so `AmountTotal` is adjusted
+Note both approaches address not only "add," but also _related transactions_ such as "update" and "delete."  In fact, these 5 rules automate all of these Use Cases listed above (add order, ship / unship order, re-assign order etc).
 
-1. The `AmountTotal` is referenced by the Customers' `Balance`,
-so it is adjusted
+Such reuse over Use Cases is _automatic_ in Logic Bank; in legacy approaches, solving all these Use Cases results in considerable code.  Or worse, errors -- it's easy to _miss_ corner cases, e.g., “re-assign an Order Detail to a different Product with a different quantity” requires tricky adjustments to the Order.
 
-1. And the Credit Limit constraint is checked 
-(exceptions are raised if constraints are violated)
+##### Clarity - “What Not How” Makes Logic Transparent
 
-All of the dependency management to see which attribute have changed,
-logic ordering, the SQL commands to read and adjust rows, and the chaining
-are fully automated by the engine, based solely on the rules above.
-This is how 5 rules represent the same logic as 200 lines of code.
+Also, consider clarity.  The legacy code is not just tedious - all you can see is "_how_ it works", obscuring the critical point:  "_what_ is it trying to do?". 
 
-Key points are discussed in the sub-sections below.
+By contrast, rules are an _executable specification_ - the "what" is clear for maintenance, and for business users.  As Chris Date puts it in his book that champions the use of rules, the proper focus is [_What, Not How_](https://www.amazon.com/What-Not-How-Application-Development/dp/0201708507).
 
-##### Multi-Table Logic
-The `sum` rule that "watches" `OrderDetail.AmountTotal` changes is in
-a different table: `Orders`.  So, the "react" logic has to
-perform a multi-table transaction, which means we need to
-be careful about performance.
+#### Technology Heritage - Real World Experience
 
-##### Optimizations: Adjustment (vs. nested `sum` queries)
+It's always easy to cherry pick an example.  It's usually hard to have confidence that these results are borne out in real projects.
 
-Note that rules declare _end conditions_, enabling / _obligating_
-the engine to optimize execution (like a SQL query optimizer). 
-Consider the rule for `Customer.Balance`.
+But in this case, there is some interesting evidence.  Logic Bank is built on a technology with a proven track record of success:
 
-As in commonly the case (e.g. Rete engines, some ORM systems),
-you may reasonably expect this is executed as a SQL `select sum`.
+*   Wang Labs - the PACE DBMS enforced these rules, highly valued by over 6500 customers, and was regarded as one of Wang's top products
+    
+*   Versata - a J2EE startup backed by the founders of Microsoft, SAP, Ingres and Informix, Versata had a 2000 IPO of $3.4B, with over 700 customers
+    
+    *   These systems tending to be large (typically 200-800 tables), with high demands for throughput and complexity
+        
+    *   Studies of a dozen systems indicated over 97% of the backend logic was automated by rules, and that each rule represented about a page of code (generally consistent with our 5 vs. 200 example)
+        
+*   CA Live API Creator - over 100 customers, where rules were integrated with API creation and execution.
+    
 
-**_It is not._**
+The Versata metrics are particularly interesting:
 
-Instead, it is executed as an *adjustment:*
-as single row update to the Orders balance.
-This optimization dramatically reduces the SQL cost,
-often by orders of magnitude:
+*   Backends are nearly half the project
+*   Rules can automate over 95% of your logic
+*   With a compression factor of 40:1
 
-  * `select sum` queries are expensive - imagine a customer with thousands of Orders.
+Logic Bank brings the same technology to the Python / open source community.  Let's see how this implementation addresses Extensibility, Scalability, and Manageability.
+
+Extensibility: Standard Python
+------------------------------
+
+While rules automate _much_, they don't automate _everything._ Every app has elements that integrate with outside systems, such as sending mail or messages.
+
+The screenshot above (see heading - "Declare Rules Using Python") includes a rule on line 45 that invokes the Python function on line 26.  So, whatever you can't do in rules, you have the full power of Python.
+
+Scalability: Automatic Pruning and Optimization
+-----------------------------------------------
+
+We typically think of scalability in terms of clustering.  And containers like Flask support that.
+
+But all the clustering in the world cannot cover inefficient database access.
+
+Let’s face it, many automation initiatives have failed to provide effective automation for transaction logic, including Rete-based rule engines, and Object Relational Managers (ORMs).  The primary issue has been scalability: excessive and expensive SQL queries.
+
+However, Logic Bank is specifically designed to address this.  Let’s see how.
+
+#### Optimizations: Adjustment (vs. nested `sum` queries)
+
+The `Customer.Balance` sum rule (line 37) "watches" changes to `Order.AmountTotal` - _a different table._  So, the "react" logic has to perform a _multi-table transaction,_ which brings our performance issue to bear.
+
+As is commonly the case (e.g. Rete engines, some ORM systems), you may reasonably expect this is executed as a SQL `select sum`.
+
+**_In Logic Bank, it is not._**
+
+Instead, Logic Bank _optimizes_ it as an _adjustment:_ as single row update to the Customers balance. This optimization dramatically reduces the SQL cost, often by orders of magnitude:
+
+*   `select sum` queries are expensive - imagine a customer with thousands of Orders.
+    
+*   In this example, it's particularly critical, since it's a _chained sum._ So, a Rete approach to computing the balance would require not only reading all the orders, but all the OrderDetails of each order.  This is often discovered late in a project when testing live data volumes, and requires substantial recoding.
+    
+
+In addition, Logic Bank provides _automatic pruning._ If an update occurs that does not affect the sum, no SQL is issued at all.  Contrast this to ORM / Rete engines, where the typical approach is to run all the sum queries, all the time.
+
   
-  * Here, it's lots worse, since it's a _chained sum_,
-  so computing the balance requires not only we read all the orders,
-  but all the OrderDetails of each order.
 
-To see more on how __watch__, __react__ and __chain__ 
-logic operates for multi-table transactions,   
-[click here](Rules-Engines#multi-table-logic-execution).
+Manageability: Standard Language, Tools
+---------------------------------------
 
-##### Logic Logging
-Logic execution logs all rules that fire, to aid in debugging.
-* Log indention shows multi-table chaining.
-* Logged row state shows the _{reason}_ that caused the update (e.g., client, sum adjustment), and old and new values
-```python
-Logic Phase:		BEFORE COMMIT          						 - 2020-10-05 20:23:26,050 - logic_logger - DEBUG
-Logic Phase:		ROW LOGIC (sqlalchemy before_flush)			 - 2020-10-05 20:23:26,050 - logic_logger - DEBUG
-..Order[None] {Insert - client} AmountTotal: 0, CustomerId: ALFKI, EmployeeId: 6, Freight: 1, Id: None, OrderDate: None, RequiredDate: None, ShipAddress: None, ShipCity: Richmond, ShipCountry: None, ShipName: None, ShipPostalCode: None, ShipRegion: None, ShipVia: None, ShippedDate: None  row@: 0x102e67f40 - 2020-10-05 20:23:26,052 - logic_logger - DEBUG
-....Customer[ALFKI] {Update - Adjusting Customer} Address: Obere Str. 57, Balance: 960.0000000000, City: Berlin, CompanyName: Alfreds Futterkiste, ContactName: Maria Anders, ContactTitle: Sales Representative, Country: Germany, CreditLimit: 2000.0000000000, Fax: 030-0076545, Id: ALFKI, OrderCount:  [8-->] 9, Phone: 030-0074321, PostalCode: 12209, Region: Western Europe, UnpaidOrderCount:  [3-->] 4  row@: 0x1030cc490 - 2020-10-05 20:23:26,072 - logic_logger - DEBUG
-..OrderDetail[None] {Insert - client} Amount: 0, Discount: 0, Id: None, OrderId: None, ProductId: 1, Quantity: 1, ShippedDate: None, UnitPrice: 18  row@: 0x102e67fd0 - 2020-10-05 20:23:26,074 - logic_logger - DEBUG
-..OrderDetail[None] {copy_rules for role: ProductOrdered} Amount: 0, Discount: 0, Id: None, OrderId: None, ProductId: 1, Quantity: 1, ShippedDate: None, UnitPrice: 18  row@: 0x102e67fd0 - 2020-10-05 20:23:26,079 - logic_logger - DEBUG
-..OrderDetail[None] {Formula Amount} Amount: 18.0000000000, Discount: 0, Id: None, OrderId: None, ProductId: 1, Quantity: 1, ShippedDate: None, UnitPrice: 18.0000000000  row@: 0x102e67fd0 - 2020-10-05 20:23:26,082 - logic_logger - DEBUG
-....Order[None] {Update - Adjusting OrderHeader} AmountTotal:  [0-->] 18.0000000000, CustomerId: ALFKI, EmployeeId: 6, Freight: 1, Id: None, OrderDate: None, RequiredDate: None, ShipAddress: None, ShipCity: Richmond, ShipCountry: None, ShipName: None, ShipPostalCode: None, ShipRegion: None, ShipVia: None, ShippedDate: None  row@: 0x102e67f40 - 2020-10-05 20:23:26,085 - logic_logger - DEBUG
-......Customer[ALFKI] {Update - Adjusting Customer} Address: Obere Str. 57, Balance:  [960.0000000000-->] 978.0000000000, City: Berlin, CompanyName: Alfreds Futterkiste, ContactName: Maria Anders, ContactTitle: Sales Representative, Country: Germany, CreditLimit: 2000.0000000000, Fax: 030-0076545, Id: ALFKI, OrderCount: 9, Phone: 030-0074321, PostalCode: 12209, Region: Western Europe, UnpaidOrderCount: 4  row@: 0x1030cc490 - 2020-10-05 20:23:26,088 - logic_logger - DEBUG
-..OrderDetail[None] {Insert - client} Amount: 0, Discount: 0, Id: None, OrderId: None, ProductId: 2, Quantity: 2, ShippedDate: None, UnitPrice: 18  row@: 0x102ef2040 - 2020-10-05 20:23:26,092 - logic_logger - DEBUG
-..OrderDetail[None] {copy_rules for role: ProductOrdered} Amount: 0, Discount: 0, Id: None, OrderId: None, ProductId: 2, Quantity: 2, ShippedDate: None, UnitPrice: 18  row@: 0x102ef2040 - 2020-10-05 20:23:26,097 - logic_logger - DEBUG
-..OrderDetail[None] {Formula Amount} Amount: 38.0000000000, Discount: 0, Id: None, OrderId: None, ProductId: 2, Quantity: 2, ShippedDate: None, UnitPrice: 19.0000000000  row@: 0x102ef2040 - 2020-10-05 20:23:26,098 - logic_logger - DEBUG
-....Order[None] {Update - Adjusting OrderHeader} AmountTotal:  [18.0000000000-->] 56.0000000000, CustomerId: ALFKI, EmployeeId: 6, Freight: 1, Id: None, OrderDate: None, RequiredDate: None, ShipAddress: None, ShipCity: Richmond, ShipCountry: None, ShipName: None, ShipPostalCode: None, ShipRegion: None, ShipVia: None, ShippedDate: None  row@: 0x102e67f40 - 2020-10-05 20:23:26,103 - logic_logger - DEBUG
-......Customer[ALFKI] {Update - Adjusting Customer} Address: Obere Str. 57, Balance:  [978.0000000000-->] 1016.0000000000, City: Berlin, CompanyName: Alfreds Futterkiste, ContactName: Maria Anders, ContactTitle: Sales Representative, Country: Germany, CreditLimit: 2000.0000000000, Fax: 030-0076545, Id: ALFKI, OrderCount: 9, Phone: 030-0074321, PostalCode: 12209, Region: Western Europe, UnpaidOrderCount: 4  row@: 0x1030cc490 - 2020-10-05 20:23:26,105 - logic_logger - DEBUG
-Logic Phase:		COMMIT   									 - 2020-10-05 20:23:26,106 - logic_logger - DEBUG
-..Order[None] {Commit Event} AmountTotal: 56.0000000000, CustomerId: ALFKI, EmployeeId: 6, Freight: 1, Id: None, OrderDate: None, RequiredDate: None, ShipAddress: None, ShipCity: Richmond, ShipCountry: None, ShipName: None, ShipPostalCode: None, ShipRegion: None, ShipVia: None, ShippedDate: None  row@: 0x102e67f40 - 2020-10-05 20:23:26,107 - logic_logger - DEBUG
-..Order[None] {Hi, Steven, congratulate Michael on their new order} AmountTotal: 56.0000000000, CustomerId: ALFKI, EmployeeId: 6, Freight: 1, Id: None, OrderDate: None, RequiredDate: None, ShipAddress: None, ShipCity: Richmond, ShipCountry: None, ShipName: None, ShipPostalCode: None, ShipRegion: None, ShipVia: None, ShippedDate: None  row@: 0x102e67f40 - 2020-10-05 20:23:26,112 - logic_logger - DEBUG
-Logic Phase:		FLUSH   (sqlalchemy flush processing       	 - 2020-10-05 20:23:26,113 - logic_logger - DEBUG
-```
+  
 
-#### Example: Ship Order - Pruning, Adjustment and Cascade
+#### Code Management: Standard Language, IDE Enabled
 
-<figure><img src="../raw/main/images/ship-order.png" width="500"></figure>  
-  <br/>
-The `upd_order_shipped` example illustrates pruning and adjustment:
-If `DueDate` is altered, nothing is dependent on that,
-so the rule is **pruned** from the logic execution.  The result
-is a 1 row transaction - zero SQL overhead from rules.
+The "Declare Rules" screenshot shows that rules are defined in Python.  You can use standard source control systems and procedures to manage your logic.  There are no databases, xml or json files to configure and manage.
 
-If `ShippedDate` is altered,
-2 kinds of multi-table logic are triggered - _adjustment and cascade:_
+Python has recently been extended with type support, enabling your IDE to provide code completion, and spot many errors.  Logic Bank uses this type support (see line 26).
 
-   1. the logic engine **adjusts** the `Customer.Balance` with a 1 row update,
-   as described above
-   
-       * Note that in this case, the triggering event is a change to the `where` condition,
-   rather than a change to the summed value
-   
-       * The _watch_ logic is monitoring changes to summed fields, where conditions,
-       foreign keys, and inserts / updates / delete.  This eliminates large amounts
-       of clumsy, boring and error prone code
-   
-   2. the `ShippedDate` is _also_ referenced by the `OrderDetail.ShippedDate` rule,
-   so the system **cascades** the change to each `OrderDetail`
-   to reevaluate referring rules
-   
-   3. This **further _chains_** to _adjust_ `Product.UnitsInStock`,
-       whose change recomputes `Product.UnitsInStock` (see below)
- 
+#### Debugging: Standard Debugger, Logic Logging
 
-##### State Transition Logic (old values)
-Logic often depends on the old vs. new state of a row.
-For example, here is the function used to compute `Product.UnitsInStock`:
-```python
-def units_in_stock(row: Product, old_row: Product, logic_row: LogicRow):
-    result = row.UnitsInStock - (row.UnitsShipped - old_row.UnitsShipped)
-    return result
-```
-Note this logic is in Python: you can invoke Python functions,
-set breakpoints, etc.
-##### Ship Order: Log
-The log makes clear the chain of logic:
-```python
-Logic Phase:		BEFORE COMMIT          						 - 2020-10-07 08:33:21,422 - logic_logger - DEBUG
-Logic Phase:		ROW LOGIC (sqlalchemy before_flush)			 - 2020-10-07 08:33:21,423 - logic_logger - DEBUG
-..Order[11011] {Update - client} AmountTotal: 960.0000000000, CustomerId: ALFKI, EmployeeId: 3, Freight: 1.2100000000, Id: 11011, OrderDate: 2014-04-09, RequiredDate: 2014-05-07, ShipAddress: Obere Str. 57, ShipCity: Berlin, ShipCountry: Germany, ShipName: Alfred's Futterkiste, ShipPostalCode: 12209, ShipRegion: Western Europe, ShipVia: 1, ShippedDate:  [None-->] 2020-10-07 08:33:21.422547  row@: 0x10b2d1a90 - 2020-10-07 08:33:21,423 - logic_logger - DEBUG
-....Customer[ALFKI] {Update - Adjusting Customer} Address: Obere Str. 57, Balance:  [960.0000000000-->] 0E-10, City: Berlin, CompanyName: Alfreds Futterkiste, ContactName: Maria Anders, ContactTitle: Sales Representative, Country: Germany, CreditLimit: 2000.0000000000, Fax: 030-0076545, Id: ALFKI, OrderCount: 8, Phone: 030-0074321, PostalCode: 12209, Region: Western Europe, UnpaidOrderCount:  [3-->] 2  row@: 0x10b3ca640 - 2020-10-07 08:33:21,425 - logic_logger - DEBUG
-....OrderDetail[1972] {Update - Cascading OrderHeader.ShippedDate (,...)} Amount: 530.0000000000, Discount: 0.05, Id: 1972, OrderId: 11011, ProductId: 58, Quantity: 40, ShippedDate: None, UnitPrice: 13.2500000000  row@: 0x10b4fd070 - 2020-10-07 08:33:21,429 - logic_logger - DEBUG
-....OrderDetail[1972] {Prune Formula: Amount [['UnitPrice', 'Quantity']]} Amount: 530.0000000000, Discount: 0.05, Id: 1972, OrderId: 11011, ProductId: 58, Quantity: 40, ShippedDate: None, UnitPrice: 13.2500000000  row@: 0x10b4fd070 - 2020-10-07 08:33:21,429 - logic_logger - DEBUG
-....OrderDetail[1972] {Formula ShippedDate} Amount: 530.0000000000, Discount: 0.05, Id: 1972, OrderId: 11011, ProductId: 58, Quantity: 40, ShippedDate:  [None-->] 2020-10-07 08:33:21.422547, UnitPrice: 13.2500000000  row@: 0x10b4fd070 - 2020-10-07 08:33:21,429 - logic_logger - DEBUG
-......Product[58] {Update - Adjusting ProductOrdered} CategoryId: 8, Discontinued: 0, Id: 58, ProductName: Escargots de Bourgogne, QuantityPerUnit: 24 pieces, ReorderLevel: 20, SupplierId: 27, UnitPrice: 13.2500000000, UnitsInStock: 102, UnitsOnOrder: 0, UnitsShipped:  [0-->] 40  row@: 0x10b5057f0 - 2020-10-07 08:33:21,432 - logic_logger - DEBUG
-......Product[58] {Formula UnitsInStock} CategoryId: 8, Discontinued: 0, Id: 58, ProductName: Escargots de Bourgogne, QuantityPerUnit: 24 pieces, ReorderLevel: 20, SupplierId: 27, UnitPrice: 13.2500000000, UnitsInStock:  [102-->] 62, UnitsOnOrder: 0, UnitsShipped:  [0-->] 40  row@: 0x10b5057f0 - 2020-10-07 08:33:21,432 - logic_logger - DEBUG
-....OrderDetail[1973] {Update - Cascading OrderHeader.ShippedDate (,...)} Amount: 430.0000000000, Discount: 0.0, Id: 1973, OrderId: 11011, ProductId: 71, Quantity: 20, ShippedDate: None, UnitPrice: 21.5000000000  row@: 0x10b4fd160 - 2020-10-07 08:33:21,433 - logic_logger - DEBUG
-....OrderDetail[1973] {Prune Formula: Amount [['UnitPrice', 'Quantity']]} Amount: 430.0000000000, Discount: 0.0, Id: 1973, OrderId: 11011, ProductId: 71, Quantity: 20, ShippedDate: None, UnitPrice: 21.5000000000  row@: 0x10b4fd160 - 2020-10-07 08:33:21,433 - logic_logger - DEBUG
-....OrderDetail[1973] {Formula ShippedDate} Amount: 430.0000000000, Discount: 0.0, Id: 1973, OrderId: 11011, ProductId: 71, Quantity: 20, ShippedDate:  [None-->] 2020-10-07 08:33:21.422547, UnitPrice: 21.5000000000  row@: 0x10b4fd160 - 2020-10-07 08:33:21,433 - logic_logger - DEBUG
-......Product[71] {Update - Adjusting ProductOrdered} CategoryId: 4, Discontinued: 0, Id: 71, ProductName: Flotemysost, QuantityPerUnit: 10 - 500 g pkgs., ReorderLevel: 0, SupplierId: 15, UnitPrice: 21.5000000000, UnitsInStock: 46, UnitsOnOrder: 0, UnitsShipped:  [-20-->] 0  row@: 0x10b505460 - 2020-10-07 08:33:21,436 - logic_logger - DEBUG
-......Product[71] {Formula UnitsInStock} CategoryId: 4, Discontinued: 0, Id: 71, ProductName: Flotemysost, QuantityPerUnit: 10 - 500 g pkgs., ReorderLevel: 0, SupplierId: 15, UnitPrice: 21.5000000000, UnitsInStock:  [46-->] 26, UnitsOnOrder: 0, UnitsShipped:  [-20-->] 0  row@: 0x10b505460 - 2020-10-07 08:33:21,436 - logic_logger - DEBUG
-Logic Phase:		COMMIT   									 - 2020-10-07 08:33:21,437 - logic_logger - DEBUG
-..Order[11011] {Commit Event} AmountTotal: 960.0000000000, CustomerId: ALFKI, EmployeeId: 3, Freight: 1.2100000000, Id: 11011, OrderDate: 2014-04-09, RequiredDate: 2014-05-07, ShipAddress: Obere Str. 57, ShipCity: Berlin, ShipCountry: Germany, ShipName: Alfred's Futterkiste, ShipPostalCode: 12209, ShipRegion: Western Europe, ShipVia: 1, ShippedDate:  [None-->] 2020-10-07 08:33:21.422547  row@: 0x10b2d1a90 - 2020-10-07 08:33:21,437 - logic_logger - DEBUG
-..Order[11011] {Hi, Andrew, congratulate Janet on their new order} AmountTotal: 960.0000000000, CustomerId: ALFKI, EmployeeId: 3, Freight: 1.2100000000, Id: 11011, OrderDate: 2014-04-09, RequiredDate: 2014-05-07, ShipAddress: Obere Str. 57, ShipCity: Berlin, ShipCountry: Germany, ShipName: Alfred's Futterkiste, ShipPostalCode: 12209, ShipRegion: Western Europe, ShipVia: 1, ShippedDate:  [None-->] 2020-10-07 08:33:21.422547  row@: 0x10b2d1a90 - 2020-10-07 08:33:21,448 - logic_logger - DEBUG
-Logic Phase:		FLUSH   (sqlalchemy flush processing       	 - 2020-10-07 08:33:21,448 - logic_logger - DEBUG
+The "Declare Rules" screenshot also illustrates that you can stop in your rule logic (the red dot on line 29), and use your IDE (here, PyCharm) to see variables, step through execution, etc.
 
-```
-#### DB-generated Keys
-DB-generated keys are often tricky (how do you insert
-items if you don't know the db-generated orderId?), shown here in `Order`
-and `OrderDetail`.  These were well-handled by sqlalchemy,
-where adding OrderDetail rows into the Orders' collection automatically
-set the foreign keys.
+In addition, Logic Bank logs all rules that fire, to aid in debugging.  If we run `add_order.py`, we get the following log (see the lower pane in the following screenshot):
 
-## An Agile Perspective
-The core tenant of agile is working software,
-driving collaboration, for rapid iterations.
-Here's how rules can help.
+*   Each line represents a rule execution, showing row state (old/new values), and the _{reason}_ that caused the update (e.g., client, sum adjustment)
+*   Log indention shows multi-table chaining
+
+<figure><img src="../raw/main/images/overview/log.png" width="800"></figure>
+
+An Agile Perspective
+----------------------------------------------------------------------------------------
+
+The core tenant of agile is working software, driving collaboration, for rapid iterations. Here's how Logic Bank can help.
 
 #### Working Software _Now_
-The examples above illustrate how just a few rules can replace 
-[pages of code](https://github.com/valhuber/python-rules/wiki/by-code).
 
-Certainly business users are more easily able to
-read rules than code.  But still, rules are
-pretty abstract.
+The examples above illustrate how just a few rules can replace pages of code.
 
-Business users relate best to actual working pages -
-_their_ interpretation of working software.
-The [fab-quick-start](https://github.com/valhuber/fab-quick-start/wiki)
-project enables you to build a basic web app in minutes.
+#### Collaboration: Working Screens, with Logic
 
-<figure><img src="../raw/main/images/fab.png" width="800"></figure>
+Certainly business users are more easily able to read rules than code. But let's face it, rules are still pretty abstract.
 
-This project has already generated such an app, which you can run like this
-once you've finished the Installation process:
+Business users relate best to actual working screens - _their_ interpretation of working software. The [fab-quick-start](https://github.com/valhuber/fab-quick-start/wiki) project enables you to build a basic web app in minutes, like this:
 
-```
-cd Logic-Bank
-cd nw/basic_web_app
-# windows set FLASK_APP=app
-export FLASK_APP=app
-flask run
-```
+<figure><img src="../raw/main/images/fab.png" width="800"></figure>  
 
-Login: user = admin, password = p
+#### Iteration Cycles: Automatic Logic Ordering
 
-You can
-1. Navigate to Order 11011 (a _multi-page_ web app)
-2. Click Edit so you can make changes
-3. Change the Shipped Date
-3. Verify logic enforcement
-    * The web app has been [configured](../../wiki/Flask-App-Builder-Integration) to activate the rules
-    * The logic for this update [is interesting](../../wiki/home#example-ship-order---pruning-adjustment-and-cascade) - check out the console log
+Rules are _self-ordering_ -  they automatically recognize their interdependencies, and order their execution and database access (pruning, adjustments etc) accordingly. This means:
 
-#### Iteration
-Rules are _self-ordering_ - they recognize their interdependencies,
-and order their execution and database access (pruning, adjustments etc)
-accordingly.  This means:
+*   errors are reduced - you can declare the rules in any order and get the same result
+*   maintenance is simple - just make changes, additions and deletions, the engine will reorganize execution order and database access, automatically
 
-* order is independent - you can state the rules in any order
-and get the same result
+Logic as a Corporate Asset
+--------------------------
 
-* maintenance is simple - just make changes, additions and deletions,
-the engine will reorganize execution order and database access, automatically
+Legacy code is a liability: costly to write, hard to change, and not transparent to Business Users.  And tightly bound to a technology platform (language, architecture, etc).
 
+Logic is a corporate asset: reduced time to market, reduced cost, easier to change, and transparent to Business Users.  Logic helps you cope with business change.
 
-## Background (Note: DB always refreshed)
-The subject database is an adaption of nw,
-with a few rollup columns added.
-For those not familiar, this is basically
-Customers, Orders, OrderDetails and Products.
+And since it is declarative, Logic largely technology independent:
 
-**Important** - the by-code and by-rules approaches both
-share the same 
-[`init` module](../blob/master/nw/logic/__init__.py)
-which opens the database.
+*   logic is parseable, therefore translatable
+*   it is independent of the lower level platform (e.g., Flask)
+*   persistence is automated
 
-* It also copies a fresh database, so if you alter
-the nw.db between runs, be careful -
-**your changes will be overridden very time you run a test**
+So Logic can not only help cope with business change, it can also help cope with technology change.
+
+Use Cases: Web Apps, APIs, Integration
+--------------------------------------
+
+Logic Bank is useful pretty much anywhere you are processing database transactions:
+
+*   Web Apps, whether server or client based
+*   APIs for client-based apps or integration can be developed over SQLAlchemy - such APIs can not only retrieve data, but enforce business logic on updates
+
+#### Reuse over Transaction Sources - Architectural Automation
+
+In far too many web apps, legacy logic is placed in the buttons (controllers).  This means it is hard to share between apps, and impossible to share with not-UI services such as APIs.  It's an architectural bug.
+
+Logic Bank encourages logic to be centralized in SQLAlchemy, automatically partitioning it from web apps.
+
+-----------------------------------------------------------------------------------
+
+Summary: a Great Reason to Try Python
+-------------------------------------
+
+We've seen how Logic Bank can reduce over 95% of backend effort by 40X, with extensibility, scalability and manageability.  If you are using SQLAlchemy, it's worth checking out.
+
+But it's more than that.This level of advantage can influence your technology stack decision.  You may already be considering Python for its productivity, simplicity and popularity.  Coupled with declarative business logic, the question may really be whether you can afford _not_ to check it out.
+
+#### Check It Out
+
+If you're new to Python, there are also instructions on how to install it for Windows and Mac.
