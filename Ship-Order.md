@@ -4,6 +4,8 @@ In the Place Order example, we saw several examples of multi-table logic:
 (e.g, adjust customer balance)
 * **Copy** - child rows copy parent data (e.g., OrderDetail.UnitPrice)
 
+This example introduces a third multi-table rule, described in the next section.
+
 #### Cascade (vs. copy)
 The **copy** rule does _not_ propagate parent changes to child rows.
 And for Product UnitPrice, that's exactly what we want:
