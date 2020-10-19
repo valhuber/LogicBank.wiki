@@ -14,7 +14,7 @@ Monday's orders should _not_ reflect Tuesday price changes.
 In some cases, we _do_ want parent changes to cascade to
 child rows.  Instead of using a _copy_, we merely reference the
 parent attribute. The logic engine will automatically propagate
-changes.  See the this rule:
+changes.  See the reference to `row.OrderHeader.ShippedDate` in this rule:
 ```python
     Rule.formula(derive=OrderDetail.ShippedDate, as_expression=lambda row: row.OrderHeader.ShippedDate)
 ```
