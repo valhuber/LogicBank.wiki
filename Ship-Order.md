@@ -30,7 +30,7 @@ Rule.sum(derive=Customer.Balance, as_sum_of=Order.AmountTotal,
 ```
 
 #### Reduce Product Units In Stock
-In addition, we want to reduce the UnitsInStock value.  We require
+In addition, we want to reduce the `UnitsInStock` value.  We require
 3 more rules in [`our rules_bank`:](https://github.com/valhuber/Logic-Bank/blob/master/nw/logic/rules_bank.py)
 ```python
     Rule.formula(derive=OrderDetail.ShippedDate, as_expression=lambda row: row.OrderHeader.ShippedDate)
