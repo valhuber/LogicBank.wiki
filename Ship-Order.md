@@ -44,6 +44,7 @@ In addition, we want to reduce the UnitsInStock value.  We require
 
 <figure><img src="../raw/main/images/ship-order.png" width="500"></figure>  
   <br/>
+
 The `upd_order_shipped` example illustrates pruning and adjustment:
 If `DueDate` is altered, nothing is dependent on that,
 so the rule is **pruned** from the logic execution.  The result
