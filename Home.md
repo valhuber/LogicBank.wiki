@@ -66,7 +66,7 @@ To illustrate, we'll use the _check credit_ example above.
 
 Logic is declared as spreadsheet-like rules as shown below (lines 34-48) from [`this example`](https://github.com/valhuber/Logic-Bank/blob/master/nw/logic/rules_bank.py), which implements the _check credit_ requirement (the balance - a rollup of unshipped order totals - cannot exceed the credit limit).  This is _exactly our cocktail napkin spec,_ expressed in Python (here shown in PyCharm, a Python IDE):
 
-<figure><img src="../raw/main/images/example.png" width="800"></figure>
+<figure><img src="../raw/main/images/overview/cocktail-logic-bank.png" width="800"></figure>
 
 
 To activate the rules (`declare_logic` is the function shown in the screen above):
