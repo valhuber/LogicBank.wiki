@@ -39,7 +39,6 @@ and have been **proven in practice** - see
 
 
 ## Architecture
-<figure><img src="images/architecture.png" width="800"></figure>
 <figure><img src="../raw/main/images/architecture.png" width="800"></figure>
 
  1. **Declare** logic as rules and Python (see example below).
@@ -93,7 +92,7 @@ change *both*, etc).
 per system-discovered dependencies.  So for maintenance,
 just change the rules - the system will re-order and re-optimize.
 
-<figure><img src="images/example.png" width="800"></figure>
+<figure><img src="../raw/main/images/example.png" width="800"></figure>
 
 Note the Python integration:
 
@@ -128,7 +127,7 @@ Let's see how logic operates.
 
 ## Logic Execution: Add Order - Watch, React, Chain
 
-<figure><img src="images/check-credit.png" width="500"></figure>
+<figure><img src="../raw/main/images/check-credit.png" width="500"></figure>
 
 
 The `add_order` example illustrates how
@@ -186,7 +185,7 @@ The [fab-quick-start](https://github.com/valhuber/fab-quick-start/wiki)
 project enables you to build a basic web app in minutes.
 
 
-<figure><img src="images/fab.png" width="800"></figure>
+<figure><img src="../raw/main/images/fab.png" width="800"></figure>
 
 This project has already generated such an app, which you can run like this
 once you've finished the Installation process, below.
