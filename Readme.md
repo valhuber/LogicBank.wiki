@@ -40,7 +40,7 @@ and have been **proven in practice** - see
 
 ## Architecture
 <figure><img src="images/architecture.png" width="800"></figure>
-
+<figure><img src="../raw/main/images/architecture.png" width="800"></figure>
 
  1. **Declare** logic as rules and Python (see example below).
 
