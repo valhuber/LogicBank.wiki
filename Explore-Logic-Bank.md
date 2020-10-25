@@ -95,5 +95,5 @@ you can build the wheel and install locally:
 cd receiving_project
 virtualenv venv
 source venv/bin/activate
-pip install ../python-rules
+pip install ../LogicBank
 ```
