@@ -93,7 +93,7 @@ you can build the wheel and install locally:
 
 ```
 cd receiving_project
-virtualenv venv --no-wheel
+virtualenv venv --no-wheel --no-pip --no-setuptools
 source venv/bin/activate
 pip install /Users/val/python/pycharm/LogicBank
 ```
