@@ -48,7 +48,7 @@ The [logic_bank](../blob/master/logic_bank) package
 provides for the definition and enforcement of rules.
 
 ### Rule Declared on Mapped Classes
-[rules.py](../blob/master/logic_bank/rules.py)
+[logic_bank.py](../blob/master/logic_bank/logic_bank.py)
 provides functions for rule definition.  Invoking these "deposits" rules in the
 [rules_bank](../blob/master/logic_bank/rule_bank), where
 the rules are stored in memory for the
