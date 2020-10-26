@@ -76,11 +76,9 @@ The import statement `from nw.nw.logic import session` runs
 [`nw/logic/__init__`](../blob/master/nw/logic/__init__.py),
 which
 1. opens the database (create engine, conn etc)
-1. calls `rule_bank_setup.setup(session, engine)` to initialize the RuleBank
-1. calls `activate_basic_check_credit_rules()`,
-which loads the rules into the RuleBank
+1. calls `LogicBank.activate(session=session, activator=declare_logic)`,
+which sets up the RuleBank, and loads the rules into the RuleBank
 (but does not execute them)
-1. calls `rule_bank_setup.validate(session, engine)  # checks for cycles, etc`
 
 The RuleBank is a singleton, which
 maintains the rules for each mapped class.
