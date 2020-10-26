@@ -207,7 +207,10 @@ This is set in the formula constructor which calls
 The objective here is adjustment processing.  Also,
 consider that a parent might have multiple sums/counts
 from a single child.  An additional objective is that
-these result in only 1 update to the parent.
+these result in only 1 execution of parent logic.
+
+> Note the actual physical SQL is buffered, courtesy SQLAlchemy
+(recall logic execution occurs in ```before_flush```.
 
 Aggregate processing (from the code):
 ```
