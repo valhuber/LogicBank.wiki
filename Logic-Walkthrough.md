@@ -61,7 +61,7 @@ and are executed when transactions are committed.
 The [rule_bank](../blob/master/logic_bank/rule_bank/rule_bank.py)
 is a singleton, which maintains the rules by table.
 
-`rule_bank_withdraw` and `rule_back_deposit` are essentially
+[rule_bank_withdraw.py](../blob/master/logic_bank/rule_bank/rule_bank_withdraw.py) provides essentially
 instance methods in RuleBank, but had to be broken out to
 work around circular dependencies.  Better solution would be
 desirable.
