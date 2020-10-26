@@ -191,12 +191,12 @@ attributes
 
 ### Formulas - Dependencies and Pruning
 
-Each `formula` has an `_exec_order`, which determines
+Each `formula` rule definition has an `_exec_order`, which determines
 execution order.  It is set in
 [`rule_bank_setup.validate()`](../blob/master/logic_bank/rule_bank/rule_bank_setup.py),
 (and yes, detects cycles).
 
-Formulas are also pruned if their dependent attributes
+Formula instance execution is pruned if their dependent attributes
 are unchanged.  This is driven by `formula._dependencies`,
 which is list of attributes this rule refers to, including parent.attribute.
 
