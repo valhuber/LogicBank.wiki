@@ -239,9 +239,10 @@ Save (chain) parent iff parent_logic_row has been set by sum/count executor.
 
 ### Cascade Changed Parent References
 Child rows can reference parent attributes,
-as in `OrderDetail.ShippedDate`. So,
+as in `OrderDetail.ShippedDate`, exercised in the 
+[upd_order_shipped test](wiki/Ship-Order).  So,
 * if the parent is altered, cascade to children
-* advising children that casade is along role xyz
+* advising children that cascade is along role xyz
 
 So, `LogicRow.update()` calls `cascade_to_children`:
 ```
