@@ -58,7 +58,7 @@ Rule classes are in the [rule_type](../blob/master/logic_bank/rule_type)
 package.  Instances of these are what is deposited in the RuleBank,
 and are executed when transactions are committed.
 
-The [rule_bank](../blob/master/logic_bank/rule_bank/rule_bank.py)
+The [logic_bank](../blob/master/logic_bank/rule_bank/logic_bank.py)
 is a singleton, which maintains the rules by table.
 
 `rule_bank_withdraw` and `rule_back_deposit` are essentially
