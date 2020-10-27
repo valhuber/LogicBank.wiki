@@ -56,5 +56,5 @@ just as if the ```order_count``` were a persistent attribute:
 #### Illustrates using count as existence check
 One of the key logic patterns is to define counts, not so much for their actual value, but to see if there are any children for a parent row.  Then, we can test the count as 0 to detect children.
 
-#### Logical Data Independence
+#### Illustrates Logical Data Independence
 A key principle is to shield applications from changes in database structure, **and logic**.  SQLAlchemy hybrid attributes are a clean approach for enabling applications to use mapped classes, which may or may not directly map to disk.  Logic Bank provides the functionality to define rules over such non-persistent data.
