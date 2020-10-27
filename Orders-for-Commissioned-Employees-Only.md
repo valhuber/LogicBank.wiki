@@ -37,7 +37,10 @@ Employee.order_count_sql = column_property(
 
 
 ### Rule
-The addition of the setter enables Logic Bank to maintain the value as orders are added.  We define the rule
+The model changes will make the attribute visible, and return the proper value as data is read.
+But, we *also* need to adjust the value as orders are added.
+
+The addition of the setter enables Logic Bank to adjust the value as orders are added.  We define the rule
 in [`nw/logic/rules_bank.py`](../blob/master/nw/logic/rules_bank.py),
 just as if the ```order_count``` were a persistent attribute:
 
