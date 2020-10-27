@@ -37,7 +37,7 @@ Employee.order_count_sql = column_property(
 
 
 ### Rule
-The model changes will make the attribute visible, and return the proper value as data is read.
+The model changes will make the attribute visible, and SQLAlchemy will return the proper value as data is read.
 But, we *also* need to adjust the value as orders are added.
 
 The addition of the setter enables Logic Bank to adjust the value as orders are added.  We define the rule
@@ -52,3 +52,9 @@ just as if the ```order_count``` were a persistent attribute:
 
     Rule.count(derive=Employee.order_count, as_count_of=Order)
 ```
+
+#### Illustrates using count as existence check
+One of the key logic patterns is to define counts, not so much for their actual value, but to see if there are any children for a parent row.  Then, we can test the count as 0 to detect children.
+
+#### Logical Data Independence
+A key principle is to shield applications from changes in database structure, **and logic**.  SQLAlchemy hybrid attributes are a clean approach for enabling applications to use mapped classes, which may or may not directly map to disk.  Logic Bank provides the functionality to define rules over such non-persistent data.
