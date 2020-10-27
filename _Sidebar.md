@@ -14,7 +14,7 @@ User Project Operations
 
 Examples
 
-> [Check Credit](wiki#what-declare-logic-as-spreadsheet-like-rules)
+> [Check Credit](#what-declare-logic-as-spreadsheet-like-rules)
 
 > [Ship Order](Ship-Order)
 
