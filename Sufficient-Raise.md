@@ -3,7 +3,7 @@ Like your company, our company has HR guidelines that raises *must* exceed 20%.
 
 ## Logic
 
-You will find the following code in [`nw/logic/rules_bank.py`](../blob/master/nw/logic/rules_bank.py):
+You will find the following logic in [`nw/logic/rules_bank.py`](../blob/master/nw/logic/rules_bank.py):
 
 ```python
     def raise_over_20_percent(row: Employee, old_row: Employee, logic_row: LogicRow):
@@ -18,6 +18,12 @@ You will find the following code in [`nw/logic/rules_bank.py`](../blob/master/nw
 #### Illustrates ```old_row```
 Like many transactions, our derivations and constraints depend not just on the update row, but it's prior value.
 This is provided with ```old_row```.
+
+#### Illustrates ```calling```
+Since this logic is multiple ```if``` statements, it's more convenient to create a new function than
+to encode the logic into the rule.  Again,
+
+> logic = rules + python
 
 ## Test
 You can test this as follows by running [`nw/tests/upd_employee_salary.py`](../blob/master/nw/tests/upd_employee_salary.py)
