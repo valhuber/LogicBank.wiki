@@ -14,6 +14,8 @@ User Project Operations
 
 Examples
 
+> [Check Credit](wiki#what-declare-logic-as-spreadsheet-like-rules)
+
 > [Ship Order](Ship-Order)
 
 > [Banking](Sample-Project---Banking)
