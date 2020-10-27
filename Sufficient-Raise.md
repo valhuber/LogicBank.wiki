@@ -9,6 +9,8 @@ You will find the following logic in [`nw/logic/rules_bank.py`](../blob/master/n
     def raise_over_20_percent(row: Employee, old_row: Employee, logic_row: LogicRow):
         if logic_row.ins_upd_dlt == "upd" and row.Salary != old_row.Salary:
             return row.Salary >= Decimal('1.20') * old_row.Salary
+        return True
+
 
     Rule.constraint(validate=Employee,
                     calling=raise_over_20_percent,
