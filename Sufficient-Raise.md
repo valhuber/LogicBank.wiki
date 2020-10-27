@@ -3,7 +3,7 @@ Like your company, our company has HR guidelines that raises *must* exceed 20%.
 
 ## Logic
 
-You will find the following code in rules_bank.py:
+You will find the following code in [`nw/logic/rules_bank.py`](../blob/master/nw/logic/rules_bank.py):
 
 ```python
     def raise_over_20_percent(row: Employee, old_row: Employee, logic_row: LogicRow):
@@ -20,7 +20,7 @@ Like many transactions, our derivations and constraints depend not just on the u
 This is provided with ```old_row```.
 
 ## Test
-You can test this as follows by running upd_employee_salary.py
+You can test this as follows by running [`nw/tests/upd_employee_salary.py`](../blob/master/nw/tests/upd_employee_salary.py)
 ```
 cd logicbank/nw/tests
 python upd_employee_salary.py
