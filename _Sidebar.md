@@ -16,6 +16,8 @@ Examples
 
 > [Check Credit](#what-declare-logic-as-spreadsheet-like-rules)
 
+> [Sufficient Raise](Sufficient-Raise)
+
 > [Ship Order](Ship-Order)
 
 > [Banking](Sample-Project---Banking)
