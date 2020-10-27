@@ -1,1 +1,29 @@
-Under construction
+## Requirement - Raise over 20%
+Like your company, our company has HR guidelines that raises *must* exceed 20%.
+
+## Logic
+
+You will find the following code in rules_bank.py:
+
+```python
+    def raise_over_20_percent(row: Employee, old_row: Employee, logic_row: LogicRow):
+        if logic_row.ins_upd_dlt == "upd" and row.Salary != old_row.Salary:
+            return row.Salary >= Decimal('1.20') * old_row.Salary
+
+    Rule.constraint(validate=Employee,
+                    calling=raise_over_20_percent,
+                    error_msg="{row.LastName} needs a more meaningful raise")
+```
+
+#### Illustrates ```old_row```
+Like many transactions, our derivations and constraints depend not just on the update row, but it's prior value.
+This is provided with ```old_row```.
+
+## Test
+You can test this as follows by running upd_employee_salary.py
+```
+cd logicbank/nw/tests
+python upd_employee_salary.py
+```
+#### Illustrates constraint exceptions
+This example deliberately tries to save a bad transaction, and then catches the error to verify the constraint was raised.
