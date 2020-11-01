@@ -6,9 +6,17 @@ We want to ensure that the EmployeeId for an order references an Employee that `
 
 As we'll see below, we will want to declare an ```Employee.order_count``` rule.
 But, this particular table is used by non-SQLAlchemy applications that do not enforce new rules.
-
+Our model, then, is:
+<figure><img src="../raw/main/images/reps-orders/only-reps-have-orders-db.png" width="800"></figure>
 
 ## Logic
+We could add logic to "add order",
+but we also want to prevent employees
+from being reclassified as non-commissioned
+if they are assigned orders.  So, our design is:
+
+1. Define ```Employee.order_count```
+1. Constraint to ensure ```order_count``` can be > 0 only for commissioned
 
 ### Model
 Since we cannot alter the schema, we define a [hybrid attribute](https://docs.sqlalchemy.org/en/13/orm/mapped_sql_expr.html).
