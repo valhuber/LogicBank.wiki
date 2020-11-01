@@ -10,6 +10,8 @@ User Project Operations
 
 > [Managing Rules](Managing-Rules)
 
+>> [Denormalization](Denormalization)
+
 > [Manual Code Comparison](by-code)
 
 Examples
