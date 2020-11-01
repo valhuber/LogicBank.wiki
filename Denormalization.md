@@ -1,4 +1,8 @@
-Data Independence is a little discussed concept, that can save projects and jobs.  Maybe yours.  Here's now.
+Performance denormalization is a common design choice.  Heretofore, it has
+been a challenge due to lack of *Data Independence* at the **Logical** level.
+
+Here, we briefly review a common example of Physcial Data Independence,
+and then introduce Logical Data Independence, with an example.
 
 ## Background: Early Guess, Long Dev, Late Discovery
 
@@ -81,12 +85,6 @@ So now, all of our apps can access this property, without any knowledge of wheth
 We are all set for retrieval, but what about update?  Recall we need to enforce our constraint that only Commissioned Employees can have Orders.
 
 SQLAlchemy support includes "setters" as well (see line 129).  We can leverage this in [**Logic Bank**](https://dzone.com/articles/automate-business-logic-with-logic-bank)**,** a package for SQLAlchemy transaction logic.  It's worth checking out, summarized as follows:
-
-Use Logic Bank to govern SQLAlchemy update transaction logic - multi-table derivations, constraints, and actions such as sending mail or messages. Logic consists of both:
-
-*   Rules - 40X more concise using a spreadsheet-like paradigm, and
-
-*   Python - control and extensibility, using standard tools and techniques
 
 With Logic Bank, we declare our logic in Python, like this:
 
