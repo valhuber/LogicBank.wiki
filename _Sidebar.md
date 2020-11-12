@@ -24,6 +24,8 @@ Examples
 
 > [Orders for Commissioned Employees Only](Orders-for-Commissioned-Employees-Only)
 
+> [Allocation](Sample-Project---Allocation)
+
 > [Banking](Sample-Project---Banking)
 
 Logic Bank Internals
