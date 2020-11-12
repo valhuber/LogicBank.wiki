@@ -10,7 +10,7 @@ integrated with a Python event.
 
 ## Logic
 
-<figure><img src="../raw/main/images/allocation/logic.PNG" width="800"></figure>
+<figure><img src="../raw/main/images/allocation/logic.png" width="800"></figure>
 
 ```python
 def allocate_payment(row: Payment, old_row: Payment, logic_row: LogicRow):
@@ -52,7 +52,7 @@ session.add(new_payment)
 session.commit()
 ```
 
-<figure><img src="../raw/main/images/allocation/logic-diagram.PNG" width="800"></figure>
+<figure><img src="../raw/main/images/allocation/logic-diagram.png" width="800"></figure>
 
 Which:
 1. Adjusts `derive=CHECKING.Deposits, as_sum_of=CHECKINGTRANS.DepositAmt`
