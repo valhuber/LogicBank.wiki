@@ -5,7 +5,7 @@ integrated with a Python event.
 ## Data Model
 `Customers` have `Checking` and `Savings` accounts, with `_Trans` details for deposits and withdrawals.
 
-<figure><img src="../raw/main/images/allocation/db.PNG" width="800"></figure>
+<figure><img src="../raw/main/images/allocation/db.png" width="800"></figure>
 
 
 ## Logic
