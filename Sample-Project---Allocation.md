@@ -1,17 +1,30 @@
 # Allocation 
-This illustrates complex logic, including multiple sums,
-integrated with a Python event.
+Allocation is a pattern (more example below), where:
+
+> a ```Provider``` allocates to a list of ```Recipients```, creating ```Allocation Rows```
+
 
 ## Data Model
-`Customers` have `Checking` and `Savings` accounts, with `_Trans` details for deposits and withdrawals.
+In this example, imagine a ```Customer``` has a set of outstanding
+```Orders```, and pays all/several off with a periodic ```Payment```.
 
+When the payment is inserted, our system must:
+1. Allocate the ```Payment``` to ```Orders``` that have ```AmountOwed```, oldest first
+1. Keep track of how the ```Payment``` is allocated, by creating 
+a ```PaymentAllocation```
+1. As the ```Payment``` is allocated,
+   1. Update the ```Order.AmountOwed```, and
+   1. Adjust the ```Customer.Balance```
+   
 <figure><img src="../raw/main/images/allocation/db.png" width="800"></figure>
 
 
 ## Logic
+We create the following rules:
 
 <figure><img src="../raw/main/images/allocation/logic.png" width="800"></figure>
 
+The last rule invokes ```allocate_payment```:
 ```python
 def allocate_payment(row: Payment, old_row: Payment, logic_row: LogicRow):
     def each_payment_allocation(allocation_logic_row, provider_logic_row):
@@ -38,6 +51,7 @@ def allocate_payment(row: Payment, old_row: Payment, logic_row: LogicRow):
              while_calling_allocator=each_payment_allocation)
 
 ```
+
 ## Sample Transactions in `add_payment.py`
 Let's explore [`payment_allocation/tests/add_payment.py`](../blob/master/banking/tests/transfer_funds.py)
 
