@@ -8,7 +8,9 @@ Allocation is a pattern (more example below), where:
 In this example, imagine a ```Customer``` has a set of outstanding
 ```Orders```, and pays all/several off with a periodic ```Payment```.
 
-When the payment is inserted, our system must:
+<figure><img src="../raw/main/images/allocation/db.png" width="800"></figure>
+
+When the ```Payment``` is inserted, our system must:
 1. Allocate the ```Payment``` to ```Orders``` that have ```AmountOwed```, oldest first
 1. Keep track of how the ```Payment``` is allocated, by creating 
 a ```PaymentAllocation```
@@ -16,8 +18,6 @@ a ```PaymentAllocation```
    1. Update the ```Order.AmountOwed```, and
    1. Adjust the ```Customer.Balance```
    
-<figure><img src="../raw/main/images/allocation/db.png" width="800"></figure>
-
 
 ## Logic
 We create the following rules:
@@ -68,9 +68,12 @@ session.commit()
 
 <figure><img src="../raw/main/images/allocation/logic-diagram.png" width="800"></figure>
 
-Which:
-1. TBD
-1. TBD
+The test operates as follows:
+1. The triggering event is the insertion of a ```Payment```, hich:
+1. That runs the action rule that performs the allocation,
+   1. Obtains the list of recipient orders
+   1. Invokes allocate, which creates a ```PaymentAllocation```
+1. etc tbd
 
 Visible in the log:
 ```
