@@ -55,10 +55,8 @@ session.commit()
 <figure><img src="../raw/main/images/allocation/logic-diagram.png" width="800"></figure>
 
 Which:
-1. Adjusts `derive=CHECKING.Deposits, as_sum_of=CHECKINGTRANS.DepositAmt`
-2. Adjusts `derive=CHECKING.ItemCount, as_count_of=CHECKINGTRANS`
-3. Which recomputes `derive=CHECKING.AvailableBalance, as_expression=lambda  row: row.Deposits - row.Withdrawls`
-4. Which adjusts `derive=CUSTOMER.CheckingAcctBal, as_sum_of=CHECKING.AvailableBalance`
+1. TBD
+1. TBD
 
 Visible in the log:
 ```
@@ -88,43 +86,6 @@ add_payment, update completed
 
 ```
 
-<figure><img src="../raw/main/images/banking/banking-transfer.png" width="800"></figure>
-
-
-```python
-"""
-    ********* Transfer 10 from checking to savings (main test) *********
-"""
-transfer = models.TRANSFERFUND(TransId=2, FromCustNum=1, FromAcct=1, ToCustNum=1, ToAcct=1, TransferAmt=10, TransDate=trans_date)
-print("\n\nTransfer 10 from checking to savings (main test) ")
-session.add(transfer)
-session.commit()
-```
-
-The portion of the log from the main test:
-```python
-Transfer 10 from checking to savings (main test) 
-
-Logic Phase:		BEFORE COMMIT          						 - 2020-10-06 07:57:35,962 - logic_logger - DEBUG
-Logic Phase:		ROW LOGIC (sqlalchemy before_flush)			 - 2020-10-06 07:57:35,962 - logic_logger - DEBUG
-..TRANSFERFUND[2] {Insert - client} FromAcct: 1, FromCustNum: 1, ToAcct: 1, ToCustNum: 1, TransDate: 2020-10-01 00:00:00, TransId: 2, TransferAmt: 10  row@: 0x10c634280 - 2020-10-06 07:57:35,963 - logic_logger - DEBUG
-Logic Phase:		COMMIT   									 - 2020-10-06 07:57:35,975 - logic_logger - DEBUG
-..TRANSFERFUND[2] {Commit Event} FromAcct: 1, FromCustNum: 1, ToAcct: 1, ToCustNum: 1, TransDate: 2020-10-01 00:00:00, TransId: 2, TransferAmt: 10  row@: 0x10c634280 - 2020-10-06 07:57:35,976 - logic_logger - DEBUG
-..TRANSFERFUND[2] {Transfer from source to target} FromAcct: 1, FromCustNum: 1, ToAcct: 1, ToCustNum: 1, TransDate: 2020-10-01 00:00:00, TransId: 2, TransferAmt: 10  row@: 0x10c634280 - 2020-10-06 07:57:35,977 - logic_logger - DEBUG
-....SAVINGSTRANS[2] {Insert - Deposit to savings} AcctNum: 1, CustNum: 1, DepositAmt: 10, Total: None, TransDate: 2020-10-01 00:00:00, TransId: 2, WithdrawlAmt: 0  row@: 0x10c677a00 - 2020-10-06 07:57:35,979 - logic_logger - DEBUG
-....SAVINGSTRANS[2] {Formula Total} AcctNum: 1, CustNum: 1, DepositAmt: 10, Total:  [None-->] 10, TransDate: 2020-10-01 00:00:00, TransId: 2, WithdrawlAmt: 0  row@: 0x10c677a00 - 2020-10-06 07:57:35,988 - logic_logger - DEBUG
-......SAVING[1 | 1] {Update - Adjusting SAVING} AcctNum: 1, AcctType: S, AvailableBalance: 0.00, CurrentBalance: 0.00, CustNum: 1, Deposits:  [0.00-->] 10.00, ItemCount:  [0-->] 1, Withdrawls: 0.00  row@: 0x10c6888b0 - 2020-10-06 07:57:35,990 - logic_logger - DEBUG
-......SAVING[1 | 1] {Formula AvailableBalance} AcctNum: 1, AcctType: S, AvailableBalance:  [0.00-->] 10.00, CurrentBalance: 0.00, CustNum: 1, Deposits:  [0.00-->] 10.00, ItemCount:  [0-->] 1, Withdrawls: 0.00  row@: 0x10c6888b0 - 2020-10-06 07:57:35,990 - logic_logger - DEBUG
-........CUSTOMER[1] {Update - Adjusting CUSTOMER} CheckingAcctBal: 100.00, City: Daytona Beach, CustNum: 1, Name: Tyler Bank, Phone: 5556078094, SavingsAcctBal:  [0.00-->] 10.00, State: FL, Street: 1234 N BEACH ST, TotalBalance: 100.00, ZIP: 32174, emailAddress: tyler.bank@acme.com  row@: 0x10c6775b0 - 2020-10-06 07:57:35,993 - logic_logger - DEBUG
-........CUSTOMER[1] {Formula TotalBalance} CheckingAcctBal: 100.00, City: Daytona Beach, CustNum: 1, Name: Tyler Bank, Phone: 5556078094, SavingsAcctBal:  [0.00-->] 10.00, State: FL, Street: 1234 N BEACH ST, TotalBalance:  [100.00-->] 110.00, ZIP: 32174, emailAddress: tyler.bank@acme.com  row@: 0x10c6775b0 - 2020-10-06 07:57:35,993 - logic_logger - DEBUG
-....CHECKINGTRANS[2] {Insert - Withdraw from CHECKINGTRANS} AcctNum: 1, ChkNo: None, CustNum: 1, DepositAmt: 0, ImageURL: None, Total: None, TransDate: 2020-10-01 00:00:00, TransId: 2, WithdrawlAmt: 10  row@: 0x10c677280 - 2020-10-06 07:57:35,996 - logic_logger - DEBUG
-....CHECKINGTRANS[2] {Formula Total} AcctNum: 1, ChkNo: None, CustNum: 1, DepositAmt: 0, ImageURL: None, Total:  [None-->] -10, TransDate: 2020-10-01 00:00:00, TransId: 2, WithdrawlAmt: 10  row@: 0x10c677280 - 2020-10-06 07:57:36,000 - logic_logger - DEBUG
-......CHECKING[1 | 1] {Update - Adjusting CHECKING} AcctNum: 1, AcctType: C, AvailableBalance: 100.00, CreditCode: 1, CreditLimit: 1000.00, CurrentBalance: 0.00, CustNum: 1, Deposits: 100.00, ItemCount:  [1-->] 2, Withdrawls:  [0.00-->] 10.00  row@: 0x10c634310 - 2020-10-06 07:57:36,001 - logic_logger - DEBUG
-......CHECKING[1 | 1] {Formula AvailableBalance} AcctNum: 1, AcctType: C, AvailableBalance:  [100.00-->] 90.00, CreditCode: 1, CreditLimit: 1000.00, CurrentBalance: 0.00, CustNum: 1, Deposits: 100.00, ItemCount:  [1-->] 2, Withdrawls:  [0.00-->] 10.00  row@: 0x10c634310 - 2020-10-06 07:57:36,002 - logic_logger - DEBUG
-........CUSTOMER[1] {Update - Adjusting CUSTOMER} CheckingAcctBal:  [100.00-->] 90.00, City: Daytona Beach, CustNum: 1, Name: Tyler Bank, Phone: 5556078094, SavingsAcctBal: 10.00, State: FL, Street: 1234 N BEACH ST, TotalBalance: 110.00, ZIP: 32174, emailAddress: tyler.bank@acme.com  row@: 0x10c6775b0 - 2020-10-06 07:57:36,003 - logic_logger - DEBUG
-........CUSTOMER[1] {Formula TotalBalance} CheckingAcctBal:  [100.00-->] 90.00, City: Daytona Beach, CustNum: 1, Name: Tyler Bank, Phone: 5556078094, SavingsAcctBal: 10.00, State: FL, Street: 1234 N BEACH ST, TotalBalance:  [110.00-->] 100.00, ZIP: 32174, emailAddress: tyler.bank@acme.com  row@: 0x10c6775b0 - 2020-10-06 07:57:36,004 - logic_logger - DEBUG
-Logic Phase:		FLUSH   (sqlalchemy flush processing       	 - 2020-10-06 07:57:36,005 - logic_logger - DEBUG
-```
 
 ## The Allocation Pattern
 
