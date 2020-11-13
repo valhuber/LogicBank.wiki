@@ -1,11 +1,12 @@
 # Allocation 
 Allocation is a pattern (more examples below), where:
 
-> a ```Provider``` allocates to a list of ```Recipients```, creating ```Allocation Rows```
+> A ```Provider``` allocates to a list of ```Recipients```,
+>creating ```Allocation``` rows.
 
 
 ## Data Model
-In this example, imagine a ```Customer``` has a set of outstanding
+For example, imagine a ```Customer``` has a set of outstanding
 ```Orders```, and pays all/several off with a periodic ```Payment```.
 
 <figure><img src="../raw/main/images/allocation/db.png" width="800"></figure>
@@ -76,7 +77,12 @@ implementation to your own, and specify it on the constructor
 (line 15).
 
 #### Log Output
-Logic operation is visible in the log:
+Logic operation is visible in the log
+
+> Note: the test program
+[`payment_allocation/tests/add_payment.py`](../blob/master/banking/tests/transfer_funds.py)
+shows some test data in comments at the end
+
 ```
 Logic Phase:		BEFORE COMMIT          						 - 2020-11-12 10:51:31,094 - logic_logger - DEBUG
 Logic Phase:		ROW LOGIC (sqlalchemy before_flush)			 - 2020-11-12 10:51:31,094 - logic_logger - DEBUG
@@ -133,8 +139,13 @@ To manage emergencies such as wild fires, resources
 to incidents.
 
 #### Bonus, to Employees
-Our favorite - project completes and is awarded a bonus;
-it is allocated to the employees in the project.
+Our favorite - project completes and the department is awarded a bonus;
+it is allocated to the employees in the department.
+
+#### Bank Payment, to Accounts
+A large logistics company allocates bank payments to a set
+of customer accounts.  A project was completed in a weekend
+that previously required 9 months.
 
 ## Key Points
 Allocation illustrates some key points regarding logic.
