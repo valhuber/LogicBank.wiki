@@ -72,8 +72,17 @@ The test operates as follows:
 1. The triggering event is the insertion of a ```Payment```, hich:
 1. That runs the action rule that performs the allocation,
    1. Obtains the list of recipient orders
-   1. Invokes allocate, which creates a ```PaymentAllocation```
-1. etc tbd
+   1. Invokes allocate, which 
+      1. For each recipient (```Order```), it creates a ```PaymentAllocation```
+      1. Links it to the ```Order``` and ```Payment```
+      1. Invokes ```each_payment_allocation```, which
+         1. Computes the ```AmountAllocated```
+         1. Returns a boolean result indicating whether the
+         ```Payment``` has been exhausted
+1. ```PaymentAllocation``` logic fires, which increments
+```Order.AmountPaid```
+1. That chains to ```Order``` logic, which recomputes ```AmountOwed```
+1. That chains to ```Customer``` to adjust the ```Balance```
 
 Visible in the log:
 ```
