@@ -45,7 +45,7 @@ session.commit()
 The test illustrates allocation logic,
 which operates as follows:
 1. The triggering event is the insertion of a ```Payment```, which triggers:
-1. The Event rule (line 38) performs the allocation,
+1. The Event rule (line 31) performs the allocation,
 by calling the event handler```allocate_payment``` (line 9), which:
    1. Obtains the list of recipient orders
    1. Invokes the system-supplied class ```Allocate```,
@@ -55,12 +55,12 @@ by calling the event handler```allocate_payment``` (line 9), which:
         1. Invokes the logic for ```PaymentAllocation```
         1. ```PaymentAllocation.AmountAllocated``` is derived (formula, line 27); 
            this triggers the next rule...
-        1. ```Order.AmountPaid``` is adjusted (sum rule, line 25); that triggers...
-        1. ```Order.AmountOwed``` is derived (formula rule, line 24); that triggers
-        1. ```Customer.Balance``` is adjusted (sum rule, line 22)
+        1. ```Order.AmountPaid``` is adjusted (sum rule, line 26); that triggers...
+        1. ```Order.AmountOwed``` is derived (formula rule, line 25); that triggers
+        1. ```Customer.Balance``` is adjusted (sum rule, line 23)
         1. Reduces ```Payment.AmountUnAllocated```
     1. Tests the boolean result from ```while_calling_allocator```,
-    indicating whether the```Payment.AmountUnAllocated``` has remaining value (>0).
+    indicating whether the```Payment.AmountUnAllocated``` has remaining value ( >0 ).
        1. If so, the loop continues for the next recipient
        1. Otherwise, the allocation loop is terminated
 
