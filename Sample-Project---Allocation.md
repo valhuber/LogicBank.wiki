@@ -67,7 +67,7 @@ by calling the event handler```allocate_payment``` (line 9), which:
 #### Default ```while_calling_allocator```
 This example does not supply an optional argument:
 ```while_calling_allocator```.
-The [`logic_bank/extensions/allocation.py`](../blob/master/logic_bank/extensions/allocation.py)
+The [`logic_bank/extensions/allocate.py`](../blob/master/logic_bank/extensions/allocate.py)
 provides a default, called ```while_calling_allocator_default```.
 
 This default presumes the attribute names shown in the code.
