@@ -10,6 +10,7 @@ In this example, imagine a ```Customer``` has a set of outstanding
 
 <figure><img src="../raw/main/images/allocation/db.png" width="800"></figure>
 
+### Requirements
 When the ```Payment``` is inserted, our system must:
 1. Allocate the ```Payment``` to ```Orders``` that have ```AmountOwed```, oldest first
 1. Keep track of how the ```Payment``` is allocated, by creating 
@@ -23,17 +24,6 @@ a ```PaymentAllocation```
 We create the following rules:
 
 <figure><img src="../raw/main/images/allocation/logic.png" width="800"></figure>
-
-#### Default ```while_calling_allocator```
-This example does not supply an optional argument:
-```while_calling_allocator```.
-The [`logic_bank/extensions/allocation.py`](../blob/master/logic_bank/extensions/allocation.py)
-provides a default, called ```while_calling_allocator_default```.
-
-This default presumes the attribute names shown in the code.
-If these do not match your attribute names, copy / alter this
-implementation to your own, and specify it on the constructor
-(line 15).
 
 ## Sample Transactions in `add_payment.py`
 Let's explore [`payment_allocation/tests/add_payment.py`](../blob/master/banking/tests/transfer_funds.py);
@@ -53,16 +43,19 @@ session.commit()
 
 The test illustrates allocation logic,
 which operates as follows:
-1. The triggering event is the insertion of a ```Payment```, hich:
-1. That runs the Event rule (line 28) that performs the allocation,
+1. The triggering event is the insertion of a ```Payment```, which:
+1. Triggers the Event rule (line 28) that performs the allocation,
+by calling the event handler```allocate_payment``` (line 9), which:
    1. Obtains the list of recipient orders
-   1. Invokes allocate, which 
-      1. For each recipient (```Order```), it creates a ```PaymentAllocation```
+   1. Invokes the system-supplied class ```Allocate```, which:
+      1. For each recipient (```Order```), creates a ```PaymentAllocation```
       1. Links it to the ```Order``` and ```Payment```
-      1. Invokes ```each_payment_allocation```, which
-         1. Computes the ```AmountAllocated```
+      1. Invokes the Default ```while_calling_allocator```
+      (see note below), which
+         1. Computes ```PaymentAllocation.AmountAllocated```
+         1. Reduces ```Payment.AmountUnAllocated```
          1. Returns a boolean result indicating whether the
-         ```Payment``` has been exhausted
+         ```Payment.AmountUnAllocated``` has been exhausted
 1. ```PaymentAllocation``` logic fires, which increments
 ```Order.AmountPaid``` (per sum rule, line 26)
 1. That chains to ```Order``` logic, which recomputes ```AmountOwed```
@@ -70,6 +63,19 @@ which operates as follows:
 1. That chains to ```Customer``` to adjust the ```Balance```
  (per sum rule, line 22)
 
+
+#### Default ```while_calling_allocator```
+This example does not supply an optional argument:
+```while_calling_allocator```.
+The [`logic_bank/extensions/allocation.py`](../blob/master/logic_bank/extensions/allocation.py)
+provides a default, called ```while_calling_allocator_default```.
+
+This default presumes the attribute names shown in the code.
+If these do not match your attribute names, copy / alter this
+implementation to your own, and specify it on the constructor
+(line 15).
+
+#### Log Output
 Logic operation is visible in the log:
 ```
 Logic Phase:		BEFORE COMMIT          						 - 2020-11-12 10:51:31,094 - logic_logger - DEBUG
