@@ -44,25 +44,25 @@ session.commit()
 
 The test illustrates allocation logic,
 which operates as follows:
-1. The triggering event is the insertion of a ```Payment```, which:
-1. Triggers the Event rule (line 28) that performs the allocation,
+1. The triggering event is the insertion of a ```Payment```, which triggers:
+1. The Event rule (line 38) performs the allocation,
 by calling the event handler```allocate_payment``` (line 9), which:
    1. Obtains the list of recipient orders
-   1. Invokes the system-supplied class ```Allocate```, which:
-      1. For each recipient (```Order```), creates a ```PaymentAllocation```
-      1. Links it to the ```Order``` and ```Payment```
-      1. Invokes the Default ```while_calling_allocator```
-      (see note below), which
-         1. Computes ```PaymentAllocation.AmountAllocated```
-         1. Reduces ```Payment.AmountUnAllocated```
-         1. Returns a boolean result indicating whether the
-         ```Payment.AmountUnAllocated``` has been exhausted
-1. ```PaymentAllocation``` logic fires, which increments
-```Order.AmountPaid``` (per sum rule, line 26)
-1. That chains to ```Order``` logic, which recomputes ```AmountOwed```
-(per formula rule, line 24)
-1. That chains to ```Customer``` to adjust the ```Balance```
- (per sum rule, line 22)
+   1. Invokes the system-supplied class ```Allocate```,
+   which, for each recipient (```Order```),
+   creates a ```PaymentAllocation```, links it to the ```Order``` and ```Payment```,
+   and invokes the Default **```while_calling_allocator```**, which
+        1. Invokes the logic for ```PaymentAllocation```
+        1. ```PaymentAllocation.AmountAllocated``` is derived (formula, line 27); 
+           this triggers the next rule...
+        1. ```Order.AmountPaid``` is adjusted (sum rule, line 25); that triggers...
+        1. ```Order.AmountOwed``` is derived (formula rule, line 24); that triggers
+        1. ```Customer.Balance``` is adjusted (sum rule, line 22)
+        1. Reduces ```Payment.AmountUnAllocated```
+    1. Tests the boolean result from ```while_calling_allocator```,
+    indicating whether the```Payment.AmountUnAllocated``` has remaining value (>0).
+       1. If so, the loop continues for the next recipient
+       1. Otherwise, the allocation loop is terminated
 
 
 #### Default ```while_calling_allocator```
@@ -71,10 +71,37 @@ This example does not supply an optional argument:
 The [`logic_bank/extensions/allocate.py`](../blob/master/logic_bank/extensions/allocate.py)
 provides a default, called ```while_calling_allocator_default```.
 
-This default presumes the attribute names shown in the code.
+This default presumes the attribute names shown in the code below.
 If these do not match your attribute names, copy / alter this
 implementation to your own, and specify it on the constructor
 (line 15).
+
+```python
+def while_calling_allocator_default(self, allocation_logic_row, provider_logic_row) -> bool:
+    """
+    Called for each created allocation, to
+    compute Allocation.AmountAllocated (by running rules), and
+    reduce Provider.AmountUnAllocated
+
+    This uses default names:
+    provider.Amount
+    provider.AmountUnallocated
+    allocation.AmountAllocated
+
+    To use your names, copy this code and alter as as required
+
+    :param allocation_logic_row: allocation row being created
+    :param provider_logic_row: provider
+    :return: provider has AmountUnAllocated remaining
+    """
+    allocation_logic_row.insert(reason="Allocate " + provider_logic_row.name)
+
+    provider_logic_row.row.AmountUnAllocated = \
+        provider_logic_row.row.AmountUnAllocated - allocation_logic_row.row.AmountAllocated
+
+    return provider_logic_row.row.AmountUnAllocated > 0  #  terminate allocation loop if none left
+
+```
 
 #### Log Output
 Logic operation is visible in the log
@@ -84,30 +111,30 @@ Logic operation is visible in the log
 shows some test data in comments at the end
 
 ```
-Logic Phase:		BEFORE COMMIT          						 - 2020-11-12 10:51:31,094 - logic_logger - DEBUG
-Logic Phase:		ROW LOGIC (sqlalchemy before_flush)			 - 2020-11-12 10:51:31,094 - logic_logger - DEBUG
-..Customer[ALFKI] {Update - client} Id: ALFKI, CompanyName: Alfreds Futterkiste, Balance: 1016.00, CreditLimit: 2000.00  row@: 0x103c95370 - 2020-11-12 10:51:31,095 - logic_logger - DEBUG
-..Payment[None] {Insert - client} Id: None, Amount: 1000, AmountUnAllocated: None, CustomerId: None, CreatedOn: None  row@: 0x1025f5700 - 2020-11-12 10:51:31,096 - logic_logger - DEBUG
-/Users/val/dev/LogicBank/venv/lib/python3.8/site-packages/sqlalchemy/sql/sqltypes.py:661: SAWarning: Dialect sqlite+pysqlite does *not* support Decimal objects natively, and SQLAlchemy must convert from floating point - rounding errors and other issues may occur. Please consider storing Decimal numbers as strings or integers on this platform for lossless storage.
-  util.warn(
-....PaymentAllocation[None] {Update - Allocate Payment} Id: None, AmountAllocated: 100.00, OrderId: None, PaymentId: None  row@: 0x103c95850 - 2020-11-12 10:51:31,106 - logic_logger - DEBUG
-......Order[10692] {Update - Adjusting Order} Id: 10692, CustomerId: ALFKI, OrderDate: 2013-10-03, AmountTotal: 878.00, AmountPaid:  [778.00-->] 878.00, AmountOwed: 100.00  row@: 0x103cb2550 - 2020-11-12 10:51:31,106 - logic_logger - DEBUG
-......Order[10692] {Formula AmountOwed} Id: 10692, CustomerId: ALFKI, OrderDate: 2013-10-03, AmountTotal: 878.00, AmountPaid:  [778.00-->] 878.00, AmountOwed:  [100.00-->] 0.00  row@: 0x103cb2550 - 2020-11-12 10:51:31,107 - logic_logger - DEBUG
-........Customer[ALFKI] {Update - Adjusting Customer} Id: ALFKI, CompanyName: Alfreds Futterkiste, Balance:  [1016.00-->] 916.00, CreditLimit: 2000.00  row@: 0x103c95370 - 2020-11-12 10:51:31,108 - logic_logger - DEBUG
-....PaymentAllocation[None] {Update - Allocate Payment} Id: None, AmountAllocated: 330.00, OrderId: None, PaymentId: None  row@: 0x103c95250 - 2020-11-12 10:51:31,113 - logic_logger - DEBUG
-......Order[10702] {Update - Adjusting Order} Id: 10702, CustomerId: ALFKI, OrderDate: 2013-10-13, AmountTotal: 330.00, AmountPaid:  [0.00-->] 330.00, AmountOwed: 330.00  row@: 0x103cb26d0 - 2020-11-12 10:51:31,114 - logic_logger - DEBUG
-......Order[10702] {Formula AmountOwed} Id: 10702, CustomerId: ALFKI, OrderDate: 2013-10-13, AmountTotal: 330.00, AmountPaid:  [0.00-->] 330.00, AmountOwed:  [330.00-->] 0.00  row@: 0x103cb26d0 - 2020-11-12 10:51:31,114 - logic_logger - DEBUG
-........Customer[ALFKI] {Update - Adjusting Customer} Id: ALFKI, CompanyName: Alfreds Futterkiste, Balance:  [916.00-->] 586.00, CreditLimit: 2000.00  row@: 0x103c95370 - 2020-11-12 10:51:31,114 - logic_logger - DEBUG
-....PaymentAllocation[None] {Update - Allocate Payment} Id: None, AmountAllocated: 570.00, OrderId: None, PaymentId: None  row@: 0x103c95c10 - 2020-11-12 10:51:31,116 - logic_logger - DEBUG
-......Order[10835] {Update - Adjusting Order} Id: 10835, CustomerId: ALFKI, OrderDate: 2014-01-15, AmountTotal: 851.00, AmountPaid:  [0.00-->] 570.00, AmountOwed: 851.00  row@: 0x103cb2730 - 2020-11-12 10:51:31,118 - logic_logger - DEBUG
-......Order[10835] {Formula AmountOwed} Id: 10835, CustomerId: ALFKI, OrderDate: 2014-01-15, AmountTotal: 851.00, AmountPaid:  [0.00-->] 570.00, AmountOwed:  [851.00-->] 281.00  row@: 0x103cb2730 - 2020-11-12 10:51:31,119 - logic_logger - DEBUG
-........Customer[ALFKI] {Update - Adjusting Customer} Id: ALFKI, CompanyName: Alfreds Futterkiste, Balance:  [586.00-->] 16.00, CreditLimit: 2000.00  row@: 0x103c95370 - 2020-11-12 10:51:31,121 - logic_logger - DEBUG
-Done
-Logic Phase:		COMMIT   									 - 2020-11-12 10:51:31,123 - logic_logger - DEBUG
-Logic Phase:		FLUSH   (sqlalchemy flush processing       	 - 2020-11-12 10:51:31,124 - logic_logger - DEBUG
+
+Logic Phase:		BEFORE COMMIT          						 - 2020-11-13 07:59:02,492 - logic_logger - DEBUG
+Logic Phase:		ROW LOGIC (sqlalchemy before_flush)			 - 2020-11-13 07:59:02,492 - logic_logger - DEBUG
+..Customer[ALFKI] {Update - client} Id: ALFKI, CompanyName: Alfreds Futterkiste, Balance: 1016.00, CreditLimit: 2000.00  row@: 0x104c622e0 - 2020-11-13 07:59:02,493 - logic_logger - DEBUG
+..Payment[None] {Insert - client} Id: None, Amount: 1000, AmountUnAllocated: None, CustomerId: None, CreatedOn: None  row@: 0x1044fff10 - 2020-11-13 07:59:02,495 - logic_logger - DEBUG
+....PaymentAllocation[None] {Insert - Allocate Payment} Id: None, AmountAllocated: None, OrderId: None, PaymentId: None  row@: 0x104ce1820 - 2020-11-13 07:59:02,501 - logic_logger - DEBUG
+....PaymentAllocation[None] {Formula AmountAllocated} Id: None, AmountAllocated: 100.00, OrderId: None, PaymentId: None  row@: 0x104ce1820 - 2020-11-13 07:59:02,502 - logic_logger - DEBUG
+......Order[10692] {Update - Adjusting Order} Id: 10692, CustomerId: ALFKI, OrderDate: 2013-10-03, AmountTotal: 878.00, AmountPaid:  [778.00-->] 878.00, AmountOwed: 100.00  row@: 0x104d03070 - 2020-11-13 07:59:02,504 - logic_logger - DEBUG
+......Order[10692] {Formula AmountOwed} Id: 10692, CustomerId: ALFKI, OrderDate: 2013-10-03, AmountTotal: 878.00, AmountPaid:  [778.00-->] 878.00, AmountOwed:  [100.00-->] 0.00  row@: 0x104d03070 - 2020-11-13 07:59:02,504 - logic_logger - DEBUG
+........Customer[ALFKI] {Update - Adjusting Customer} Id: ALFKI, CompanyName: Alfreds Futterkiste, Balance:  [1016.00-->] 916.00, CreditLimit: 2000.00  row@: 0x104c622e0 - 2020-11-13 07:59:02,505 - logic_logger - DEBUG
+....PaymentAllocation[None] {Insert - Allocate Payment} Id: None, AmountAllocated: None, OrderId: None, PaymentId: None  row@: 0x104ce1eb0 - 2020-11-13 07:59:02,509 - logic_logger - DEBUG
+....PaymentAllocation[None] {Formula AmountAllocated} Id: None, AmountAllocated: 330.00, OrderId: None, PaymentId: None  row@: 0x104ce1eb0 - 2020-11-13 07:59:02,510 - logic_logger - DEBUG
+......Order[10702] {Update - Adjusting Order} Id: 10702, CustomerId: ALFKI, OrderDate: 2013-10-13, AmountTotal: 330.00, AmountPaid:  [0.00-->] 330.00, AmountOwed: 330.00  row@: 0x104d031c0 - 2020-11-13 07:59:02,512 - logic_logger - DEBUG
+......Order[10702] {Formula AmountOwed} Id: 10702, CustomerId: ALFKI, OrderDate: 2013-10-13, AmountTotal: 330.00, AmountPaid:  [0.00-->] 330.00, AmountOwed:  [330.00-->] 0.00  row@: 0x104d031c0 - 2020-11-13 07:59:02,513 - logic_logger - DEBUG
+........Customer[ALFKI] {Update - Adjusting Customer} Id: ALFKI, CompanyName: Alfreds Futterkiste, Balance:  [916.00-->] 586.00, CreditLimit: 2000.00  row@: 0x104c622e0 - 2020-11-13 07:59:02,514 - logic_logger - DEBUG
+....PaymentAllocation[None] {Insert - Allocate Payment} Id: None, AmountAllocated: None, OrderId: None, PaymentId: None  row@: 0x104c62eb0 - 2020-11-13 07:59:02,518 - logic_logger - DEBUG
+....PaymentAllocation[None] {Formula AmountAllocated} Id: None, AmountAllocated: 570.00, OrderId: None, PaymentId: None  row@: 0x104c62eb0 - 2020-11-13 07:59:02,519 - logic_logger - DEBUG
+......Order[10835] {Update - Adjusting Order} Id: 10835, CustomerId: ALFKI, OrderDate: 2014-01-15, AmountTotal: 851.00, AmountPaid:  [0.00-->] 570.00, AmountOwed: 851.00  row@: 0x104d03220 - 2020-11-13 07:59:02,520 - logic_logger - DEBUG
+......Order[10835] {Formula AmountOwed} Id: 10835, CustomerId: ALFKI, OrderDate: 2014-01-15, AmountTotal: 851.00, AmountPaid:  [0.00-->] 570.00, AmountOwed:  [851.00-->] 281.00  row@: 0x104d03220 - 2020-11-13 07:59:02,520 - logic_logger - DEBUG
+........Customer[ALFKI] {Update - Adjusting Customer} Id: ALFKI, CompanyName: Alfreds Futterkiste, Balance:  [586.00-->] 16.00, CreditLimit: 2000.00  row@: 0x104c622e0 - 2020-11-13 07:59:02,521 - logic_logger - DEBUG
+Logic Phase:		COMMIT   									 - 2020-11-13 07:59:02,524 - logic_logger - DEBUG
+Logic Phase:		FLUSH   (sqlalchemy flush processing       	 - 2020-11-13 07:59:02,525 - logic_logger - DEBUG
 
 add_payment, update completed
-
 ```
 
 
@@ -123,14 +150,15 @@ about 1/3 of applications.  Some examples are briefly described below.
 
 #### Benefits, over Time Period
 In an unemployment system, benefits are allocated over a period
-of time.  The allocation pattern eliminated hundreds of lines of code
-that had taken months to develop.
+of time.  The allocation pattern eliminated _hundreds_ of lines of code
+that had taken months to develop, was running in minutes instead
+of seconds, and was getting the wrong answer.
 
 #### Budget to Departments, to G/L
 In a state government, chosen projects are allocated
 budget for an approved project.  Moreover, the allocation
 was "chained" - the budget was allocated to each departments
-General Ledger.  Allocation enable a project to be completed
+General Ledger.  Allocation enabled a project to be completed
 in a weekend that had been running for months.
 
 #### Resources, to Emergency Events
