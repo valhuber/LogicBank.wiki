@@ -26,6 +26,8 @@ We create the following rules:
 
 <figure><img src="../raw/main/images/allocation/logic.png" width="800"></figure>
 
+<figure><img src="../raw/main/images/allocation/logic-log.png" width="800"></figure>
+
 ## Sample Transactions in `add_payment.py`
 Let's explore [`payment_allocation/tests/add_payment.py`](../blob/master/banking/tests/transfer_funds.py);
 here's the key segment:
