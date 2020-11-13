@@ -1,5 +1,5 @@
 # Allocation 
-Allocation is a pattern (more example below), where:
+Allocation is a pattern (more examples below), where:
 
 > a ```Provider``` allocates to a list of ```Recipients```, creating ```Allocation Rows```
 
@@ -106,22 +106,48 @@ add_payment, update completed
 
 
 ## The Allocation Pattern
+The allocation pattern:
 
-A Provider allocates to a list of Recipients,
+ > A Provider allocates to a list of Recipients,
 creating Allocation Objects
 
-### Examples:
+may be unfamiliar, but experience has shown it is valuable in
+about 1/3 of applications.  Some examples are briefly described below.
+
 
 #### Benefits, over Time Period
+In an unemployment system, benefits are allocated over a period
+of time.  The allocation pattern eliminated hundreds of lines of code
+that had taken months to develop.
 
 #### Budget to Departments, to G/L
+In a state government, chosen projects are allocated
+budget for an approved project.  Moreover, the allocation
+was "chained" - the budget was allocated to each departments
+General Ledger.  Allocation enable a project to be completed
+in a weekend that had been running for months.
 
 #### Resources, to Emergency Events
+To manage emergencies such as wild fires, resources
+(e.g, personnel, bulldozers, aircraft) were allocated
+to incidents.
 
 #### Bonus, to Employees
+Our favorite - project completes and is awarded a bonus;
+it is allocated to the employees in the project.
 
 ## Key Points
+Allocation illustrates some key points regarding logic.
 
 ### Extensibility
+While Allocation is part of Logic Bank, you could have recognized
+the pattern yourself, and provided the implementation.  This is
+enabled since Event rules can invoke Python.  You can make your
+Python code generic, using meta data (from SQLAlchemy),
+parameters, etc.
 
 ### Rule Chaining
+Note how the created ```PaymentAllocation``` row triggered
+the more standard rules such as sums and formulas.  This
+required no special machinery: rules watch and react to changes in data -
+if you change the data, rules will "notice" that, and fire.  Automatically.
