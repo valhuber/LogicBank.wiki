@@ -24,33 +24,16 @@ We create the following rules:
 
 <figure><img src="../raw/main/images/allocation/logic.png" width="800"></figure>
 
-The last rule invokes ```allocate_payment```:
-```python
-def allocate_payment(row: Payment, old_row: Payment, logic_row: LogicRow):
-    def each_payment_allocation(allocation_logic_row, provider_logic_row):
-        if provider_logic_row.row.AmountUnAllocated is None:
-            provider_logic_row.row.AmountUnAllocated = provider_logic_row.row.Amount
-        amount = min(Decimal(provider_logic_row.row.AmountUnAllocated),
-                     Decimal(allocation_logic_row.row.Order.AmountOwed))
-        provider_logic_row.row.AmountUnAllocated = \
-            provider_logic_row.row.AmountUnAllocated - amount
-        allocation_logic_row.row.AmountAllocated = amount
-        any_left = provider_logic_row.row.AmountUnAllocated > 0
-        return any_left
+#### Default ```while_calling_allocator```
+This example does not supply an optional argument:
+```while_calling_allocator```.
+The [`logic_bank/extensions/allocation.py`](../blob/master/logic_bank/extensions/allocation.py)
+provides a default, called ```while_calling_allocator_default```.
 
-    # unpaid_orders = row.Customer.OrderList
-    # https://stackoverflow.com/questions/40524749/sqlalchemy-query-filter-on-child-attribute
-    # q = s.query(Parent).filter(Parent.child.has(Child.value > 20))
-    test_cust = row.Customer
-    unpaid_orders = logic_row.session.query(Order)\
-        .filter(Order.AmountOwed > 0, Order.CustomerId == test_cust.Id)\
-        .order_by(Order.OrderDate).all()
-    allocate(from_provider_row=logic_row,
-             to_recipients=unpaid_orders,
-             creating_allocation=PaymentAllocation,
-             while_calling_allocator=each_payment_allocation)
-
-```
+This default presumes the attribute names shown in the code.
+If these do not match your attribute names, copy / alter this
+implementation to your own, and specify it on the constructor
+(line 15).
 
 ## Sample Transactions in `add_payment.py`
 Let's explore [`payment_allocation/tests/add_payment.py`](../blob/master/banking/tests/transfer_funds.py);
@@ -71,7 +54,7 @@ session.commit()
 The test illustrates allocation logic,
 which operates as follows:
 1. The triggering event is the insertion of a ```Payment```, hich:
-1. That runs the Event rule (line 41) that performs the allocation,
+1. That runs the Event rule (line 28) that performs the allocation,
    1. Obtains the list of recipient orders
    1. Invokes allocate, which 
       1. For each recipient (```Order```), it creates a ```PaymentAllocation```
@@ -81,11 +64,11 @@ which operates as follows:
          1. Returns a boolean result indicating whether the
          ```Payment``` has been exhausted
 1. ```PaymentAllocation``` logic fires, which increments
-```Order.AmountPaid``` (per sum rule, line 39)
+```Order.AmountPaid``` (per sum rule, line 26)
 1. That chains to ```Order``` logic, which recomputes ```AmountOwed```
-(per formula rule, line 37)
+(per formula rule, line 24)
 1. That chains to ```Customer``` to adjust the ```Balance```
- (per sum rule, line 35)
+ (per sum rule, line 22)
 
 Logic operation is visible in the log:
 ```
