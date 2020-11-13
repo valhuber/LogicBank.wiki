@@ -53,8 +53,8 @@ def allocate_payment(row: Payment, old_row: Payment, logic_row: LogicRow):
 ```
 
 ## Sample Transactions in `add_payment.py`
-Let's explore [`payment_allocation/tests/add_payment.py`](../blob/master/banking/tests/transfer_funds.py)
-
+Let's explore [`payment_allocation/tests/add_payment.py`](../blob/master/banking/tests/transfer_funds.py);
+here's the key segment:
 
 ```python
 cust_alfki = session.query(models.Customer).filter(models.Customer.Id == "ALFKI").one()
@@ -68,9 +68,10 @@ session.commit()
 
 <figure><img src="../raw/main/images/allocation/logic-diagram.png" width="800"></figure>
 
-The test operates as follows:
+The test illustrates allocation logic,
+which operates as follows:
 1. The triggering event is the insertion of a ```Payment```, hich:
-1. That runs the action rule that performs the allocation,
+1. That runs the Event rule (line 41) that performs the allocation,
    1. Obtains the list of recipient orders
    1. Invokes allocate, which 
       1. For each recipient (```Order```), it creates a ```PaymentAllocation```
@@ -80,11 +81,13 @@ The test operates as follows:
          1. Returns a boolean result indicating whether the
          ```Payment``` has been exhausted
 1. ```PaymentAllocation``` logic fires, which increments
-```Order.AmountPaid```
+```Order.AmountPaid``` (per sum rule, line 39)
 1. That chains to ```Order``` logic, which recomputes ```AmountOwed```
+(per formula rule, line 37)
 1. That chains to ```Customer``` to adjust the ```Balance```
+ (per sum rule, line 35)
 
-Visible in the log:
+Logic operation is visible in the log:
 ```
 Logic Phase:		BEFORE COMMIT          						 - 2020-11-12 10:51:31,094 - logic_logger - DEBUG
 Logic Phase:		ROW LOGIC (sqlalchemy before_flush)			 - 2020-11-12 10:51:31,094 - logic_logger - DEBUG
