@@ -16,7 +16,7 @@ of time.  The allocation pattern eliminated _hundreds_ of lines of code
 that had taken months to develop, was running in minutes instead
 of seconds, and was getting the wrong answer.
 
-#### Budget to Departments, to G/L
+#### Budget, to Departments, to G/L
 In a state government, chosen projects are allocated
 budget for an approved project.  Moreover, the allocation
 was "chained" - the budget was allocated to each departments
