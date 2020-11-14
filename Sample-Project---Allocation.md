@@ -61,9 +61,13 @@ We create the following rules:
 
 #### Logic Logging
 The console log panel at the bottom illustrates how rules
-log their execution.  We'll explore the logic operation
-more below, but it's useful to see how it looks during
-actual development.
+log their execution, including the rule and row state.
+Indention indicates rule chaining - how values changed
+by 1 rule can trigger other rules, even across tables.
+
+The dotted lines show you can correlate your rules to actual execution.
+We'll explore the logic execution more below,
+but it's useful to see how it looks during actual development.
 
 ## Sample Transactions in `add_payment.py`
 Let's explore [`payment_allocation/tests/add_payment.py`](../blob/master/banking/tests/transfer_funds.py);
