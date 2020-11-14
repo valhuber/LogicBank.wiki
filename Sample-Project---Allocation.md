@@ -4,10 +4,44 @@ Allocation is a pattern (more examples below), where:
 > A ```Provider``` allocates to a list of ```Recipients```,
 >creating ```Allocation``` rows.
 
+## The Allocation Pattern; Examples
+The allocation pattern may be unfamiliar,
+but experience has shown it is valuable in
+about 1/3 of applications.  
+Some examples are briefly described below.
 
-## Data Model
+#### Benefits, over Time Period
+In an unemployment system, benefits are allocated over a period
+of time.  The allocation pattern eliminated _hundreds_ of lines of code
+that had taken months to develop, was running in minutes instead
+of seconds, and was getting the wrong answer.
+
+#### Budget to Departments, to G/L
+In a state government, chosen projects are allocated
+budget for an approved project.  Moreover, the allocation
+was "chained" - the budget was allocated to each departments
+General Ledger.  Allocation enabled a project to be completed
+in a weekend that had been running for months.
+
+#### Resources, to Emergency Events
+To manage emergencies such as wild fires, resources
+(e.g, personnel, bulldozers, aircraft) were allocated
+to incidents.
+
+#### Bonus, to Employees
+Our favorite - project completes and the department is awarded a bonus;
+it is allocated to the employees in the department.
+
+#### Bank Payment, to Accounts
+A large logistics company allocates bank payments to a set
+of customer accounts.  A project was completed in a weekend
+that previously required 9 months.
+
+## Sample - Allocate Payment to Outstanding Orders
 For example, imagine a ```Customer``` has a set of outstanding
 ```Orders```, and pays all/several off with a periodic ```Payment```.
+
+### Data Model
 
 <figure><img src="../raw/main/images/allocation/db.png" width="800"></figure>
 
@@ -20,7 +54,6 @@ a ```PaymentAllocation```
    1. Update the ```Order.AmountOwed```, and
    1. Adjust the ```Customer.Balance```
    
-
 ## Logic
 We create the following rules:
 
@@ -143,43 +176,6 @@ Logic Phase:		FLUSH   (sqlalchemy flush processing       	 - 2020-11-13 17:26:46
 add_payment, update completed
 ```
 
-
-## The Allocation Pattern
-The allocation pattern:
-
- > A Provider allocates to a list of Recipients,
-creating Allocation Objects
-
-may be unfamiliar, but experience has shown it is valuable in
-about 1/3 of applications.  Some examples are briefly described below.
-
-
-#### Benefits, over Time Period
-In an unemployment system, benefits are allocated over a period
-of time.  The allocation pattern eliminated _hundreds_ of lines of code
-that had taken months to develop, was running in minutes instead
-of seconds, and was getting the wrong answer.
-
-#### Budget to Departments, to G/L
-In a state government, chosen projects are allocated
-budget for an approved project.  Moreover, the allocation
-was "chained" - the budget was allocated to each departments
-General Ledger.  Allocation enabled a project to be completed
-in a weekend that had been running for months.
-
-#### Resources, to Emergency Events
-To manage emergencies such as wild fires, resources
-(e.g, personnel, bulldozers, aircraft) were allocated
-to incidents.
-
-#### Bonus, to Employees
-Our favorite - project completes and the department is awarded a bonus;
-it is allocated to the employees in the department.
-
-#### Bank Payment, to Accounts
-A large logistics company allocates bank payments to a set
-of customer accounts.  A project was completed in a weekend
-that previously required 9 months.
 
 ## Key Points
 Allocation illustrates some key points regarding logic.
