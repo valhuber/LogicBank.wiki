@@ -70,7 +70,7 @@ SQLAlchemy is one such example, where such support is termed "hybrid attributes"
 
 <figure><img src="../raw/main/images/reps-orders/employee-order-count.png" width="800"></figure>
 
-The `models.py` file contains the Python classes that map to our tables, here, `Employee `(note: the file can be generated).``Some quick background orientation:
+The `models.py` file contains the Python classes that map to our tables, here, `Employee` (note: the file can be generated).  Some quick background orientation:
 
 *   lines 110-115 defined stored columns, so you can code `anEmployee.Salary`
 
