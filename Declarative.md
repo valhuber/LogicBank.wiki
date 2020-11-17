@@ -1,0 +1,68 @@
+The term _Logic_ is Logic Bank was chosen to communicate that logic
+is expressed in both:
+* Rules - spreadsheet like rules
+* Code - conventional Python code, where you
+are passed a LogicRow, which includes
+** Row - an instance of a SQLAlchemy mapped class
+** OldRow - prior contents
+
+Python code is straightforward.  This page provides important
+conceptual background on rules.  Important, because
+using rules is key to realizing the value of Logic Bank.
+
+> In fact, a common mistake in using Logic Bank is to
+> focus Code (events), because they are familiar.
+> Resist this temptation.
+> Rules can save an enormous amount of work,
+> so it's worth learning about them.
+
+## Are Rules Just "refried SQL"?
+
+Recall the rules for inserting the OrderDetails for an order:
+roll up to AmountTotal / Balance and _check credit:
+
+<figure><img src="../raw/main/images/check-credit.png" width="800"></figure>
+
+The `Balance` rule on line 37 may well look like
+a SQL `select sum`:
+```
+balance = select sum...
+```
+Let's explore how they are different
+
+#### SQL statement is "one and done"
+SQL / SQLAlchemy statements embedded in a procedural 
+language (like Python) return an answer, but maintain
+no ongoing "obligation".  If the order amount changes,
+your balance variable is not affected.
+
+#### Declarative are on-going, end-condition "Promises"
+By contrast, the rule on line 37 commands the
+system to "make this so" by the end of every transaction.
+
+No matter how - the system is responsible for how 
+and when to do this.
+
+As described in the overview, the logic engine
+operates as a listener for SQLAlchemy events.
+For each rule, it
+* *watches* for changes in referenced values
+* *reacts* by obtaining the value and assigning it to
+the derived attribute
+* *chains*, if the derived attribute is referenced by
+still other derivations
+
+In the `balance` example, the `watch` logic
+is watching
+* the `AmoutTotal`
+* the `DateShipped`
+* insert, updates and deletes of `Order`
+* the foreign key from `Order` to `Customer`
+
+And, of course, these operate in combinations.  Consider
+the test [`upd_order_reuse.py`](../blob/master/nw/tests/upd_order_reuse.py),
+which illustrates re-use with a number of changes:
+* reassign the order to a different customer
+* change an OrderDetail (eg, "I'll buy 1 WidgetSet, not 5 Widgets")
+   * A different Product
+   * A different Quantity
