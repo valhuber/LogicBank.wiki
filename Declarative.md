@@ -1,3 +1,5 @@
+Under Construction
+
 The term _Logic_ is Logic Bank was chosen to communicate that logic
 is expressed in both:
 * Rules - spreadsheet like rules
@@ -33,8 +35,11 @@ Let's explore how they are different
 
 | Characteristic | Procedural           | Declarative  |
 | ------------- |:-------------:| -----:|
-| Rows      | Only specified rows<br>(e.g, "ALFKI") | All rows |
-| Time      | Instant only      |   All Future Changes |
+| Applies to Rows     | Only specified rows<br>(e.g, "ALFKI") | All rows |
+| Applies to Time      | Instant only <br>"one and done"     |   All Future Changes |
+| Design      | Static     |   Agile |
+| Ordered | Yes | No |
+| Execution | Passive - only if called | Active - call not required |
 
 #### SQL statement is "one and done"
 SQL / SQLAlchemy statements embedded in a procedural 
