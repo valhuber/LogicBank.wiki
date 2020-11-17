@@ -28,7 +28,8 @@ roll up to AmountTotal / Balance and check credit:
 <figure><img src="../raw/main/images/overview/cocktail-logic-bank.png" width="800"></figure>
 
 Consider this `Balance` rule (line 37):
-```
+
+```python
 Rule.sum(derive=Customer.Balance, as_sum_of=Order.AmountTotal,
          where=lambda row: row.ShippedDate is None)  # *not* a sql select sum...
 ```
@@ -37,7 +38,7 @@ This rule looks much the same as this SQLAlchemy query:
 <br>
 <br>
 
-```
+```python
 qry = session.query(Order.CustomerId, func.sum(Order.AmountTotal))\
     .filter(Order.CustomerId == "ALFKI", Order.ShippedDate == None)
 ```
