@@ -13,19 +13,21 @@ the key concepts behind rules.
 The term _**Logic**_ Bank was chosen to communicate that logic
 is expressed in both:
 * Rules: spreadsheet-like expressions for multi-table derivations and constraints
-* Code: conventional Python event-handler code -- you
-are passed a ```LogicRow```, which includes
+* Code: conventional Python event-handler code 
+
+Python code is straightforward.  Your event handler is
+passed a ```LogicRow```, which includes
 
    * ```Row``` - an instance of a SQLAlchemy mapped class
    * ```OldRow``` - prior contents
 
-Python code is straightforward.  This page provides important
+This page provides important
 conceptual background on rules.  Important, because
 using rules is key to realizing the value of Logic Bank.
 
 > In fact, a common mistake in using Logic Bank is to
 > focus Code (events), because they are familiar.
-> Resist this temptation.
+> **Resist this temptation.**
 > Rules can save an enormous amount of work,
 > so it's worth learning about them.
 
@@ -62,36 +64,35 @@ select sum("Order".AmountTotal) from "Order"
    where CustomerId = "ALFKI" and ShippedDate is null
 ```
 
-<br>
+And, it's not so simple as saying "rules are declarative": SQL is declarative too!
 
-Yet, these are _profoundly_ different: the Python code is *procedural*,
-the rule is *declarative*.  This table summarizes the **key differences**,
+Yet, these are _profoundly_ different:
+* the Python code (in which the database call is made) is *procedural*
+* the rule is *declarative*
+
+This table summarizes the **key differences**,
 further discussed below:
 
 
 | Characteristic | Procedural   | Declarative  | Why It Matters |
 | :-------------: |:-------------:| :-----:| :-----:|
 | Reuse     | Not Automatic | Automatic - all Use Cases | 40X Code Reduction |
-| Ordering | Manual | Automatic | Agile Maintenance |
 | Invocation | Passive - only if called | Active - call not required | Quality |
+| Ordering | Manual | Automatic | Agile Maintenance |
 | Design      | Fixed     |   Agile | Agile Design |
 
-### Automatic Reuse
+### Automatic Reuse: "one and done" vs. "forever"
 SQL / SQLAlchemy statements embedded in a procedural 
 language (like Python) return an answer, but maintain
 no ongoing "obligation".  If the order amount changes,
-your balance variable is not affected.
+your balance variable is not affected.  **One and done.**
 
-#### Rules apply to **ALL** rows
-Note the rule does not mention a customer - it applies to **all** customers.
+By contrast, **rules are forever** - they define end-conditions that must
+be satisfied by the end of the transaction, for _all future data access._
+These definitions apply regardless of what updates are made.
+In other words, rules are automatically re-used over Use Cases.
 
-#### Rules apply to **ALL** future updates
-By contrast, the rule on line 37 commands the
-system to "make this so" by the end of every transaction.
-
-No matter how - the system is responsible for how 
-and when to do this.
-
+#### Watch, React and Change - to *all* Updates
 As described in the overview, the logic engine
 operates as a listener for SQLAlchemy events.
 For each rule, it
@@ -116,6 +117,29 @@ which illustrates re-use with a number of changes:
    * A different Product
    * A different Quantity
 
-### Automatic Ordering
-
 ### Automatic Invocation
+Procedural code only runs when it is called, either directly or
+by an event dispatcher.  So, if the code is enforcing
+rules, the burden is on developers to call it.  This can introduce errors:
+"my code was there, you just didn't call it!"
+
+By contrast, you declare rules, but you never call them.  That the job
+of the "watch / react" logic engine.  This eliminates an entire class
+of bugs, so improves quality.
+
+### Automatic Ordering
+A favorite programmer joke I tell is
+
+    How about we reorder the code of your last program?
+    Think it will still run?
+Ha ha, of course not.
+
+But rules do - as the system watches what what was changed,
+its _react_ logic is ordered by dependencies.  These are
+discovered - _by the system_ - automatically.
+
+The payoff is during maintenance.  You just change rules, or add them.
+The system will discover them, ensure they are invoked, and
+in a proper order that reflects their dependencies.
+
+### Automatic Optimizations
