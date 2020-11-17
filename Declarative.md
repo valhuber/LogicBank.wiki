@@ -2,11 +2,12 @@ Under Construction
 
 The term _**Logic**_ Bank was chosen to communicate that logic
 is expressed in both:
-* Rules - spreadsheet like rules
-* Code - conventional Python code, where you
-are passed a LogicRow, which includes
-** Row - an instance of a SQLAlchemy mapped class
-** OldRow - prior contents
+* Rules: spreadsheet-like expressions for multi-table derivations and constraints
+* Code: conventional Python event-handler code -- you
+are passed a ```LogicRow```, which includes
+
+   * ```Row``` - an instance of a SQLAlchemy mapped class
+   * ```OldRow``` - prior contents
 
 Python code is straightforward.  This page provides important
 conceptual background on rules.  Important, because
@@ -27,15 +28,15 @@ roll up to AmountTotal / Balance and check credit:
 
 <figure><img src="../raw/main/images/overview/cocktail-logic-bank.png" width="800"></figure>
 
-Consider this `Balance` rule (line 37):
+Consider this `Balance` **declarative** rule (line 37):
 
 ```python
 Rule.sum(derive=Customer.Balance, as_sum_of=Order.AmountTotal,
          where=lambda row: row.ShippedDate is None)  # *not* a sql select sum...
 ```
 <br>
-This rule looks much the same as this SQLAlchemy query:
-<br>
+
+This rule looks much the same as this SQLAlchemy query embedded in your **procedural** Python code:
 <br>
 
 ```python
@@ -53,9 +54,10 @@ select sum("Order".AmountTotal) from "Order"
 ```
 
 <br>
-Yet, these are *profoundly* different, as summarized here:
-<br>
-<br>
+
+Yet, these are _profoundly_ different: the Python code is *procedural*,
+the rule is *declarative*.  This table summarizes the **key differences**,
+further discussed below:
 
 
 | Characteristic | Procedural   | Declarative  | Why It Matters |
