@@ -21,7 +21,7 @@ using rules is key to realizing the value of Logic Bank.
 Recall the rules for inserting the OrderDetails for an order:
 roll up to AmountTotal / Balance and _check credit:
 
-<figure><img src="../raw/main/images/check-credit.png" width="800"></figure>
+<figure><img src="../raw/main/images/overview/cocktail-logic-bank.png" width="800"></figure>
 
 The `Balance` rule on line 37 may well look like
 a SQL `select sum`:
