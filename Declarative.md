@@ -21,7 +21,7 @@ using rules is key to realizing the value of Logic Bank.
 ## Are Rules Just "refried SQL"?
 
 Recall the rules for inserting the OrderDetails for an order:
-roll up to AmountTotal / Balance and _check credit:
+roll up to AmountTotal / Balance and check credit:
 
 <figure><img src="../raw/main/images/overview/cocktail-logic-bank.png" width="800"></figure>
 
@@ -33,13 +33,12 @@ qry = session.query(models.Order.CustomerId, func.sum(models.Order.AmountTotal))
 ```
 Let's explore how they are different
 
-| Characteristic | Procedural           | Declarative  |
-| ------------- |:-------------:| -----:|
-| Applies to Rows     | Only specified rows<br>(e.g, "ALFKI") | All rows |
-| Applies to Time      | Instant only <br>"one and done"     |   All Future Changes |
-| Design      | Static     |   Agile |
-| Ordered | Yes | No |
-| Execution | Passive - only if called | Active - call not required |
+| Characteristic | Procedural   | Declarative  | Why It Matters |
+| ------------- |:-------------:| -----:| -----:|
+| Applicability     | Specific rows, time | Universal: *all* rows, all time | No Dependency Management Code |
+| Ordering | Manual | Automatic | Agile Maintenance |
+| Invocation | Passive - only if called | Active - call not required | Quality |
+| Design      | Fixed     |   Agile | Agile Design |
 
 #### SQL statement is "one and done"
 SQL / SQLAlchemy statements embedded in a procedural 
