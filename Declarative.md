@@ -1,5 +1,15 @@
 Under Construction
 
+A very reasonable question is:
+
+    How are rules different from SQL?  They are both declarative...
+
+The question is both reasonable... and important.  Rules are are the
+heart of Logic Bank value.  In this document, we'll look into
+the key concepts behind rules.
+
+## Logic: Rules + Code (Python)
+
 The term _**Logic**_ Bank was chosen to communicate that logic
 is expressed in both:
 * Rules: spreadsheet-like expressions for multi-table derivations and constraints
@@ -18,7 +28,6 @@ using rules is key to realizing the value of Logic Bank.
 > Resist this temptation.
 > Rules can save an enormous amount of work,
 > so it's worth learning about them.
->
 
 
 ## Are Rules Just "refried SQL"?
