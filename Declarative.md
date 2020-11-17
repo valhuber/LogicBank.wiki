@@ -79,7 +79,7 @@ further discussed below:
 | Reuse     | Not Automatic | Automatic - all Use Cases | 40X Code Reduction |
 | Invocation | Passive - only if called | Active - call not required | Quality |
 | Ordering | Manual | Automatic | Agile Maintenance |
-| Design      | Fixed     |   Agile | Agile Design |
+| Optimizations      | Manual     |   Automatic | Agile Design |
 
 ### Automatic Reuse: "one and done" vs. "forever"
 SQL / SQLAlchemy statements embedded in a procedural 
@@ -134,8 +134,8 @@ A favorite programmer joke I tell is
     Think it will still run?
 Ha ha, of course not.
 
-But rules do - as the system watches what what was changed,
-its _react_ logic is ordered by dependencies.  These are
+But rules do!  As the system _watches_ what what was changed,
+its _react_ logic is ordered by dependencies.  These dependencies are
 discovered - _by the system_ - automatically.
 
 The payoff is during maintenance.  You just change rules, or add them.
@@ -143,3 +143,35 @@ The system will discover them, ensure they are invoked, and
 in a proper order that reflects their dependencies.
 
 ### Automatic Optimizations
+As developers, we are responsible not only for writing _correct_ code,
+but _performant_ code.  A big part of that is minimizing and optimizing SQL calls.
+
+#### Procedural: _hard codes_ design choices
+Not only is this time consuming, it's _brittle_.  If we discover
+performance issues that require changing the database design,
+we must review / revise all our existing code.
+
+For example, [Denormalization](Denormalization) describes a common pattern where
+we might denormalize to store sums like the customer balance,
+so we can _adjust_ the balance when a new order is added
+(rather than run an expensive `select sum` query).
+
+The problem is that our programs optimizations - or the lack of them -
+are _hard-coded_.  If we add the `Customer.Balance` column, all the
+existing code is oblivious, merrily issuing `select sum` queries.
+
+#### Declarative: automatic optimizations are agile
+The beauty of declarative is that you declare what not how.
+That is, you state the end result, not _how_ to achieve it.
+This is beautifully described in Chris Dates book,
+[What Not How](https://books.google.com/books/about/What_Not_how.html?id=IedVFAyu-30C&source=kp_book_description).
+
+In our example, the customer balance rule leaves it up to
+system _how_ to do it.  Not only does that enable the system
+to automatically optimize (like a SQL optimizer), but it also enables
+it to re-optimize for a new database design, _transparent_ to
+existing code.
+
+So, if we begin a normalized database, then introduce the
+`Customer.Balance` column, the system will stop using expensive
+`select sum` queries, replacing them with _1 row adjustments._
