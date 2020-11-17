@@ -1,5 +1,3 @@
-Under Construction
-
 A very reasonable question is:
 
     How are rules different from SQL?  They are both declarative...
