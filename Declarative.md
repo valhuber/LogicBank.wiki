@@ -170,7 +170,8 @@ In our example, the customer balance rule leaves it up to
 system _how_ to do it.  Not only does that enable the system
 to automatically optimize (like a SQL optimizer), but it also enables
 it to re-optimize for a new database design, _transparent_ to
-existing code.
+existing code.  That enables your team to be agile -
+to change the design without recoding.
 
 So, if we begin a normalized database, then introduce the
 `Customer.Balance` column, the system will stop using expensive
