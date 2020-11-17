@@ -23,12 +23,18 @@ roll up to AmountTotal / Balance and _check credit:
 
 <figure><img src="../raw/main/images/overview/cocktail-logic-bank.png" width="800"></figure>
 
-The `Balance` rule on line 37 may well look like
-a SQL `select sum`:
+The `Balance` rule on line 37 may well look a little like a SQLAlchemy sum query:
 ```
-balance = select sum...
+qry = session.query(models.Order.CustomerId, func.sum(models.Order.AmountTotal))\
+    .filter(models.Order.CustomerId == "ALFKI", models.Order.ShippedDate == None)
+
 ```
 Let's explore how they are different
+
+| Characteristic | Procedural           | Declarative  |
+| ------------- |:-------------:| -----:|
+| Rows      | Only specified rows<br\>(e.g, "ALFKI") | All rows |
+| Time      | Instant only      |   All Future Changes |
 
 #### SQL statement is "one and done"
 SQL / SQLAlchemy statements embedded in a procedural 
@@ -36,7 +42,10 @@ language (like Python) return an answer, but maintain
 no ongoing "obligation".  If the order amount changes,
 your balance variable is not affected.
 
-#### Declarative are on-going, end-condition "Promises"
+#### Rules apply to **ALL** rows
+Note the rule does not mention a customer - it applies to **all** customers.
+
+#### Rules apply to **ALL** future updates
 By contrast, the rule on line 37 commands the
 system to "make this so" by the end of every transaction.
 
