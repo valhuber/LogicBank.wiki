@@ -33,7 +33,7 @@ Let's explore how they are different
 
 | Characteristic | Procedural           | Declarative  |
 | ------------- |:-------------:| -----:|
-| Rows      | Only specified rows<br\>(e.g, "ALFKI") | All rows |
+| Rows      | Only specified rows<br>(e.g, "ALFKI") | All rows |
 | Time      | Instant only      |   All Future Changes |
 
 #### SQL statement is "one and done"
