@@ -29,10 +29,19 @@ roll up to AmountTotal / Balance and check credit:
 
 The `Balance` rule on line 37 may well look a little like a SQLAlchemy sum query:
 ```
+Rule.sum(derive=Customer.Balance, as_sum_of=Order.AmountTotal,
+         where=lambda row: row.ShippedDate is None)  # *not* a sql select sum...
+```
+<br>
+This rule looks much the same as this SQLAlchemy query:
+<br>
+<br>
+
+```
 qry = session.query(Order.CustomerId, func.sum(Order.AmountTotal))\
     .filter(Order.CustomerId == "ALFKI", Order.ShippedDate == None)
 ```
-Let's explore how they are different
+These are *profoundly* different, as summarized here:
 
 | Characteristic | Procedural   | Declarative  | Why It Matters |
 | ------------- |:-------------:| -----:| -----:|
