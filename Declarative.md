@@ -27,7 +27,7 @@ roll up to AmountTotal / Balance and check credit:
 
 <figure><img src="../raw/main/images/overview/cocktail-logic-bank.png" width="800"></figure>
 
-The `Balance` rule on line 37 may well look a little like a SQLAlchemy sum query:
+Consider this `Balance` rule (line 37):
 ```
 Rule.sum(derive=Customer.Balance, as_sum_of=Order.AmountTotal,
          where=lambda row: row.ShippedDate is None)  # *not* a sql select sum...
@@ -41,10 +41,24 @@ This rule looks much the same as this SQLAlchemy query:
 qry = session.query(Order.CustomerId, func.sum(Order.AmountTotal))\
     .filter(Order.CustomerId == "ALFKI", Order.ShippedDate == None)
 ```
-These are *profoundly* different, as summarized here:
+
+<br>
+
+They both seem to be syntactic variations on this sql query:
+
+```sql
+select sum("Order".AmountTotal) from "Order"
+   where CustomerId = "ALFKI" and ShippedDate is null
+```
+
+<br>
+Yet, these are *profoundly* different, as summarized here:
+<br>
+<br>
+
 
 | Characteristic | Procedural   | Declarative  | Why It Matters |
-| ------------- |:-------------:| -----:| -----:|
+| :-------------: |:-------------:| :-----:| :-----:|
 | Reuse     | Not Automatic | Automatic - all Use Cases | 40X Code Reduction |
 | Ordering | Manual | Automatic | Agile Maintenance |
 | Invocation | Passive - only if called | Active - call not required | Quality |
