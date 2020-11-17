@@ -1,6 +1,6 @@
 Under Construction
 
-The term _Logic_ is Logic Bank was chosen to communicate that logic
+The term _**Logic**_ Bank was chosen to communicate that logic
 is expressed in both:
 * Rules - spreadsheet like rules
 * Code - conventional Python code, where you
@@ -17,6 +17,8 @@ using rules is key to realizing the value of Logic Bank.
 > Resist this temptation.
 > Rules can save an enormous amount of work,
 > so it's worth learning about them.
+>
+
 
 ## Are Rules Just "refried SQL"?
 
@@ -27,20 +29,19 @@ roll up to AmountTotal / Balance and check credit:
 
 The `Balance` rule on line 37 may well look a little like a SQLAlchemy sum query:
 ```
-qry = session.query(models.Order.CustomerId, func.sum(models.Order.AmountTotal))\
-    .filter(models.Order.CustomerId == "ALFKI", models.Order.ShippedDate == None)
-
+qry = session.query(Order.CustomerId, func.sum(Order.AmountTotal))\
+    .filter(Order.CustomerId == "ALFKI", Order.ShippedDate == None)
 ```
 Let's explore how they are different
 
 | Characteristic | Procedural   | Declarative  | Why It Matters |
 | ------------- |:-------------:| -----:| -----:|
-| Applicability     | Specific rows, time | Universal: *all* rows, all time | No Dependency Management Code |
+| Reuse     | Not Automatic | Automatic - all Use Cases | 40X Code Reduction |
 | Ordering | Manual | Automatic | Agile Maintenance |
 | Invocation | Passive - only if called | Active - call not required | Quality |
 | Design      | Fixed     |   Agile | Agile Design |
 
-#### SQL statement is "one and done"
+### Automatic Reuse
 SQL / SQLAlchemy statements embedded in a procedural 
 language (like Python) return an answer, but maintain
 no ongoing "obligation".  If the order amount changes,
@@ -79,3 +80,7 @@ which illustrates re-use with a number of changes:
 * change an OrderDetail (eg, "I'll buy 1 WidgetSet, not 5 Widgets")
    * A different Product
    * A different Quantity
+
+### Automatic Ordering
+
+### Automatic Invocation
