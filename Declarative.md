@@ -12,7 +12,9 @@ Let's briefly review Logic Bank.  It is designed to
 automate transaction logic for databases,
 using Python and SQLAlchemy.  Such backend logic
 is a significant element of database systems,
-often nearly half.
+often nearly half.  Logic Bank can reduce 95%
+of your backend code by 40X, using a combination
+of rules and (Python) code.
 
 #### Rules Automate the "Cocktail Napkin Spec"
 We’ve all seen how a clear specification -
