@@ -176,17 +176,15 @@ performance issues that require changing the database design,
 we must review / revise all our existing code.
 
 For example, [Denormalization](Denormalization) describes a common pattern where
-we might denormalize to store sums like the customer balance,
-so the system can:
-
-* _adjust_ the balance when a new order is added
-(rather than run an expensive `select sum` query)
-* _prune_ the rule altogether if the dependent attributes
-(Amount, etc) are not changed
+we might denormalize to store sums like the customer balance.
+This enables an optimization where you can _adjust_
+the balance when a new order is added with a 1-row update
+(rather than run an expensive `select sum` query).
 
 The problem is that our optimization assumptions - or the lack of them -
 are _hard-coded_ into our programs.  If we add the `Customer.Balance` column,
 all the existing code is oblivious, merrily issuing `select sum` queries.
+The optimization is _enabled,_ but not _automated_.
 
 #### Declarative: automatic optimizations are adaptable, agile
 The beauty of declarative is that you declare "what", not "how".
