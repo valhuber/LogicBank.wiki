@@ -1,6 +1,7 @@
 A very reasonable question is:
 
-    How are rules different from SQL?  They are both declarative...
+    How are rules different from SQL?
+    They are both declarative...
 
 The question is both reasonable... and important.  Rules are the
 heart of Logic Bank value.  In this document, we'll look into
@@ -10,22 +11,24 @@ the key concepts behind rules.
 Let's briefly review Logic Bank.
 
 #### Rules Automate the "Cocktail Napkin Spec"
-The key concept behind Logic Base is that clear specifications
-of a few lines of spec baloon into hundreds of lines of code.
+The key concept behind Logic Base is a clear specification
+of a few lines balloons into hundreds of lines of code.
 This leads to the key design objective:
 
-    Introduce Spreadsheet-like Rules Rules
-    to Automate the "Cocktail Napkin Spec"
+    Introduce Spreadsheet-like Rules to
+    Automate the "Cocktail Napkin Spec"
 
 <figure><img src="../raw/main/images/overview/cocktail-logic-bank.png" width="800"></figure>
 
 In the diagram above, the rules are declared on lines 34-43.
 
-#### Python for Extensibility, Managability
+#### Python for Extensibility, Manageability
 The term _**Logic**_ Bank was chosen to communicate that logic
-is expressed in both:
-* Rules: spreadsheet-like expressions for multi-table derivations and constraints
-* Code: conventional Python event-handler code 
+is expressed not only in rules, but also code.  That leads
+to the second key design objective:
+
+    Rules must be complemented by code for extensibility,
+    and manageability (debugging, source control, etc). 
 
 Python code is straightforward: your event handler is
 passed a `LogicRow`, which includes
@@ -36,16 +39,21 @@ passed a `LogicRow`, which includes
 Python extensibility is shown on line 45, invoking
 the Python event-handler code on line 26.
 
-So events are familiar, whereaas rules are less familiar.
+----
+
+So, while events are familiar, rules are less familiar
+but the key to unlocking value.
 This page provides important conceptual background on rules,
 so you can use them effectively.
 
 ## Are Rules Just "Refried SQL"?
+Returning to our original question:
 
-Recall the rules for inserting the OrderDetails for an order:
-roll up to AmountTotal / Balance and check credit:
+    How are rules different from SQL?
+    They are both declarative...
 
-Consider this `Balance` **declarative** rule (line 37):
+From our rule example above, consider the
+`Balance` **declarative** rule (line 37):
 
 ```python
 Rule.sum(derive=Customer.Balance, as_sum_of=Order.AmountTotal,
@@ -71,15 +79,15 @@ select sum("Order".AmountTotal) from "Order"
    where CustomerId = "ALFKI" and ShippedDate is null
 ```
 
-And, it's not so simple as saying "rules are declarative": SQL is declarative too!
+And, it's not so simple as saying "rules are declarative":
+SQL is declarative too!  Yet, these are _profoundly_ different:
+* while sql query is a declarative command,
+it's _embedded in **procedural** Python code_
 
-Yet, these are _profoundly_ different:
-* while sql query is a declarative command, it's _embedded in **procedural** Python code_
 * the rule is *declarative,* completed (not embedded)
 
 This table summarizes the **key differences**,
 further discussed below:
-
 
 | Characteristic | Procedural   | Declarative  | Why It Matters |
 | :-------------: |:-------------:| :-----:| :-----:|
