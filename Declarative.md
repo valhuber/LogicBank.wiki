@@ -68,8 +68,8 @@ select sum("Order".AmountTotal) from "Order"
 And, it's not so simple as saying "rules are declarative": SQL is declarative too!
 
 Yet, these are _profoundly_ different:
-* the Python code (in which the database call is made) is *procedural*
-* the rule is *declarative*
+* while sql query is a declarative command, it's _embedded in **procedural** Python code_
+* the rule is *declarative,* completed (not embedded)
 
 This table summarizes the **key differences**,
 further discussed below:
