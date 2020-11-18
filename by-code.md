@@ -85,7 +85,8 @@ from the `add_order` test)
    
 ## Example 2 - Ship / Unship an Order: Adjust Balance
 
-Execution begins in [`nw/tests/upd_order_shipped.py`](../blob/master/nw/tests/upd_order_shipped.py).
+Execution begins in [`nw/tests/upd_order_shipped.py`](../blob/master/nw/tests/upd_order_shipped.py),
+and follows the same paths described above.
 
 Here we explore **old values** - we need
 to see what the `ShippedDate` *was*, and
