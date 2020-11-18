@@ -6,8 +6,22 @@ The question is both reasonable... and important.  Rules are the
 heart of Logic Bank value.  In this document, we'll look into
 the key concepts behind rules.
 
-## Logic: Rules + Code (Python)
+## Logic Bank Bakground
+Let's briefly review Logic Bank.
 
+#### Rules Automate the "Cocktail Napkin Spec"
+The key concept behind Logic Base is that clear specifications
+of a few lines of spec baloon into hundreds of lines of code.
+This leads to the key design objective:
+
+    Introduce Spreadsheet-like Rules Rules
+    to Automate the "Cocktail Napkin Spec"
+
+<figure><img src="../raw/main/images/overview/cocktail-logic-bank.png" width="800"></figure>
+
+In the diagram above, the rules are declared on lines 34-43.
+
+#### Python for Extensibility, Managability
 The term _**Logic**_ Bank was chosen to communicate that logic
 is expressed in both:
 * Rules: spreadsheet-like expressions for multi-table derivations and constraints
@@ -19,25 +33,17 @@ passed a `LogicRow`, which includes
    * ```Row``` - an instance of a SQLAlchemy mapped class
    * ```OldRow``` - prior contents
 
-Rules are less familiar.  This page provides important conceptual background on rules,
+Python extensibility is shown on line 45, invoking
+the Python event-handler code on line 26.
+
+So events are familiar, whereaas rules are less familiar.
+This page provides important conceptual background on rules,
 so you can use them effectively.
-
-> A common mistake in using Logic Bank is to
-> focus on Code (events),
-> because they are familiar.
->
-> **Resist this temptation.**
->
-> Rules can save an enormous amount of work,
-> so it's worth learning about them.
-
 
 ## Are Rules Just "Refried SQL"?
 
 Recall the rules for inserting the OrderDetails for an order:
 roll up to AmountTotal / Balance and check credit:
-
-<figure><img src="../raw/main/images/overview/cocktail-logic-bank.png" width="800"></figure>
 
 Consider this `Balance` **declarative** rule (line 37):
 
