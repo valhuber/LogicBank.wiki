@@ -10,7 +10,9 @@ the key concepts behind rules.
 ## Logic Bank Background: Logic = Rules + Code
 Let's briefly review Logic Bank.  It is designed to
 automate transaction logic for databases,
-using Python and SQLAlchemy.
+using Python and SQLAlchemy.  Such backend logic
+is a significant element of database systems,
+often nearly half.
 
 #### Rules Automate the "Cocktail Napkin Spec"
 We’ve all seen how a clear specification -
