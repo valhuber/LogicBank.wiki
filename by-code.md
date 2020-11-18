@@ -48,7 +48,7 @@ nor its adjustment to Products.
 
 * `test` asserts fail since counts are not implemented in the legacy code
 
-## Add Order: Check Credit
+## Example1 - Add Order: Check Credit
 
 Here we focus on placing an
 order, and checking credit. The focus here
@@ -68,7 +68,7 @@ These forward `before_flush` events to
 and [`nw/logic/legacy/order_code.py`](../blob/master/nw/logic/legacy/order_code.py).
 
 
-### Adjustment Logic
+#### Adjustment Logic
 Adjustments require we access/update rows that were not in the dirty list.
 Observations
 * for attached parents (like customer, arising
@@ -83,7 +83,9 @@ from the `add_order` test)
    (`customer_update(customer, old_customer, a_session)`)
    
    
-## Ship / Unship an Order: Adjust Balance
+## Example 2 - Ship / Unship an Order: Adjust Balance
+
+Execution begins in [`nw/tests/upd_order_shipped.py`](../blob/master/nw/tests/upd_order_shipped.py).
 
 Here we explore **old values** - we need
 to see what the `ShippedDate` *was*, and
