@@ -13,8 +13,8 @@ is expressed in both:
 * Rules: spreadsheet-like expressions for multi-table derivations and constraints
 * Code: conventional Python event-handler code 
 
-Python code is straightforward.  Your event handler is
-passed a ```LogicRow```, which includes
+Python code is straightforward: your event handler is
+passed a `LogicRow`, which includes
 
    * ```Row``` - an instance of a SQLAlchemy mapped class
    * ```OldRow``` - prior contents
