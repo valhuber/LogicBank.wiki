@@ -131,10 +131,10 @@ The 5 rules above dictate the system behavior:
    * compute the new order Amount (per the new Quantity and Product Price)
    * adjust the new customer balance by the new Amount
 
->>    The end-result is that you no longer need to write all
->>    the tedious dependency management logic.  And that's
->>    where all the work is, which is why rules are
->>    [40X more concise than code](by-code)
+> The end-result is that you no longer need to write all
+> the tedious dependency management logic.  And that's
+> where all the work is, which is why rules are
+> [40X more concise than code](by-code)
 
 ### Automatic Invocation
 Procedural code only runs when it is called, either directly or
@@ -159,7 +159,8 @@ But rules do!  As the system _watches_ what was changed,
 its _react_ logic is ordered by dependencies.  These dependencies are
 discovered - _by the system_ - automatically.
 
-    The payoff is during maintenance.  You just change rules, or add them.
+    Automatic Invocation pays off during maintenance.
+    You just change rules, or add them.
     The system will discover them, ensure they are invoked, and
     in a proper order that reflects their dependencies.
 
@@ -194,7 +195,7 @@ to automatically optimize (like a SQL optimizer), but it also enables
 it to adapt: _re-optimize_ for a new database design, _transparently_ to
 existing code.
 
-    That enables your team to be agile -
+    Automatic reoptimization enables your team to be agile -
     to change the design without recoding.
 
 So, if we begin a normalized database, then introduce the
