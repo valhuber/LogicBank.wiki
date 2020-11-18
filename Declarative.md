@@ -24,7 +24,7 @@ conceptual background on rules.  Important, because
 using rules is key to realizing the value of Logic Bank.
 
 > In fact, a common mistake in using Logic Bank is to
-> focus Code (events), because they are familiar.
+> focus on Code (events), because they are familiar.
 > **Resist this temptation.**
 > Rules can save an enormous amount of work,
 > so it's worth learning about them.
@@ -158,16 +158,16 @@ The problem is that our programs optimizations - or the lack of them -
 are _hard-coded_.  If we add the `Customer.Balance` column, all the
 existing code is oblivious, merrily issuing `select sum` queries.
 
-#### Declarative: automatic optimizations are agile
+#### Declarative: automatic optimizations are adaptable, agile
 The beauty of declarative is that you declare what not how.
 That is, you state the end result, not _how_ to achieve it.
-This is beautifully described in Chris Dates book,
+This is eloquently described in Chris Dates' book,
 [What Not How](https://books.google.com/books/about/What_Not_how.html?id=IedVFAyu-30C&source=kp_book_description).
 
 In our example, the customer balance rule leaves it up to
 system _how_ to do it.  Not only does that enable the system
 to automatically optimize (like a SQL optimizer), but it also enables
-it to re-optimize for a new database design, _transparent_ to
+it to adapt: _re-optimize_ for a new database design, _transparently_ to
 existing code.  That enables your team to be agile -
 to change the design without recoding.
 
