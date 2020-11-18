@@ -127,7 +127,7 @@ which illustrates re-use with a number of changes:
    * A different Product
    * A different Quantity
    
-The 5 rules above dictate the system behavior:
+The 5 rules above dictate the following system behavior:
    * reduce the old customer balance by the old Amount,
    * compute the new order Amount (per the new Quantity and Product Price)
    * adjust the new customer balance by the new Amount
@@ -146,11 +146,11 @@ rules, the burden is on developers to call it.  This can introduce errors:
 By contrast, you _declare_ rules, but you never _call_ them.  That is the job
 of the "watch / react" logic engine.
 
-    This eliminates an entire class
+    Autaomatic Invocation eliminates an entire class
     of "corner-case" bugs, so improves quality.
 
 ### Automatic Ordering by System-Discovered Dependencies
-A favorite programmer joke I tell is
+A favorite programmer joke I tell is:
 
     How about we reorder the code of your last program?
     Think it will still run?
@@ -170,7 +170,7 @@ As developers, we are responsible not only for writing _correct_ code,
 but also _performant_ code.  A big part of that is
 minimizing and optimizing SQL calls.
 
-#### Procedural: _hard codes_ design choices
+#### Procedural: design choices are _hard-coded_
 Not only is this time consuming, it's _brittle_.  If we discover
 performance issues that require changing the database design,
 we must review / revise all our existing code.
