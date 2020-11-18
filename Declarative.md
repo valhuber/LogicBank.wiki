@@ -7,7 +7,7 @@ The question is both reasonable... and important.  Rules are the
 heart of Logic Bank value.  In this document, we'll look into
 the key concepts behind rules.
 
-## Logic Bank Bakground
+## Logic Bank Background
 Let's briefly review Logic Bank.
 
 #### Rules Automate the "Cocktail Napkin Spec"
