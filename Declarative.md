@@ -23,7 +23,8 @@ Rules are less familiar.  This page provides important conceptual background on 
 so you can use them effectively.
 
 > A common mistake in using Logic Bank is to
-> focus on Code (events), because they are familiar.
+> focus on Code (events),
+> because they are familiar.
 >
 > **Resist this temptation.**
 >
@@ -31,7 +32,7 @@ so you can use them effectively.
 > so it's worth learning about them.
 
 
-## Are Rules Just "refried SQL"?
+## Are Rules Just "Refried SQL"?
 
 Recall the rules for inserting the OrderDetails for an order:
 roll up to AmountTotal / Balance and check credit:
