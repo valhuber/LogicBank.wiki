@@ -131,10 +131,10 @@ The 5 rules above dictate the system behavior:
    * compute the new order Amount (per the new Quantity and Product Price)
    * adjust the new customer balance by the new Amount
 
-    The end-result is that you no longer need to write all
-    the tedious dependency management logic.  And that's
-    where all the work is, which is why rules are
-    [40X more concise than code](by-code)
+>>    The end-result is that you no longer need to write all
+>>    the tedious dependency management logic.  And that's
+>>    where all the work is, which is why rules are
+>>    [40X more concise than code](by-code)
 
 ### Automatic Invocation
 Procedural code only runs when it is called, either directly or
