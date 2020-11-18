@@ -23,7 +23,7 @@ This leads to the key design objective for Logic Bank:
     Automate the "Cocktail Napkin Spec"
 
 Below is the implementation of our cocktail napkin spec
-To check credit:
+to _check credit:_
 
 <figure><img src="../raw/main/images/overview/cocktail-logic-bank.png" width="800"></figure>
 
