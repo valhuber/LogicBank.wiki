@@ -22,6 +22,9 @@ This leads to the key design objective for Logic Bank:
     Introduce Spreadsheet-like Rules to
     Automate the "Cocktail Napkin Spec"
 
+Below is the implementation of our cocktail napkin spec
+To check credit:
+
 <figure><img src="../raw/main/images/overview/cocktail-logic-bank.png" width="800"></figure>
 
 In the diagram above, the rules are declared on lines 34-43.
