@@ -21,11 +21,15 @@ This leads to the key design objective:
 <figure><img src="../raw/main/images/overview/cocktail-logic-bank.png" width="800"></figure>
 
 In the diagram above, the rules are declared on lines 34-43.
+The 5 rules shown replace several hundred lines of code,
+as [shown here](by-code).
 
 #### Python for Extensibility, Manageability
 The term _**Logic**_ Bank was chosen to communicate that logic
-is expressed not only in rules, but also code.  That leads
-to the second key design objective:
+is expressed not only in rules, but also code.
+
+While rules are powerful, they cannot automate _everything_.
+That leads to the second key design objective:
 
     Rules must be complemented by code for extensibility,
     and manageability (debugging, source control, etc). 
@@ -41,8 +45,8 @@ the Python event-handler code on line 26.
 
 ----
 
-So, while events are familiar, rules are less familiar
-but the key to unlocking value.
+So, `Logic = Rules + Code`.  Code is familiar,
+rules are less familiar but key to unlocking value.
 This page provides important conceptual background on rules,
 so you can use them effectively.
 
