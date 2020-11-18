@@ -177,9 +177,9 @@ we must review / revise all our existing code.
 
 For example, [Denormalization](Denormalization) describes a common pattern where
 we might denormalize to store sums like the customer balance,
-so the system can
+so the system can:
 
-*_adjust_ the balance when a new order is added
+* _adjust_ the balance when a new order is added
 (rather than run an expensive `select sum` query)
 * _prune_ the rule altogether if the dependent attributes
 (Amount, etc) are not changed
