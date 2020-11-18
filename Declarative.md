@@ -2,7 +2,7 @@ A very reasonable question is:
 
     How are rules different from SQL?  They are both declarative...
 
-The question is both reasonable... and important.  Rules are are the
+The question is both reasonable... and important.  Rules are the
 heart of Logic Bank value.  In this document, we'll look into
 the key concepts behind rules.
 
@@ -19,13 +19,14 @@ passed a ```LogicRow```, which includes
    * ```Row``` - an instance of a SQLAlchemy mapped class
    * ```OldRow``` - prior contents
 
-This page provides important
-conceptual background on rules.  Important, because
-using rules is key to realizing the value of Logic Bank.
+Rules are less familiar.  This page provides important conceptual background on rules,
+so you can use them effectively.
 
-> In fact, a common mistake in using Logic Bank is to
+> A common mistake in using Logic Bank is to
 > focus on Code (events), because they are familiar.
+>
 > **Resist this temptation.**
+>
 > Rules can save an enormous amount of work,
 > so it's worth learning about them.
 
@@ -45,7 +46,8 @@ Rule.sum(derive=Customer.Balance, as_sum_of=Order.AmountTotal,
 ```
 <br>
 
-This rule looks much the same as this SQLAlchemy query embedded in your **procedural** Python code:
+This rule looks much the same as this SQLAlchemy query
+embedded in your **procedural** Python code:
 <br>
 
 ```python
@@ -85,8 +87,9 @@ language (like Python) return an answer, but maintain
 no ongoing "obligation".  If the order amount changes,
 your balance variable is not affected.  **One and done.**
 
-By contrast, **rules are forever** - they define end-conditions that must
-be satisfied by the end of the transaction, for _all future data access._
+By contrast, **rules are forever** - they define _end-conditions_ that must
+be satisfied by the end of every transaction,
+for _all future data access, for all rows._
 These definitions apply regardless of what updates are made.
 In other words, rules are automatically re-used over Use Cases.
 
@@ -100,7 +103,7 @@ the derived attribute
 * *chains*, if the derived attribute is referenced by
 still other derivations
 
-In the `balance` example, the `watch` logic
+So, in the `balance` example, the `watch` logic
 is watching
 * the `AmoutTotal`
 * the `DateShipped`
@@ -114,6 +117,16 @@ which illustrates re-use with a number of changes:
 * change an OrderDetail (eg, "I'll buy 1 WidgetSet, not 5 Widgets")
    * A different Product
    * A different Quantity
+   
+The 5 rules above dictate the system behavior:
+   * reduce the old customer balance by the old Amount,
+   * compute the new order Amount (per the new Quantity and Product Price)
+   * adjust the new customer balance by the new Amount
+
+    The end-result is that you no longer need to write all
+    the tedious dependency management logic.  And that's
+    where all the work is, which is why rules are
+    [40X more concise than code](by-code)
 
 ### Automatic Invocation
 Procedural code only runs when it is called, either directly or
@@ -121,28 +134,31 @@ by an event dispatcher.  So, if the code is enforcing
 rules, the burden is on developers to call it.  This can introduce errors:
 "my code was there, you just didn't call it!"
 
-By contrast, you declare rules, but you never call them.  That the job
-of the "watch / react" logic engine.  This eliminates an entire class
-of bugs, so improves quality.
+By contrast, you _declare_ rules, but you never _call_ them.  That is the job
+of the "watch / react" logic engine.
 
-### Automatic Ordering
+    This eliminates an entire class
+    of "corner-case" bugs, so improves quality.
+
+### Automatic Ordering by System-Discovered Dependencies
 A favorite programmer joke I tell is
 
     How about we reorder the code of your last program?
     Think it will still run?
 Ha ha, of course not.
 
-But rules do!  As the system _watches_ what what was changed,
+But rules do!  As the system _watches_ what was changed,
 its _react_ logic is ordered by dependencies.  These dependencies are
 discovered - _by the system_ - automatically.
 
-The payoff is during maintenance.  You just change rules, or add them.
-The system will discover them, ensure they are invoked, and
-in a proper order that reflects their dependencies.
+    The payoff is during maintenance.  You just change rules, or add them.
+    The system will discover them, ensure they are invoked, and
+    in a proper order that reflects their dependencies.
 
 ### Automatic Optimizations
 As developers, we are responsible not only for writing _correct_ code,
-but _performant_ code.  A big part of that is minimizing and optimizing SQL calls.
+but also _performant_ code.  A big part of that is
+minimizing and optimizing SQL calls.
 
 #### Procedural: _hard codes_ design choices
 Not only is this time consuming, it's _brittle_.  If we discover
@@ -154,12 +170,12 @@ we might denormalize to store sums like the customer balance,
 so we can _adjust_ the balance when a new order is added
 (rather than run an expensive `select sum` query).
 
-The problem is that our programs optimizations - or the lack of them -
-are _hard-coded_.  If we add the `Customer.Balance` column, all the
-existing code is oblivious, merrily issuing `select sum` queries.
+The problem is that our optimization assumptions - or the lack of them -
+are _hard-coded_ into our programs.  If we add the `Customer.Balance` column,
+all the existing code is oblivious, merrily issuing `select sum` queries.
 
 #### Declarative: automatic optimizations are adaptable, agile
-The beauty of declarative is that you declare what not how.
+The beauty of declarative is that you declare "what", not "how".
 That is, you state the end result, not _how_ to achieve it.
 This is eloquently described in Chris Dates' book,
 [What Not How](https://books.google.com/books/about/What_Not_how.html?id=IedVFAyu-30C&source=kp_book_description).
@@ -168,9 +184,26 @@ In our example, the customer balance rule leaves it up to
 system _how_ to do it.  Not only does that enable the system
 to automatically optimize (like a SQL optimizer), but it also enables
 it to adapt: _re-optimize_ for a new database design, _transparently_ to
-existing code.  That enables your team to be agile -
-to change the design without recoding.
+existing code.
+
+    That enables your team to be agile -
+    to change the design without recoding.
 
 So, if we begin a normalized database, then introduce the
 `Customer.Balance` column, the system will stop using expensive
 `select sum` queries, replacing them with _1 row adjustments._
+
+-----
+
+Rules are a different way of thinking, where you 
+focus on the result, not the how.  Rules are declarative,
+profoundly different from procedural programming:
+
+* It's logic you don't call, order or optimize.  
+
+* You don't worry about tedious dependency management.
+
+* You can make design changes (such as denormalization,
+or new rules) without impacting existing code.
+
+* It's remarkably more concise, so you are done sooner. 
