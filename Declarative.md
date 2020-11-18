@@ -8,7 +8,9 @@ heart of Logic Bank value.  In this document, we'll look into
 the key concepts behind rules.
 
 ## Logic Bank Background: Logic = Rules + Code
-Let's briefly review Logic Bank.
+Let's briefly review Logic Bank.  It is designed to
+automate transaction logic for databases,
+using Python and SQLAlchemy.
 
 #### Rules Automate the "Cocktail Napkin Spec"
 The key concept behind Logic Base is a clear specification
