@@ -13,9 +13,9 @@ automate transaction logic for databases,
 using Python and SQLAlchemy.
 
 #### Rules Automate the "Cocktail Napkin Spec"
-The key concept behind Logic Base is a clear specification
-of a few lines balloons into hundreds of lines of code.
-This leads to the key design objective:
+We’ve all seen how a clear specification -
+just a few lines - balloons into hundreds of lines of code.
+This leads to the key design objective for Logic Bank:
 
     Introduce Spreadsheet-like Rules to
     Automate the "Cocktail Napkin Spec"
