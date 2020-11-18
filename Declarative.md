@@ -32,9 +32,6 @@ The 5 rules shown replace several hundred lines of code,
 as [shown here](by-code).
 
 #### Python for Extensibility, Manageability
-The term _**Logic**_ Bank was chosen to communicate that logic
-is expressed not only in rules, but also code.
-
 While rules are powerful, they cannot automate _everything_.
 That leads to the second key design objective:
 
