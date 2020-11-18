@@ -93,6 +93,14 @@ for _all future data access, for all rows._
 These definitions apply regardless of what updates are made.
 In other words, rules are automatically re-used over Use Cases.
 
+In fact, the rule above could be accurately written as:
+
+```python
+For all Customers and all Transactions:
+    Rule.sum(derive=Customer.Balance, as_sum_of=Order.AmountTotal,
+             where=lambda row: row.ShippedDate is None)  # *not* a sql select sum...
+```
+
 #### Watch, React and Change - to *all* Updates
 As described in the overview, the logic engine
 operates as a listener for SQLAlchemy events.
