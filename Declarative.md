@@ -241,6 +241,21 @@ So, if we begin with a normalized database, then introduce the
 `select sum` queries, replacing them with _1 row adjustments._
 
 -----
+## Summary
+So, back to our original question:
+
+    How are rules different from SQL?
+    They are both declarative...
+
+We can now answer:
+
+    SQL is a declarative command, but called from procedural code...
+       Procedural code is manually invoked, ordered and optimized.
+
+    Rules are declarative backend...
+       Rules are automatically invoked, ordered and optimized.
+  
+The result is 40X more concise than procedural code, higher quality, and more agile.
 
 Rules are a different way of thinking, where you 
 focus on the result, not the how.  Rules are declarative,
