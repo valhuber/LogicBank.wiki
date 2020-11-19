@@ -248,7 +248,7 @@ So, back to our original question:
     They are both declarative...
 
 We can now answer.  Rules are a different way of thinking, where you 
-focus on _**what** not the how:_
+focus on _**what** not how:_
 
     SQL is a declarative command, but called from procedural code...
        Procedural code is manually invoked, ordered and optimized.
