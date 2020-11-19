@@ -1,6 +1,6 @@
 This page shows a conventional
 approach to building logic by
-manual code.  Contrast first 
+manual legacy code.  Contrast first 
 5 rules below, which would otherwise
 require the 200 lines of code 
 described here.
