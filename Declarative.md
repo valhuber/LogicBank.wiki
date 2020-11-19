@@ -165,10 +165,12 @@ The 5 rules above dictate the following system behavior:
    * compute the new order Amount (per the new Quantity and Product Price)
    * adjust the new customer balance by the new Amount
 
-> The end-result is that you no longer need to write all
-> the tedious dependency management logic.  And that's
-> where all the work is, which is why rules are
-> [40X more concise than code](by-code).
+####Automatic "Watch" Logic: 40X Code Savings
+Dependency Management - checking to see what has changed - is another term for the "watch" logic.  In you study the no-rules "legacy" code [shown here](), with a [walk-through here](by-code)), that's where all the work is.
+
+By moving this to the logic engine, you get massive code savings.  It's the key reason why rules are 40X more concise than code.  To visualize:
+
+<figure><img src="../raw/main/images/overview/rules-vs-code.png" width="800"></figure>
 
 ### Automatic Invocation
 Procedural code only runs when it is called, either directly or
