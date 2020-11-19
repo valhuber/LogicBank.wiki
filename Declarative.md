@@ -148,7 +148,7 @@ still other derivations
 So, in the `balance` example, the `watch` logic
 is watching
 * the `AmoutTotal`
-* the `DateShipped`
+* the `ShippedDate`
 * insert, updates and deletes of `Order`
 * the foreign key from `Order` to `Customer`
 
@@ -168,7 +168,7 @@ The 5 rules above dictate the following system behavior:
 > The end-result is that you no longer need to write all
 > the tedious dependency management logic.  And that's
 > where all the work is, which is why rules are
-> [40X more concise than code](by-code)
+> [40X more concise than code](by-code).
 
 ### Automatic Invocation
 Procedural code only runs when it is called, either directly or
@@ -179,7 +179,7 @@ rules, the burden is on developers to call it.  This can introduce errors:
 By contrast, you _declare_ rules, but you never _call_ them.  That is the job
 of the "watch / react" logic engine.
 
-    Autaomatic Invocation eliminates an entire class
+    Automatic Invocation eliminates an entire class
     of "corner-case" bugs, so improves quality.
 
 ### Automatic Ordering by System-Discovered Dependencies
@@ -223,9 +223,9 @@ The optimization is _enabled,_ but not _automated_.
 The beauty of declarative is that you declare "what", not "how".
 That is, you state the end result, not _how_ to achieve it.
 This is eloquently described in Chris Dates' book,
-[What Not How](https://books.google.com/books/about/What_Not_how.html?id=IedVFAyu-30C&source=kp_book_description).
+[_What Not How_](https://books.google.com/books/about/What_Not_how.html?id=IedVFAyu-30C&source=kp_book_description).
 
-In our example, the customer balance rule leaves it up to
+In our example, the customer balance rule leaves it up to the
 system _how_ to do it.  Not only does that enable the system
 to automatically optimize (like a SQL optimizer), but it also enables
 it to adapt: _re-optimize_ for a new database design, _transparently_ to
@@ -234,7 +234,7 @@ existing code.
     Automatic reoptimization enables your team to be agile -
     to change the design without recoding.
 
-So, if we begin a normalized database, then introduce the
+So, if we begin with a normalized database, then introduce the
 `Customer.Balance` column, the system will stop using expensive
 `select sum` queries, replacing them with _1 row adjustments._
 
