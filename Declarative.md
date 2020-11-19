@@ -125,7 +125,7 @@ In other words, rules are automatically re-used over Use Cases.
 
 In fact, the rule above could be accurately stated as as:
 
-```
+```python
     """
     For all Customers and all Transactions,
     Update the Customers' balance (iff required)
