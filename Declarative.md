@@ -258,14 +258,4 @@ We can now answer:
 The result is 40X more concise than procedural code, higher quality, and more agile.
 
 Rules are a different way of thinking, where you 
-focus on the result, not the how.  Rules are declarative,
-profoundly different from procedural programming:
-
-* It's logic you don't call, order or optimize.  
-
-* You don't worry about tedious dependency management.
-
-* You can make design changes (such as denormalization,
-or new rules) without impacting existing code.
-
-* It's remarkably more concise, so you are done sooner. 
+focus on the result, not the how.
