@@ -5,6 +5,8 @@ manual legacy code.  Contrast first
 require the 200 lines of code 
 described here.
 
+> For a conceptual background, see [Declarative](Declarative)
+
 ## Logic Specifications (recap)
 The logic requirements can be summarized in the
 following rule-based specification:
