@@ -14,9 +14,10 @@ based on Python and SQLAlchemy.  Such backend logic
 is a significant element of database systems,
 often nearly half.
 
-Logic Bank can reduce 95%
-of your backend code by 40X, using a combination
-of rules and (Python) code.  Find out more, [here](home).
+            Logic Bank can reduce 95% of your backend code by 40X,
+            using a combination of Rules and (Python) code.
+    
+Find out more, [here](home).
 
 #### Rules Automate the "Cocktail Napkin Spec"
 We’ve all seen how a clear specification -
@@ -56,6 +57,7 @@ the Python event-handler code on line 26.
 
 So, `Logic = Rules + Code`.  Code is familiar,
 rules are less familiar but key to unlocking value.
+
 This page provides important conceptual background on rules,
 so you can use them effectively.
 
@@ -97,7 +99,7 @@ SQL is declarative too!  Yet, these are _profoundly_ different:
 * while sql query is a declarative command,
 it's _embedded in **procedural** Python code_
 
-* the rule is *declarative,* completed (not embedded)
+* the rule is *declarative,* completely (not embedded)
 
 This table summarizes the **key differences**,
 further discussed below:
@@ -121,12 +123,16 @@ for _all future data access, for all rows._
 These definitions apply regardless of what updates are made.
 In other words, rules are automatically re-used over Use Cases.
 
-In fact, the rule above could be accurately written as:
+In fact, the rule above could be accurately stated as as:
 
-```python
-For all Customers and all Transactions:
-    Rule.sum(derive=Customer.Balance, as_sum_of=Order.AmountTotal,
-             where=lambda row: row.ShippedDate is None)  # *not* a sql select sum...
+```
+    """
+    For all Customers and all Transactions,
+    Update the Customers' balance (iff required)
+    so that it is the sum of the unshipped order totals.
+    """
+Rule.sum(derive=Customer.Balance, as_sum_of=Order.AmountTotal,
+         where=lambda row: row.ShippedDate is None)  # *not* a sql select sum...
 ```
 
 #### Watch, React and Change - to *all* Updates
