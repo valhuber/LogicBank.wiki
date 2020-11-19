@@ -165,7 +165,7 @@ The 5 rules above dictate the following system behavior:
    * compute the new order Amount (per the new Quantity and Product Price)
    * adjust the new customer balance by the new Amount
 
-####Automatic "Watch" Logic: 40X Code Savings
+#### Automatic "Watch" Logic: 40X Code Savings
 Dependency Management - checking to see what has changed - is another term for the "watch" logic.  In you study the no-rules "legacy" code [shown here](), with a [walk-through here](by-code)), that's where all the work is.
 
 By moving this to the logic engine, you get massive code savings.  It's the key reason why rules are 40X more concise than code.  To visualize:
