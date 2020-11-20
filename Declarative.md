@@ -240,6 +240,13 @@ So, if we begin with a normalized database, then introduce the
 `Customer.Balance` column, the system will stop using expensive
 `select sum` queries, replacing them with _1 row adjustments._
 
+## Like a Spreadsheet
+We often use the spreadsheet metaphor to describe rule operation.
+Logic Bank seeks to provide the same value for database backends
+as spreadsheets do for financial analysis:
+
+<figure><img src="../raw/main/images/overview/like-a-spreadsheet.png" width="800"></figure>
+
 -----
 ## Summary
 So, back to our original question:
