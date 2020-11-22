@@ -96,5 +96,5 @@ cd receiving_project
 # fails to build: virtualenv venv --no-wheel --no-pip --no-setuptools
 virtualenv venv
 source venv/bin/activate
-pip install /Users/val/python/pycharm/LogicBank
+pip install /Users/val/dev/LogicBank
 ```
