@@ -2,6 +2,12 @@
 This illustrates complex logic, including multiple sums,
 integrated with a Python event.
 
+```
+cd banking/tests
+python transfer_funds.py
+```
+
+
 ## Data Model
 `Customers` have `Checking` and `Savings` accounts, with `_Trans` details for deposits and withdrawals.
 

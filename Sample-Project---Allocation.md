@@ -1,4 +1,12 @@
 # Allocation 
+
+This illustrates the allocation pattern:
+
+```
+cd payment_allocation/tests
+python add_payment.py
+```
+
 Allocation is a pattern (more examples below), where:
 
 > A ```Provider``` allocates to a list of ```Recipients```,
