@@ -1,4 +1,6 @@
 # Managing Rules
+Rules are [Declarative](Declarative).  It's important to
+review that link, and consider the guidelines on this page.
 
 ## Don't
 It's well to start off by remembering things you **don't** do with rules:
@@ -74,7 +76,7 @@ patterns in their use.
 You often define aggregates to test them in constraints.
 You may even do it when the aggregate value is not
 of direct business interest.
-The [Check Credit example](#what-declare-logic-as-spreadsheet-like-rules)
+The [Check Credit](Home#what-declare-logic-as-spreadsheet-like-rules)
 illustrates this pattern (```Customer.Balance```) is
 the derived result.
 
