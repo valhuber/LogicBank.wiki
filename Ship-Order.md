@@ -1,3 +1,11 @@
+
+When Orders are shipped, reduce the ```Customer.Balance```, and ```Product.UnitsInStock```.
+
+```
+cd nw/tests
+python test_upd_order_shipped.py
+```
+
 ## Background: Multi-table Logic
 In the Place Order example, we saw several examples of multi-table logic:
 * **Adjustment** - child changes cause a 1-row adjustment to the parent

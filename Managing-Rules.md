@@ -9,13 +9,18 @@ This means you just add rules without worrying about ordering.
 * **Call -** you don't call the rules, the rule engine does.  This means your logic always runs.
 * **Optimize -** SQLs are pruned and optimized for you (e.g., adjustments)
 
-## Favor Rules Over Code
+## "Think Spreadsheet" - Favor Rules Over Code
 New users will recognize Event rules immediately - they are a familiar
 metaphor (triggers etc).  And you will certainly use them.
 
 But rules are much more efficient of your time, so it pays - a lot - to
 spend the design time to search for a rule solution before you
-jump into code.
+jump into code.  It's a higher level of abstraction,
+where you focus on __what__, not _how:_
+
+> Rules are like spreadsheet formulas: <br>
+> automatically reactive to changes in referenced values<br>
+> automatically chained
 
 ### State the Requirement
 Begin by stating the requirement, e.g., ```Check Credit```.  Then, define
