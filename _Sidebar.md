@@ -18,7 +18,7 @@ User Project Operations
 
 [Examples](Examples)
 
-> [Check Credit](#what-declare-logic-as-spreadsheet-like-rules)
+> [Check Credit](Check-Credit)
 
 > [Sufficient Raise](Sufficient-Raise)
 
