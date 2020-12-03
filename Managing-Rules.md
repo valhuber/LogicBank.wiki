@@ -1,4 +1,4 @@
-#Managing Rules
+# Managing Rules
 
 ## Don't
 It's well to start off by remembering things you **don't** do with rules:
@@ -71,10 +71,21 @@ Rules are a different paradigm than code, and there are important
 patterns in their use.
 
 ### Constrain a derived result
+You often define aggregates to test them in constraints.
+You may even do it when the aggregate value is not
+of direct business interest.
+The [Check Credit example](#what-declare-logic-as-spreadsheet-like-rules)
+illustrates this pattern (```Customer.Balance```) is
+the derived result.
 
 ### Counts as existence checks
+Counts are useful since 0 means there are _no children_.
+See [Orders for Commissioned Employees Only](Orders-for-Commissioned-Employees-Only).
 
 ### State Transition Logic (old values)
+The ```oldRow``` is provided so you can see
+whether (or how much) a value changed.
+See our favorite example: [Sufficient Raise](Sufficient-Raise).
 
 
 ## Debug
@@ -84,4 +95,3 @@ set breakpoints and step in Python code, as usual.
 ### Rule Logging
 [Rule Logging](Home#debugging-standard-debugger-logic-logging)
 can reduce the need for tedious debug sessions.
-
