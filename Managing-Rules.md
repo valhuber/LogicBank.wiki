@@ -1,4 +1,3 @@
-# Managing Rules
 Rules are [Declarative](Declarative).  It's important to
 review that link, and consider the guidelines on this page.
 
