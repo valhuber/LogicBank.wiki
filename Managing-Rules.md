@@ -49,7 +49,7 @@ introducing performance denormalizations for sum / count aggregates.
 Many of the examples use stored aggregates, but it's a choice:
 you can alter the stored / non-stored design without
 affecting your logic or your apps;
-dee [Denormalizations](Denormalization).
+see [Denormalizations](Denormalization).
 
 ### Relationships: DB, or Virtual
 The _interesting_ rules (sums, counts, parent references) depend on
