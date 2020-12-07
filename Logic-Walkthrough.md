@@ -70,6 +70,7 @@ desirable.
 
 Let's consider placing an order, and checking credit. The focus here is on multi-level roll-ups, to compute the balance and check it against the credit.
 
+#### User issues ```commit```
 Execution begins in [`nw/tests/test_add_order.py`](../blob/master/nw/tests/test_add_order.py).
 
 The import statement `from nw.nw.logic import session` runs
@@ -83,8 +84,10 @@ which sets up the RuleBank, and loads the rules into the RuleBank
 The RuleBank is a singleton, which
 maintains the rules for each mapped class.
 
+##### SQLAlchemy ```before_flush``` Listeners - create / run ```LogicRows```
+
 When `add_order.py` issues commit, SQLAlchemy invokes the
-[`before_flush listeners`](../blob/master/logic_bank/exec_trans_logic/listeners.py),
+[`logic_bank/exec_trans_logic/listeners.py`](../blob/master/logic_bank/exec_trans_logic/listeners.py),
 which, for each row:
 1. Creates a [LogicRow instance](../blob/master/logic_bank/exec_row_logic/logic_row.py): this wraps the row and old_row
 2. LogicRow implements the logic for for `insert`, `delete` and `update` rows.
