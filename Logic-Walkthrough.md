@@ -75,10 +75,17 @@ Execution begins in [`nw/tests/test_add_order.py`](../blob/master/nw/tests/test_
 
 ```logic_bank_utils.add_python_path``` is called.  This ensures imports work, even if run outside PyCharm (e.g., command line).
 
+Since these are tests, we always want to run with a fresh (gold) copy of the database.  So:
+```
+    tests.copy_gold_over_db()
+```
+
 The import statement
+
 ```python
 from nw.logic import session, engine  # opens db, activates rules <--
 ```
+
 runs.  This calls
 [`nw/logic/__init__`](../blob/master/nw/logic/__init__.py),
 which
