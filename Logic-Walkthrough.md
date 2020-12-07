@@ -70,22 +70,28 @@ desirable.
 
 Let's consider placing an order, and checking credit. The focus here is on multi-level roll-ups, to compute the balance and check it against the credit.
 
-Execution begins in [`nw/tests/add_order.py`](../blob/master/nw/tests/add_order.py).
+#### User activates logic, issues ```commit```
+Execution begins in [`nw/tests/test_add_order.py`](../blob/master/nw/tests/test_add_order.py).
 
 The import statement `from nw.nw.logic import session` runs
 [`nw/logic/__init__`](../blob/master/nw/logic/__init__.py),
 which
 1. opens the database (create engine, conn etc)
 1. calls `LogicBank.activate(session=session, activator=declare_logic)`,
-which sets up the RuleBank, and loads the rules into the RuleBank
-(but does not execute them)
+which sets up the RuleBank, loads the rules into the RuleBank
+(but does not execute them), and registers the ```before_flush ``` listeners
 
 The RuleBank is a singleton, which
 maintains the rules for each mapped class.
 
-When `add_order.py` issues commit, SQLAlchemy invokes the
-[`before_flush listeners`](../blob/master/logic_bank/exec_trans_logic/listeners.py),
-which, for each row:
+The user application then functions normally, issuing SQLAlchemy reads and writes.
+Logic Bank is not involved until the user issues (as usual) `commit.`
+
+##### SQLAlchemy ```before_flush``` Listeners - create / run ```LogicRows```
+
+When `test_add_order.py` issues commit, SQLAlchemy prepares a list of inserted, updated and deleted rows, and invokes
+[`logic_bank/exec_trans_logic/listeners.py`](../blob/master/logic_bank/exec_trans_logic/listeners.py),
+which, for each row in the list:
 1. Creates a [LogicRow instance](../blob/master/logic_bank/exec_row_logic/logic_row.py): this wraps the row and old_row
 2. LogicRow implements the logic for for `insert`, `delete` and `update` rows.
 This is the **core of the rules engine.**
