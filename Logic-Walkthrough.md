@@ -86,7 +86,7 @@ maintains the rules for each mapped class.
 
 ##### SQLAlchemy ```before_flush``` Listeners - create / run ```LogicRows```
 
-When `test_add_order.py` issues commit, SQLAlchemy invokes the
+When `test_add_order.py` issues commit, SQLAlchemy invokes
 [`logic_bank/exec_trans_logic/listeners.py`](../blob/master/logic_bank/exec_trans_logic/listeners.py),
 which, for each row:
 1. Creates a [LogicRow instance](../blob/master/logic_bank/exec_row_logic/logic_row.py): this wraps the row and old_row
