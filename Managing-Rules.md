@@ -46,7 +46,10 @@ Normalize your database design as usual.
 ##### Performance Denormalizations
 That said, you can get sometimes-enormous performance gains by
 introducing performance denormalizations for sum / count aggregates.
-See [Denormalizations](Denormalization).
+Many of the examples use stored aggregates, but it's a choice:
+you can alter the stored / non-stored design without
+affecting your logic or your apps;
+see [Denormalizations](Denormalization).
 
 ### Relationships: DB, or Virtual
 The _interesting_ rules (sums, counts, parent references) depend on
