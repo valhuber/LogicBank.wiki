@@ -73,7 +73,13 @@ Let's consider placing an order, and checking credit. The focus here is on multi
 #### User activates logic, issues ```commit```
 Execution begins in [`nw/tests/test_add_order.py`](../blob/master/nw/tests/test_add_order.py).
 
-The import statement `from nw.nw.logic import session` runs
+```logic_bank_utils.add_python_path``` is called.  This ensures imports work, even if run outside PyCharm (e.g., command line).
+
+The import statement
+```python
+from nw.logic import session, engine  # opens db, activates rules <--
+```
+runs.  This calls
 [`nw/logic/__init__`](../blob/master/nw/logic/__init__.py),
 which
 1. opens the database (create engine, conn etc)
