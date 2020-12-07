@@ -89,9 +89,9 @@ Logic Bank is not involved until the user issues (as usual) `commit.`
 
 ##### SQLAlchemy ```before_flush``` Listeners - create / run ```LogicRows```
 
-When `test_add_order.py` issues commit, SQLAlchemy invokes
+When `test_add_order.py` issues commit, SQLAlchemy prepares a list of inserted, updated and deleted rows, and invokes
 [`logic_bank/exec_trans_logic/listeners.py`](../blob/master/logic_bank/exec_trans_logic/listeners.py),
-which, for each row:
+which, for each row in the list:
 1. Creates a [LogicRow instance](../blob/master/logic_bank/exec_row_logic/logic_row.py): this wraps the row and old_row
 2. LogicRow implements the logic for for `insert`, `delete` and `update` rows.
 This is the **core of the rules engine.**
