@@ -78,8 +78,8 @@ The import statement `from nw.nw.logic import session` runs
 which
 1. opens the database (create engine, conn etc)
 1. calls `LogicBank.activate(session=session, activator=declare_logic)`,
-which sets up the RuleBank, and loads the rules into the RuleBank
-(but does not execute them)
+which sets up the RuleBank, loads the rules into the RuleBank
+(but does not execute them), and registers the ```before_flush ``` listeners
 
 The RuleBank is a singleton, which
 maintains the rules for each mapped class.
