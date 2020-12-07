@@ -70,7 +70,7 @@ desirable.
 
 Let's consider placing an order, and checking credit. The focus here is on multi-level roll-ups, to compute the balance and check it against the credit.
 
-Execution begins in [`nw/tests/add_order.py`](../blob/master/nw/tests/add_order.py).
+Execution begins in [`nw/tests/test_add_order.py`](../blob/master/nw/tests/test_add_order.py).
 
 The import statement `from nw.nw.logic import session` runs
 [`nw/logic/__init__`](../blob/master/nw/logic/__init__.py),
