@@ -20,11 +20,8 @@ The legacy implementation of this spec turns our 5 simple, transparent rules int
 <figure><img src="../raw/main/images/overview/rules-vs-code.png" width="800"></figure>
 
 
-Check Credit Rules
-------------------
-
-To illustrate, we'll use the _check credit_ example above.
-#### Declare Rules using Python
+Declare Rules using Python
+--------------------------
 
 Logic is declared as spreadsheet-like rules as shown below (lines 34-48) from
 [`this example`](../blob/master/nw/logic/rules_bank.py),
