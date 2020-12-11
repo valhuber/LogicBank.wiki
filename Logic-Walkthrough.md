@@ -75,20 +75,19 @@ Execution begins in [`nw/tests/test_add_order.py`](../blob/master/nw/tests/test_
 
 ```logic_bank_utils.add_python_path``` is called.  This ensures imports work, even if run outside PyCharm (e.g., command line).
 
-Since these are tests, we always want to run with a fresh (gold) copy of the database.  So:
+Since these are tests, we utilize ```setUp``` with:
+```python
+tests.setUp(test=self, file=__file__)
+```
+
+In [`nw/tests/__init__.py#setUp()`](../blob/master/nw/tests/__init__.py), we
+always want to run with a fresh (gold) copy of the database.  So:
 ```
     tests.copy_gold_over_db()
 ```
 
-The import statement
-
-```python
-from nw.logic import session, engine  # opens db, activates rules <--
-```
-
-runs.  This calls
-[`nw/logic/__init__`](../blob/master/nw/logic/__init__.py),
-which
+We then:
+1. set up logging
 1. opens the database (create engine, conn etc)
 1. calls `LogicBank.activate(session=session, activator=declare_logic)`,
 which sets up the RuleBank, loads the rules into the RuleBank
