@@ -80,7 +80,7 @@ We always want to run with a fresh (gold) copy of the database.  So:
     tests.copy_gold_over_db()
 ```
 
-The following triggers 
+Next, we issue: 
 ```
     from nw.logic import session, engine  # opens db, activates rules <--
 ```
