@@ -40,6 +40,10 @@ as described in the [Logic Bank Tutorial](https://github.com/valhuber/LogicBankT
 ## Database Design
 Rules depend on database design, so these concepts below are crucial.
 
+### Model files: consider sqlacodegen, provide empty constructor
+SQLAlchemy depends on model files.  If you have an existing database,
+[as described here](https://github.com/valhuber/fab-quick-start/wiki).
+
 ### Normalized
 Normalize your database design as usual.  
 
@@ -78,6 +82,12 @@ Such columns are not visible to SQLAlchemy, or Logic Bank.
 ## Rule Patterns
 Rules are a different paradigm than code, and there are important
 patterns in their use.
+
+### Single-field constraints
+While most of the examples focus multi-field / multi-table, it's
+a great idea to start simple with single-field constraints.  And
+don't forget - constraints invoke standard Python, so you're fully
+enabled to utilize all the existing libraries for credit checks, etc. 
 
 ### Constrain a derived result
 You often define aggregates to test them in constraints.
