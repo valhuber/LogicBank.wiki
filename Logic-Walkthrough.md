@@ -70,32 +70,39 @@ desirable.
 
 Let's consider placing an order, and checking credit. The focus here is on multi-level roll-ups, to compute the balance and check it against the credit.
 
-#### User activates logic, issues ```commit```
+#### Logic Activation
 Execution begins in [`nw/tests/test_add_order.py`](../blob/master/nw/tests/test_add_order.py).
 
 ```logic_bank_utils.add_python_path``` is called.  This ensures imports work, even if run outside PyCharm (e.g., command line).
 
-Since these are tests, we utilize ```setUp``` with:
-```python
-tests.setUp(test=self, file=__file__)
-```
-
-In [`nw/tests/__init__.py#setUp()`](../blob/master/nw/tests/__init__.py), we
-always want to run with a fresh (gold) copy of the database.  So:
+We always want to run with a fresh (gold) copy of the database.  So:
 ```
     tests.copy_gold_over_db()
 ```
 
-We then:
+The following triggers 
+```
+    from nw.logic import session, engine  # opens db, activates rules <--
+```
+
+This calls [`nw/logic/__init__.py`](../blob/master/nw/logic/__init__.py), which:
 1. set up logging
-1. opens the database (create engine, conn etc)
+1. opens the database (create engine, session etc)
+   * Critically, the engine is closed in [`nw/tests/__init__.py#tearDown()`](../blob/master/nw/tests/__init__.py),
+otherwise multiple commands are logged for each verb 
 1. calls `LogicBank.activate(session=session, activator=declare_logic)`,
-which sets up the RuleBank, loads the rules into the RuleBank
-(but does not execute them), and registers the ```before_flush ``` listeners
+which
+   1. register SQLAlchemy ```before_flush ``` listeners (hence the ```session``` argument)
+   1. create RuleBank, load rules - later executed on commit
+   1. raises exception if cycles detected
 
 The RuleBank is a singleton, which
 maintains the rules for each mapped class.
 
+In [`nw/tests/__init__.py#setUp()`](../blob/master/nw/tests/__init__.py)
+
+
+#### User: Normal updates, then SQLAlchemy ```commit```
 The user application then functions normally, issuing SQLAlchemy reads and writes.
 Logic Bank is not involved until the user issues (as usual) `commit.`
 
