@@ -85,7 +85,7 @@ Next, we issue:
     from nw.logic import session, engine  # opens db, activates rules <--
 ```
 
-This calls [`nw/logic/__init__.py`](../blob/master/nw/logic/__init__.py), which:
+This calls [`nw/logic/__init__.py`](../blob/master/nw/logic/__init__.py), which performs critical setup functions:
 1. set up logging
 1. opens the database (create engine, session etc)
    * Critically, the engine is closed in [`nw/tests/__init__.py#tearDown()`](../blob/master/nw/tests/__init__.py),
