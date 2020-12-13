@@ -93,7 +93,8 @@ otherwise multiple commands are logged for each verb
 1. calls `LogicBank.activate(session=session, activator=declare_logic)`,
 which
    1. register SQLAlchemy ```before_flush ``` listeners (hence the ```session``` argument)
-   1. create RuleBank, load rules - later executed on commit
+   1. create RuleBank, load rules into it by calling the supplied `declare_logic()`
+      * logic is not executed now, but later executed on commit
    1. raises exception if cycles detected
 
 The RuleBank is a singleton, which
