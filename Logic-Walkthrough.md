@@ -99,8 +99,6 @@ which
 The RuleBank is a singleton, which
 maintains the rules for each mapped class.
 
-In [`nw/tests/__init__.py#setUp()`](../blob/master/nw/tests/__init__.py)
-
 
 #### User: Normal updates, then SQLAlchemy ```commit```
 The user application then functions normally, issuing SQLAlchemy reads and writes.
