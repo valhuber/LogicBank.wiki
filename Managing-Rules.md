@@ -37,6 +37,8 @@ on a database diagram:
 The simplest way to discover rules is using your IDE,
 as described in the [Logic Bank Tutorial](https://github.com/valhuber/LogicBankTutorial).
 
+Or, review the [Rule-Summary](Rule-Summary.)
+
 ## Database Design
 Rules depend on database design, so these concepts below are crucial.
 
@@ -88,6 +90,11 @@ While most of the examples focus multi-field / multi-table, it's
 a great idea to start simple with single-field constraints.  And
 don't forget - constraints invoke standard Python, so you're fully
 enabled to utilize all the existing libraries for credit checks, etc. 
+
+### Referential Integrity
+Another piece of low-hanging fruit is referential integrity.  If you
+are unable to enforce it in your database (e.g., no schema access), you
+can use Logic Bank.  Check out ```Rule.parent_check.``` 
 
 ### Constrain a derived result
 You often define aggregates to test them in constraints.
