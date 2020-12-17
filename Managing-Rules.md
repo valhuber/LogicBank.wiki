@@ -94,7 +94,7 @@ enabled to utilize all the existing libraries for credit checks, etc.
 ### Referential Integrity
 Another piece of low-hanging fruit is referential integrity.  If you
 are unable to enforce it in your database (e.g., no schema access), you
-can use Logic Bank.  Check out ```Rule.parent_check.``` 
+can use Logic Bank - check out [Referential Integrity Support.](Referential-Integrity)
 
 ### Constrain a derived result
 You often define aggregates to test them in constraints.
