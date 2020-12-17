@@ -61,6 +61,6 @@ Rule.parent_check(validate=model.ChildClass, error_msg="...", enable=False)
 
 Declare RI as follows:
 ```python
-Rule.parent_cascade(validate=model.ParentClass, role="child-role-name", delete=True)
+Rule.parent_cascade(validate=model.ParentClass, role="child-role-name", action=(delete | update | prevent))
 ```
 
