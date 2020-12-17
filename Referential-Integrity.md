@@ -23,15 +23,15 @@ Foreign Key has any null values
 
 #### SQLAlchemy - Defer RI to Database
 
-The philosophy of SQLAlchemy is reasonable: DBMS systems are the
-proper portion of the architecture to enforce RI.  SQLAlchemy support
-governs:
+SQLAlchemy support governs multiple aspects of RI:
 
 * Database Creation - [```On Delete``` options](https://docs.sqlalchemy.org/en/13/core/constraints.html#on-update-on-delete)
 
 * Internal Session Cache Management - [```Cascade``` options](https://docs.sqlalchemy.org/en/13/orm/cascades.html#unitofwork-cascades)
 
-* Database rows - updates to rows are deferred to the DBMS runtime
+* Database rows - the philosophy of SQLAlchemy is that DBMS systems are the
+proper portion of the architecture to enforce RI,
+  so updates to rows are deferred to the DBMS runtime
 
 #### DBMS - Enforce RI
 
@@ -44,7 +44,7 @@ mechanisms to enforce RI.
 
 #### Logic Bank - Enforce RI if not in Database
 
-We therefore provide RI support in Logic Bank.
+We therefore provide RI support in Logic Bank, as described below.
 
 ## Logic Bank RI Support
 
