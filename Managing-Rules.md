@@ -37,7 +37,7 @@ on a database diagram:
 The simplest way to discover rules is using your IDE,
 as described in the [Logic Bank Tutorial](https://github.com/valhuber/LogicBankTutorial).
 
-Or, review the [Rule-Summary](Rule-Summary.)
+Or, review the [Rule-Summary.](Rule-Summary)
 
 ## Database Design
 Rules depend on database design, so these concepts below are crucial.
