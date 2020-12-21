@@ -53,14 +53,28 @@ so updates to rows are deferred to the DBMS runtime.
 ```python
 Rule.parent_check(validate=model.ChildClass, error_msg="...", enable=False)
 ```
-
-<figure><img src="../blob/RI/images/ref_integ/ri-settings-notes.png" width="800"></figure>
-
 ##### Cascade Delete / Nullify - provided
 As shown below, SQLAlchemy provided support for child row behavior based on the ```relationship.cascade``` property:
 when parent rows are deleted:
 * Cascade Delete - e.g., delete the OrderDetails when an Order is deleted
 * Cascade Nullify - e.g., change the Employees' department to Null when a Department is deleted
+
+
+```
+    ChildList = relationship("Child"
+                             , backref="Parent"
+                             , cascade="all"  # cascade delete
+                             # , passive_deletes=True  use *only* when DBMS does the cascade delete
+                             # for LogicBank delete logic
+                             , cascade_backrefs=True
+                             )
+    ChildOrphanList = relationship("ChildOrphan"
+                                   , backref="Parent"
+                                   , cascade="save-update, merge, refresh-expire, expunge"
+                                   # no delete option means "nullify"
+                                   , cascade_backrefs=True
+                                   )
+```
 
 ```
 You should use these options *only* when you are not using the DBMS to enforce RI.
