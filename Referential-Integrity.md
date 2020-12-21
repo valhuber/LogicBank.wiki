@@ -32,16 +32,9 @@ mechanisms to enforce RI.
 
 Some databases, such as SqlLite, do not provide RI support.
 
+
 ### SQLAlchemy
 
-SQLAlchemy support governs multiple aspects of RI:
-
-* Database Creation - [```On Delete``` options](https://docs.sqlalchemy.org/en/13/core/constraints.html#on-update-on-delete)
-
-* Internal Session Cache Management - [```Cascade``` options](https://docs.sqlalchemy.org/en/13/orm/cascades.html#unitofwork-cascades)
-
-* Database rows - the general approach is to rely on the DBMS for RI support, where possible
-  
 
 #### Parent Check - not provided (rely on DBMS), so use Logic Bank rule
 The philosophy of SQLAlchemy is that DBMS systems are the
@@ -54,12 +47,12 @@ so updates to rows are deferred to the DBMS runtime.
 Rule.parent_check(validate=model.ChildClass, error_msg="...", enable=True)
 ```
 
-#### Cascade Delete / Nullify - provided
+#### Cascade Delete / Nullify - ORM support provided
 As shown below, SQLAlchemy provides
 [cascade support](https://docs.sqlalchemy.org/en/14/orm/cascades.html)
 for child row behavior based on the ```relationship cascade``` property:
 when parent rows are deleted:
-* Cascade Delete - e.g., delete the OrderDetails when an Order is deleted
+* Cascade Delete - e.g., delete each Order Detail when an Order is deleted
 * Cascade Nullify - e.g., change the Employees' department to Null when
   a Department is deleted
   
@@ -78,17 +71,24 @@ when parent rows are deleted:
                                    , cascade_backrefs=True
                                    )
 ```
+For further information, see:
+
+* Database Creation - [```On Delete``` options](https://docs.sqlalchemy.org/en/13/core/constraints.html#on-update-on-delete)
+
+* Internal Session Cache Management - [```Cascade``` options](https://docs.sqlalchemy.org/en/13/orm/cascades.html#unitofwork-cascades)
 
 
-Using these Cascade options triggers ORM cascade operations: 
-1. both the child delete / update operations, _and_
-1. the ```beforeFlush``` delete events.
+Using these Cascade options triggers ORM support for:
+1. Database Creation (DDL)
+1. Parent Update Cascade operations: 
+  1. both the Cascade Delete / Nullify operations on child rows, _and_
+  1. the ```beforeFlush``` delete events for child rows
 
 
 ##### ```passive_delete``` - DBMS doing cascade, disable ORM cascade processing
 
-Use the ```passive_delete``` option to suppress ORM deletion and delete events
-when relying on DBMS cascade processing.
+Use the ```passive_delete``` option to ***suppress*** ORM
+Cascade Delete / Nullify when relying on DBMS cascade processing.
 
 Logic Bank is sensitive to this option: for cascade deletes, it will visit each child row
 to run its logic.  This is required to adjust _other_ parent rows.  For example,
