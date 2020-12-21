@@ -92,6 +92,19 @@ class Parent(Base):
                                    # no delete option means "nullify"
                                    , cascade_backrefs=True
                                    )
+
+
+class Child(Base):
+    __tablename__ = 'Child'
+
+    child_key = Column(String(16), primary_key=True)
+    parent_1 = Column(String(16))
+    parent_2 = Column(String(16))
+    __table_args__ = (ForeignKeyConstraint([parent_1, parent_2],
+                                           [Parent.parent_attr_1, Parent.parent_attr_2]),
+                      {})
+
+# similarly for ChildOrphan
 ```
 
 Using these Cascade options triggers ORM support for:
@@ -121,7 +134,8 @@ other rows.  For example:
   * You might delete an Order, which cascade-deletes the Order Details
   * But each deleted Order Details needs to adjust a Product.
 
-Logic Bank is therefore sensitive to this option: for cascade deletes,
+Logic Bank is therefore sensitive to this option:
+for cascade deletes where ```passive_delete``` is set
 it will visit each child row to run its logic. 
 In such cases, you will see log entries containing:
 ```
