@@ -1,8 +1,3 @@
-## Under Construction!
-
-This page describes features under development,
-not implemented in publicly available versions.
-
 ## Background
 Referential Integrity **(RI)** has been implemented by most modern DBMS products,
 addressing:
