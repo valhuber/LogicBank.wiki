@@ -10,7 +10,7 @@ addressing:
 * **Child Insert / Update - Parent Check:** the parent must exist unless the
 Foreign Key has any null values
   
-  * Employees must be belong to a valid department,
+  * E.g., Employees must belong to a valid department,
     or have a null DepartmentId
   
   
@@ -18,14 +18,16 @@ Foreign Key has any null values
 
     * **Cascade Update** - on parent primary key update,
       propagate the changed key to children
+      
+        * E.g., an Order must have a valid Customer
     
     * **Cascade Nullify** - on parent delete, nullify child Foreign Keys 
       
-        * on Department delete, nullify Employees DepartmentId
+        * E.g., on Department delete, nullify Employees DepartmentId
 
     * **Cascade Delete** - on parent delete, child rows are deleted 
       
-        * on Order delete, delete the Order Details
+        * E.g., on Order delete, delete the Order Details
     
 The sections below describe RI support in the DBMS, in SQLAlchemy,
 and in Logic Bank.
@@ -56,7 +58,7 @@ The philosophy of SQLAlchemy is that DBMS systems are the
 proper portion of the architecture to enforce RI,
 so updates to rows are deferred to the DBMS runtime.
 
-See additional Logic Bank support, below.
+So, see below: **Logic Bank augments SQLAlchemy RI Support.**
 
 ### Cascade Delete / Nullify - ORM support provided
 As shown below, SQLAlchemy provides
@@ -86,8 +88,9 @@ when parent rows are deleted:
 Using these Cascade options triggers ORM support for:
 1. Database Creation (DDL) - see [options](https://docs.sqlalchemy.org/en/13/core/constraints.html#on-update-on-delete)
 1. Parent Update Cascade operations: 
-  1. both the Cascade Delete / Nullify operations on child rows, _and_
-  1. the ```beforeFlush``` delete events for child rows
+    1. Cascade Delete / Nullify operations on child rows, _and_
+    1. ```beforeFlush``` delete events for child rows
+       (which enable Logic Bank rule execution)
 
 
 ## Logic Bank - _Augments_ SQLAlchemy RI Support
@@ -105,9 +108,9 @@ Rule.parent_check(validate=model.ChildClass, error_msg="...", enable=True)
 Use the ```passive_delete``` option to ***suppress*** ORM
 Cascade Delete / Nullify when relying on DBMS cascade processing.  But
 this introduces a logic problem if the deleted children should affect
-other rows.
-  * For example, you might delete an Order, which cascade-deletes the Order Details
-  * but each deleted Order Details needs to adjust a Product.
+other rows.  For example:
+  * You might delete an Order, which cascade-deletes the Order Details
+  * But each deleted Order Details needs to adjust a Product.
 
 Logic Bank is therefore sensitive to this option: for cascade deletes,
 it will visit each child row to run its logic. 
@@ -116,4 +119,4 @@ In such cases, you will see log entries containing:
 Cascade Delete to run rules on
 ```
 Note: all the Logic Bank examples use SqlLite.  Since it does not enforce
-cascade, there are no examples of ```passive_delete```
+cascade, there are no examples of ```passive_delete```.
