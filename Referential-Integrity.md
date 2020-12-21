@@ -7,7 +7,7 @@ not implemented in publicly available versions.
 Referential Integrity **(RI)** has been implemented by most modern DBMS products,
 addressing:
 
-* **Child Insert / Update** - the parent must exist unless the
+* **Child Insert / Update** - parent check: the parent must exist unless the
 Foreign Key has any null values
   
   
@@ -19,9 +19,9 @@ Foreign Key has any null values
 
     * **Cascade Delete** - on parent delete, child rows are deleted
     
-### Subsystem Responsibilities
+## Subsystem Responsibilities
 
-#### DBMS - Enforce RI
+### DBMS - Enforce RI
 
 DBMS services can centralize RI, whether or not access is via the ORM.
 
@@ -32,7 +32,7 @@ mechanisms to enforce RI.
 
 Some databases, such as SqlLite, do not provide RI support.
 
-#### SQLAlchemy
+### SQLAlchemy
 
 SQLAlchemy support governs multiple aspects of RI:
 
@@ -43,25 +43,26 @@ SQLAlchemy support governs multiple aspects of RI:
 * Database rows - the general approach is to rely on the DBMS for RI support, where possible
   
 
-##### Parent Check - not provided (rely on DBMS), so use Logic Bank rule
+#### Parent Check - not provided (rely on DBMS), so use Logic Bank rule
 The philosophy of SQLAlchemy is that DBMS systems are the
 proper portion of the architecture to enforce RI,
 so updates to rows are deferred to the DBMS runtime.
 
-###### Use Logic Bank to enforce Parent Check
+##### Use Logic Bank to enforce Parent Check
 
 ```python
-Rule.parent_check(validate=model.ChildClass, error_msg="...", enable=False)
+Rule.parent_check(validate=model.ChildClass, error_msg="...", enable=True)
 ```
-##### Cascade Delete / Nullify - provided
+
+#### Cascade Delete / Nullify - provided
 As shown below, SQLAlchemy provides
 [cascade support](https://docs.sqlalchemy.org/en/14/orm/cascades.html)
 for child row behavior based on the ```relationship cascade``` property:
 when parent rows are deleted:
 * Cascade Delete - e.g., delete the OrderDetails when an Order is deleted
-* Cascade Nullify - e.g., change the Employees' department to Null when a Department is deleted
-
-
+* Cascade Nullify - e.g., change the Employees' department to Null when
+  a Department is deleted
+  
 ```
     ChildList = relationship("Child"
                              , backref="Parent"
@@ -78,14 +79,13 @@ when parent rows are deleted:
                                    )
 ```
 
-```
-You should use these options *only* when you are not using the DBMS to enforce RI.
-```
 
-Using these Cascade options triggers both the child delete / update operations,
-_and_ ```beforeFlush``` delete events.
+Using these Cascade options triggers ORM cascade operations: 
+1. both the child delete / update operations, _and_
+1. the ```beforeFlush``` delete events.
 
-###### passive_delete - DBMS doing cascade, disable ORM cascade processing
+
+##### ```passive_delete``` - DBMS doing cascade, disable ORM cascade processing
 
 Use the ```passive_delete``` option to suppress ORM deletion and delete events
 when relying on DBMS cascade processing.
@@ -99,4 +99,5 @@ In such cases, you will see log entries containing:
 ```
 Cascade Delete to run rules on
 ```
-
+Note: all the Logic Bank examples use SqlLite.  Since it does not enforce
+cascade, there are no examples of ```passive_delete```
