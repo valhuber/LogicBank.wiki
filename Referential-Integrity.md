@@ -58,18 +58,27 @@ The philosophy of SQLAlchemy is that DBMS systems are the
 proper portion of the architecture to enforce RI,
 so Parent Check logic is deferred to the DBMS runtime.
 
-So, see below: **Logic Bank augments SQLAlchemy RI Support.**
+This leaves a Parent Check functionality gap, so, see below: **Logic Bank augments SQLAlchemy RI Support.**
 
 ### Cascade Delete / Nullify - ORM support provided
 As shown below, SQLAlchemy provides
 [cascade support](https://docs.sqlalchemy.org/en/14/orm/cascades.html)
 for child row behavior based on the ```relationship cascade``` property:
-when parent rows are deleted:
-* Cascade Delete - e.g., delete each Order Detail when an Order is deleted
-* Cascade Nullify - e.g., change the Employees' department to Null when
-  a Department is deleted
+when parent rows are deleted.
+
+The code below from the ```referenential integrity``` sample contains
+the following code in the ```db/models.py``` file:
+* Cascade Delete - e.g., delete each ```Child``` when a ```Parent is deleted
+* Cascade Nullify - e.g., change the ```ChildOrphan``` foreeign key to Null when
+  a ```Parent``` is deleted
   
 ```
+class Parent(Base):
+    __tablename__ = 'Parent'
+
+    parent_attr_1 = Column(String(16), primary_key=True)
+    parent_attr_2 = Column(String(16), primary_key=True)
+
     ChildList = relationship("Child"
                              , backref="Parent"
                              , cascade="all"  # cascade delete
