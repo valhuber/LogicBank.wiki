@@ -19,7 +19,7 @@ Foreign Key has any null values
     * **Cascade Update** - on parent primary key update,
       propagate the changed key to children
       
-        * E.g., an Order must have a valid Customer
+        * E.g., Orders are still attached if you alter a Customers' Id
     
     * **Cascade Nullify** - on parent delete, nullify child Foreign Keys 
       
@@ -41,7 +41,7 @@ It is not, however, sufficient in all cases:
 
 * Some organizations do not include RI declarations in some
 of their databases.  Moreover, the schema is often locked to prevent
-impacting applications.  So, applications must find their own
+impacting existing applications.  So, new applications must find their own
 mechanisms to enforce RI.
   
 
@@ -56,7 +56,7 @@ these cases.
 ### Parent Check - not provided (rely on DBMS), so use Logic Bank rule
 The philosophy of SQLAlchemy is that DBMS systems are the
 proper portion of the architecture to enforce RI,
-so updates to rows are deferred to the DBMS runtime.
+so Parent Check logic is deferred to the DBMS runtime.
 
 So, see below: **Logic Bank augments SQLAlchemy RI Support.**
 
