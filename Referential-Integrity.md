@@ -7,34 +7,45 @@ not implemented in publicly available versions.
 Referential Integrity **(RI)** has been implemented by most modern DBMS products,
 addressing:
 
-* **Child Insert / Update** - parent check: the parent must exist unless the
+* **Child Insert / Update - Parent Check:** the parent must exist unless the
 Foreign Key has any null values
+  ("you can't add an Order for a non-existent customer)
   
   
 * **Parent Update / Delete** of Primary Key - child rows should be affected:
 
     * **Cascade Update** - propagate the changed key to children
     
-    * **Cascade Nullify** - on parent delete, child Foreign Keys are nullified
+    * **Cascade Nullify** - on parent delete, nullify child Foreign Keys 
+      
+        * on Department delete, nullify Employees DepartmentId)
 
-    * **Cascade Delete** - on parent delete, child rows are deleted
+    * **Cascade Delete** - on parent delete, child rows are deleted 
+      
+        * on Order delete, delete the Order Details)
     
 ## Subsystem Responsibilities
 
 ### DBMS - Enforce RI
 
 DBMS services can centralize RI, whether or not access is via the ORM.
+It is the _preferable_ approach.
 
-However, some organizations do not include RI declarations in some
+It is not, however, sufficient in all cases:
+
+* Some organizations do not include RI declarations in some
 of their databases.  Moreover, the schema is often locked to prevent
 impacting applications.  So, applications must find their own
 mechanisms to enforce RI.
+  
 
-Some databases, such as SqlLite, do not provide RI support.
+* Some databases, such as SqlLite, do not provide RI support.
+
+So, SQLAlchemy and Logic Bank support is provided to address
+these cases.
 
 
 ### SQLAlchemy
-
 
 #### Parent Check - not provided (rely on DBMS), so use Logic Bank rule
 The philosophy of SQLAlchemy is that DBMS systems are the
