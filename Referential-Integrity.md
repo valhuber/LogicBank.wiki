@@ -21,18 +21,6 @@ Foreign Key has any null values
     
 ### Subsystem Responsibilities
 
-#### SQLAlchemy - Defer RI to Database
-
-SQLAlchemy support governs multiple aspects of RI:
-
-* Database Creation - [```On Delete``` options](https://docs.sqlalchemy.org/en/13/core/constraints.html#on-update-on-delete)
-
-* Internal Session Cache Management - [```Cascade``` options](https://docs.sqlalchemy.org/en/13/orm/cascades.html#unitofwork-cascades)
-
-* Database rows - the philosophy of SQLAlchemy is that DBMS systems are the
-proper portion of the architecture to enforce RI,
-  so updates to rows are deferred to the DBMS runtime
-
 #### DBMS - Enforce RI
 
 DBMS services can centralize RI, whether or not access is via the ORM.
@@ -42,25 +30,47 @@ of their databases.  Moreover, the schema is often locked to prevent
 impacting applications.  So, applications must find their own
 mechanisms to enforce RI.
 
-#### Logic Bank - Enforce RI if not in Database
+Some databases, such as SqlLite, do not provide RI support.
 
-We therefore provide RI support in Logic Bank, as described below.
+#### SQLAlchemy
 
-## Logic Bank RI Support
+SQLAlchemy support governs multiple aspects of RI:
 
-### Child Insert / Update
+* Database Creation - [```On Delete``` options](https://docs.sqlalchemy.org/en/13/core/constraints.html#on-update-on-delete)
 
-By default, Logic Bank will enforce parent lookups for all updates.
-You can defeat it on a per-table basis:
+* Internal Session Cache Management - [```Cascade``` options](https://docs.sqlalchemy.org/en/13/orm/cascades.html#unitofwork-cascades)
+
+* Database rows - the general approach is to rely on the DBMS for RI support, where possible
+  
+
+##### Parent Check - not provided (rely on DBMS), so use Logic Bank rule
+The philosophy of SQLAlchemy is that DBMS systems are the
+proper portion of the architecture to enforce RI,
+so updates to rows are deferred to the DBMS runtime.
+
+###### Use Logic Bank to enforce Parent Check
 
 ```python
 Rule.parent_check(validate=model.ChildClass, error_msg="...", enable=False)
 ```
 
-### Parent Update / Delete
+<figure><img src="../raw/main/images/referential_integrity/ri-settings-notes.png" width="800"></figure>
 
-Declare RI as follows:
-```python
-Rule.parent_cascade(validate=model.ParentClass, role="child-role-name", action=(delete | update | prevent))
+##### Cascade Delete / Nullify - provided
+As shown below, SQLAlchemy provided support for child row behavior based on the ```relationship.cascade``` property:
+when parent rows are deleted:
+* Cascade Delete - e.g., delete the OrderDetails when an Order is deleted
+* Cascade Nullify - e.g., change the Employees' department to Null when a Department is deleted
+
 ```
+You should use these options *only* when you are not using the DBMS to enforce RI.
+```
+
+Using these Cascade options triggers both the child delete / update operations,
+_and_ ```beforeFlush``` delete events.
+
+###### passive_delete - DBMS doing it, do not trigger ```delete``` events
+Even when the DBMS enforces RI, SQLAlchemy provides ```beforeFlush``` delete events.
+
+Use the ```passive_delete``` option to suppress these events.
 
