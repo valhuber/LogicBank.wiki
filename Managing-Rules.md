@@ -71,6 +71,12 @@ if that's not possible, you can still define them in SQLAlchemy:
 
 ```
 
+### Relationships: Referential Integrity
+Enforce Referential Integrity (RI) with support
+from the DBMS, SQLAlchemy and Logic Bank.
+For more information, see
+[Referential Integrity.](Referential-Integrity)
+
 ### _Columns as Rows_ does not work
 A typical approach for extensibility is to define columns as rows, 
 e.g., each column is a child row:

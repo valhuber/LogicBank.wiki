@@ -12,6 +12,8 @@ User Project Operations
 
 >> [Declarative](Declarative)
 
+>> [Referential Integrity](Referential-Integrity)
+
 >> [Denormalization](Denormalization)
 
 > [Manual Code Comparison](by-code)
