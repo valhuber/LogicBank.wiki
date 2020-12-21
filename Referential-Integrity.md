@@ -71,15 +71,9 @@ when parent rows are deleted:
                                    , cascade_backrefs=True
                                    )
 ```
-For further information, see:
-
-* Database Creation - [```On Delete``` options](https://docs.sqlalchemy.org/en/13/core/constraints.html#on-update-on-delete)
-
-* Internal Session Cache Management - [```Cascade``` options](https://docs.sqlalchemy.org/en/13/orm/cascades.html#unitofwork-cascades)
-
 
 Using these Cascade options triggers ORM support for:
-1. Database Creation (DDL)
+1. Database Creation (DDL) - see [options](https://docs.sqlalchemy.org/en/13/core/constraints.html#on-update-on-delete)
 1. Parent Update Cascade operations: 
   1. both the Cascade Delete / Nullify operations on child rows, _and_
   1. the ```beforeFlush``` delete events for child rows
