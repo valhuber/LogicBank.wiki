@@ -54,7 +54,9 @@ so updates to rows are deferred to the DBMS runtime.
 Rule.parent_check(validate=model.ChildClass, error_msg="...", enable=False)
 ```
 ##### Cascade Delete / Nullify - provided
-As shown below, SQLAlchemy provided support for child row behavior based on the ```relationship.cascade``` property:
+As shown below, SQLAlchemy provides
+[cascade support](https://docs.sqlalchemy.org/en/14/orm/cascades.html)
+for child row behavior based on the ```relationship cascade``` property:
 when parent rows are deleted:
 * Cascade Delete - e.g., delete the OrderDetails when an Order is deleted
 * Cascade Nullify - e.g., change the Employees' department to Null when a Department is deleted
@@ -83,8 +85,18 @@ You should use these options *only* when you are not using the DBMS to enforce R
 Using these Cascade options triggers both the child delete / update operations,
 _and_ ```beforeFlush``` delete events.
 
-###### passive_delete - DBMS doing it, do not trigger ```delete``` events
-Even when the DBMS enforces RI, SQLAlchemy provides ```beforeFlush``` delete events.
+###### passive_delete - DBMS doing cascade, disable ORM cascade processing
 
-Use the ```passive_delete``` option to suppress these events.
+Use the ```passive_delete``` option to suppress ORM deletion and delete events
+when relying on DBMS cascade processing.
+
+Logic Bank is sensitive to this option: for cascade deletes, it will visit each child row
+to run its logic.  This is required to adjust _other_ parent rows.  For example,
+you might delete an Order, which cascade-deletes the Order Details, but each Order
+Details needs to adjust a Product.
+
+In such cases, you will see log entries containing:
+```
+Cascade Delete to run rules on
+```
 
