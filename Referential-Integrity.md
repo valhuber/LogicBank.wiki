@@ -54,7 +54,7 @@ so updates to rows are deferred to the DBMS runtime.
 Rule.parent_check(validate=model.ChildClass, error_msg="...", enable=False)
 ```
 
-<figure><img src="../raw/RI/images/ref_integ/ri-settings-notes.png" width="800"></figure>
+<figure><img src="../blob/RI/images/ref_integ/ri-settings-notes.png" width="800"></figure>
 
 ##### Cascade Delete / Nullify - provided
 As shown below, SQLAlchemy provided support for child row behavior based on the ```relationship.cascade``` property:
