@@ -9,24 +9,28 @@ addressing:
 
 * **Child Insert / Update - Parent Check:** the parent must exist unless the
 Foreign Key has any null values
-  ("you can't add an Order for a non-existent customer)
+  
+  * Employees must be belong to a valid department,
+    or have a null DepartmentId
   
   
 * **Parent Update / Delete** of Primary Key - child rows should be affected:
 
-    * **Cascade Update** - propagate the changed key to children
+    * **Cascade Update** - on parent primary key update,
+      propagate the changed key to children
     
     * **Cascade Nullify** - on parent delete, nullify child Foreign Keys 
       
-        * on Department delete, nullify Employees DepartmentId)
+        * on Department delete, nullify Employees DepartmentId
 
     * **Cascade Delete** - on parent delete, child rows are deleted 
       
-        * on Order delete, delete the Order Details)
+        * on Order delete, delete the Order Details
     
-## Subsystem Responsibilities
+The sections below describe RI support in the DBMS, in SQLAlchemy,
+and in Logic Bank.
 
-### DBMS - Enforce RI
+## DBMS - _Preferred_ RI Enforcement
 
 DBMS services can centralize RI, whether or not access is via the ORM.
 It is the _preferable_ approach.
@@ -45,20 +49,16 @@ So, SQLAlchemy and Logic Bank support is provided to address
 these cases.
 
 
-### SQLAlchemy
+## SQLAlchemy - _Supplemental_ RI Enforcement
 
-#### Parent Check - not provided (rely on DBMS), so use Logic Bank rule
+### Parent Check - not provided (rely on DBMS), so use Logic Bank rule
 The philosophy of SQLAlchemy is that DBMS systems are the
 proper portion of the architecture to enforce RI,
 so updates to rows are deferred to the DBMS runtime.
 
-##### Use Logic Bank to enforce Parent Check
+See additional Logic Bank support, below.
 
-```python
-Rule.parent_check(validate=model.ChildClass, error_msg="...", enable=True)
-```
-
-#### Cascade Delete / Nullify - ORM support provided
+### Cascade Delete / Nullify - ORM support provided
 As shown below, SQLAlchemy provides
 [cascade support](https://docs.sqlalchemy.org/en/14/orm/cascades.html)
 for child row behavior based on the ```relationship cascade``` property:
@@ -90,16 +90,27 @@ Using these Cascade options triggers ORM support for:
   1. the ```beforeFlush``` delete events for child rows
 
 
-##### ```passive_delete``` - DBMS doing cascade, disable ORM cascade processing
+## Logic Bank - _Augments_ SQLAlchemy RI Support
+
+### Use Logic Bank to enforce Parent Check
+To address cases where the DBMS is not enforcing RI,
+Logic Bank provides a ```parent_check``` rule:
+
+```python
+Rule.parent_check(validate=model.ChildClass, error_msg="...", enable=True)
+```
+
+### DBMS doing cascade, disable ORM cascade processing with ```passive_delete```
 
 Use the ```passive_delete``` option to ***suppress*** ORM
-Cascade Delete / Nullify when relying on DBMS cascade processing.
+Cascade Delete / Nullify when relying on DBMS cascade processing.  But
+this introduces a logic problem if the deleted children should affect
+other rows.
+  * For example, you might delete an Order, which cascade-deletes the Order Details
+  * but each deleted Order Details needs to adjust a Product.
 
-Logic Bank is sensitive to this option: for cascade deletes, it will visit each child row
-to run its logic.  This is required to adjust _other_ parent rows.  For example,
-you might delete an Order, which cascade-deletes the Order Details, but each Order
-Details needs to adjust a Product.
-
+Logic Bank is therefore sensitive to this option: for cascade deletes,
+it will visit each child row to run its logic. 
 In such cases, you will see log entries containing:
 ```
 Cascade Delete to run rules on
