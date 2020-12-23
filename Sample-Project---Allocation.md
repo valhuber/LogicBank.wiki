@@ -65,7 +65,7 @@ a ```PaymentAllocation```
 ## Logic
 We create the following rules:
 
-<figure><img src="../raw/main/images/allocation/logic-log.png" width="800"></figure>
+<figure><img src="../raw/main/images/allocation/logic.png" width="800"></figure>
 
 #### Logic Logging
 The console log panel at the bottom illustrates how rules
