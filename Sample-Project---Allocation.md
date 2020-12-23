@@ -99,20 +99,20 @@ which operates as follows:
 1. The ```allocate``` rule (line 28).  It performs the allocation:
    1. Obtains the list of recipient orders by calling the function```unpaid_orders``` (line 9)
    1. For each recipient (```Order```),
-   creates a ```PaymentAllocation```, links it to the ```Order``` and ```Payment```, which triggers the following rules:
-        1. Invokes the logic for ```PaymentAllocation```
-        1. ```PaymentAllocation.AmountAllocated``` is derived (formula, line 25); 
-           this triggers the next rule...
-        1. ```Order.AmountPaid``` is adjusted (sum rule, line 23); that triggers...
-        1. ```Order.AmountOwed``` is derived (formula rule, line 22); that triggers
-        1. ```Customer.Balance``` is adjusted (sum rule, line 20)
-        1. Reduces ```Payment.AmountUnAllocated```
-    1. Tests the boolean result from ```while_calling_allocator```,
-    indicating whether the```Payment.AmountUnAllocated``` has remaining value ( > 0 ).
-       1. If so, the loop continues for the next recipient
-       1. Otherwise, the allocation loop is terminated
-
-
+      1. Creates a ```PaymentAllocation```, links it to the ```Order``` and ```Payment```,
+      1. Invokes ```while_calling_allocator```, which
+           1. Reduces ```Payment.AmountUnAllocated```
+           1. Inserts the ```PaymentAllocation```, which runs the following rules:
+              1. ```PaymentAllocation.AmountAllocated``` is derived (formula, line 25); 
+                 this triggers the next rule...
+              1. ```Order.AmountPaid``` is adjusted (sum rule, line 23); that triggers...
+              1. ```Order.AmountOwed``` is derived (formula rule, line 22); that triggers
+              1. ```Customer.Balance``` is adjusted (sum rule, line 20)
+           1. Returns whether the```Payment.AmountUnAllocated``` has remaining value ( > 0 ).
+        1. Tests the returned result
+            1. If true (allocation remains), the loop continues for the next recipient
+            1. Otherwise, the allocation loop is terminated
+   
 #### Default ```while_calling_allocator```
 This example does not supply an optional argument:
 ```while_calling_allocator```.
