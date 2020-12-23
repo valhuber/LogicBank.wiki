@@ -128,29 +128,33 @@ implementation to your own, and specify it on the constructor
 (line 15).
 
 ```python
-def while_calling_allocator_default(self, allocation_logic_row, provider_logic_row) -> bool:
-    """
-    Called for each created allocation, to
-    compute Allocation.AmountAllocated (by running rules), and
-    reduce Provider.AmountUnAllocated
+    def while_calling_allocator_default(self, allocation_logic_row, provider_logic_row) -> bool:
+        """
+        Called for each created allocation, to
+        compute Allocation.AmountAllocated (by running rules), and
+        reduce Provider.AmountUnAllocated
 
-    This uses default names:
-    provider.Amount
-    provider.AmountUnallocated
-    allocation.AmountAllocated
+        This uses default names:
+        provider.Amount
+        provider.AmountUnallocated
+        allocation.AmountAllocated
 
-    To use your names, copy this code and alter as as required
+        To use your names, copy this code and alter as as required
 
-    :param allocation_logic_row: allocation row being created
-    :param provider_logic_row: provider
-    :return: provider has AmountUnAllocated remaining
-    """
-    allocation_logic_row.insert(reason="Allocate " + provider_logic_row.name)
+        :param allocation_logic_row: allocation row being created
+        :param provider_logic_row: provider
+        :return: provider has AmountUnAllocated remaining
+        """
 
-    provider_logic_row.row.AmountUnAllocated = \
-        provider_logic_row.row.AmountUnAllocated - allocation_logic_row.row.AmountAllocated
+        if provider_logic_row.row.AmountUnAllocated is None:
+            provider_logic_row.row.AmountUnAllocated = provider_logic_row.row.Amount  # initialization
 
-    return provider_logic_row.row.AmountUnAllocated > 0  #  terminate allocation loop if none left
+        allocation_logic_row.insert(reason="Allocate " + provider_logic_row.name)
+
+        provider_logic_row.row.AmountUnAllocated = \
+            provider_logic_row.row.AmountUnAllocated - allocation_logic_row.row.AmountAllocated
+
+        return provider_logic_row.row.AmountUnAllocated > 0  # terminate allocation loop if none left
 
 ```
 
@@ -162,28 +166,29 @@ Logic operation is visible in the log
 shows some test data in comments at the end
 
 ```
-Logic Phase:		BEFORE COMMIT          						 - 2020-11-13 17:26:46,557 - logic_logger - DEBUG
-Logic Phase:		ROW LOGIC (sqlalchemy before_flush)			 - 2020-11-13 17:26:46,557 - logic_logger - DEBUG
-..Customer[ALFKI] {Update - client} Id: ALFKI, CompanyName: Alfreds Futterkiste, Balance: 1016.00, CreditLimit: 2000.00  row@: 0x1078b1790 - 2020-11-13 17:26:46,559 - logic_logger - DEBUG
-..Payment[None] {Insert - client} Id: None, Amount: 1000, AmountUnAllocated: None, CustomerId: None, CreatedOn: None  row@: 0x10713af10 - 2020-11-13 17:26:46,561 - logic_logger - DEBUG
-..Payment[None] {Allocate Payment} Id: None, Amount: 1000, AmountUnAllocated: 1000, CustomerId: None, CreatedOn: None  row@: 0x10713af10 - 2020-11-13 17:26:46,566 - logic_logger - DEBUG
-....PaymentAllocation[None] {Insert - Allocate Payment} Id: None, AmountAllocated: None, OrderId: None, PaymentId: None  row@: 0x10791d7f0 - 2020-11-13 17:26:46,568 - logic_logger - DEBUG
-....PaymentAllocation[None] {Formula AmountAllocated} Id: None, AmountAllocated: 100.00, OrderId: None, PaymentId: None  row@: 0x10791d7f0 - 2020-11-13 17:26:46,569 - logic_logger - DEBUG
-......Order[10692] {Update - Adjusting Order} Id: 10692, CustomerId: ALFKI, OrderDate: 2013-10-03, AmountTotal: 878.00, AmountPaid:  [778.00-->] 878.00, AmountOwed: 100.00  row@: 0x10791dfa0 - 2020-11-13 17:26:46,570 - logic_logger - DEBUG
-......Order[10692] {Formula AmountOwed} Id: 10692, CustomerId: ALFKI, OrderDate: 2013-10-03, AmountTotal: 878.00, AmountPaid:  [778.00-->] 878.00, AmountOwed:  [100.00-->] 0.00  row@: 0x10791dfa0 - 2020-11-13 17:26:46,571 - logic_logger - DEBUG
-........Customer[ALFKI] {Update - Adjusting Customer} Id: ALFKI, CompanyName: Alfreds Futterkiste, Balance:  [1016.00-->] 916.00, CreditLimit: 2000.00  row@: 0x1078b1790 - 2020-11-13 17:26:46,572 - logic_logger - DEBUG
-....PaymentAllocation[None] {Insert - Allocate Payment} Id: None, AmountAllocated: None, OrderId: None, PaymentId: None  row@: 0x10791de80 - 2020-11-13 17:26:46,576 - logic_logger - DEBUG
-....PaymentAllocation[None] {Formula AmountAllocated} Id: None, AmountAllocated: 330.00, OrderId: None, PaymentId: None  row@: 0x10791de80 - 2020-11-13 17:26:46,577 - logic_logger - DEBUG
-......Order[10702] {Update - Adjusting Order} Id: 10702, CustomerId: ALFKI, OrderDate: 2013-10-13, AmountTotal: 330.00, AmountPaid:  [0.00-->] 330.00, AmountOwed: 330.00  row@: 0x107940190 - 2020-11-13 17:26:46,579 - logic_logger - DEBUG
-......Order[10702] {Formula AmountOwed} Id: 10702, CustomerId: ALFKI, OrderDate: 2013-10-13, AmountTotal: 330.00, AmountPaid:  [0.00-->] 330.00, AmountOwed:  [330.00-->] 0.00  row@: 0x107940190 - 2020-11-13 17:26:46,580 - logic_logger - DEBUG
-........Customer[ALFKI] {Update - Adjusting Customer} Id: ALFKI, CompanyName: Alfreds Futterkiste, Balance:  [916.00-->] 586.00, CreditLimit: 2000.00  row@: 0x1078b1790 - 2020-11-13 17:26:46,581 - logic_logger - DEBUG
-....PaymentAllocation[None] {Insert - Allocate Payment} Id: None, AmountAllocated: None, OrderId: None, PaymentId: None  row@: 0x1078b1370 - 2020-11-13 17:26:46,585 - logic_logger - DEBUG
-....PaymentAllocation[None] {Formula AmountAllocated} Id: None, AmountAllocated: 570.00, OrderId: None, PaymentId: None  row@: 0x1078b1370 - 2020-11-13 17:26:46,586 - logic_logger - DEBUG
-......Order[10835] {Update - Adjusting Order} Id: 10835, CustomerId: ALFKI, OrderDate: 2014-01-15, AmountTotal: 851.00, AmountPaid:  [0.00-->] 570.00, AmountOwed: 851.00  row@: 0x1079401f0 - 2020-11-13 17:26:46,587 - logic_logger - DEBUG
-......Order[10835] {Formula AmountOwed} Id: 10835, CustomerId: ALFKI, OrderDate: 2014-01-15, AmountTotal: 851.00, AmountPaid:  [0.00-->] 570.00, AmountOwed:  [851.00-->] 281.00  row@: 0x1079401f0 - 2020-11-13 17:26:46,588 - logic_logger - DEBUG
-........Customer[ALFKI] {Update - Adjusting Customer} Id: ALFKI, CompanyName: Alfreds Futterkiste, Balance:  [586.00-->] 16.00, CreditLimit: 2000.00  row@: 0x1078b1790 - 2020-11-13 17:26:46,589 - logic_logger - DEBUG
-Logic Phase:		COMMIT   									 - 2020-11-13 17:26:46,592 - logic_logger - DEBUG
-Logic Phase:		FLUSH   (sqlalchemy flush processing       	 - 2020-11-13 17:26:46,593 - logic_logger - DEBUG
+Logic Phase:		BEFORE COMMIT          						 - 2020-12-23 05:56:45,682 - logic_logger - DEBUG
+Logic Phase:		ROW LOGIC (sqlalchemy before_flush)			 - 2020-12-23 05:56:45,682 - logic_logger - DEBUG
+..Customer[ALFKI] {Update - client} Id: ALFKI, CompanyName: Alfreds Futterkiste, Balance: 1016.00, CreditLimit: 2000.00  row@: 0x10abbea00 - 2020-12-23 05:56:45,682 - logic_logger - DEBUG
+..Payment[None] {Insert - client} Id: None, Amount: 1000, AmountUnAllocated: None, CustomerId: None, CreatedOn: None  row@: 0x10970f610 - 2020-12-23 05:56:45,682 - logic_logger - DEBUG
+..Payment[None] {BEGIN Allocate Rule, creating: PaymentAllocation} Id: None, Amount: 1000, AmountUnAllocated: None, CustomerId: None, CreatedOn: None  row@: 0x10970f610 - 2020-12-23 05:56:45,683 - logic_logger - DEBUG
+....PaymentAllocation[None] {Insert - Allocate Payment} Id: None, AmountAllocated: None, OrderId: None, PaymentId: None  row@: 0x10abbe700 - 2020-12-23 05:56:45,684 - logic_logger - DEBUG
+....PaymentAllocation[None] {Formula AmountAllocated} Id: None, AmountAllocated: 100.00, OrderId: None, PaymentId: None  row@: 0x10abbe700 - 2020-12-23 05:56:45,684 - logic_logger - DEBUG
+......Order[10692] {Update - Adjusting Order} Id: 10692, CustomerId: ALFKI, OrderDate: 2013-10-03, AmountTotal: 878.00, AmountPaid:  [778.00-->] 878.00, AmountOwed: 100.00  row@: 0x10ac82370 - 2020-12-23 05:56:45,685 - logic_logger - DEBUG
+......Order[10692] {Formula AmountOwed} Id: 10692, CustomerId: ALFKI, OrderDate: 2013-10-03, AmountTotal: 878.00, AmountPaid:  [778.00-->] 878.00, AmountOwed:  [100.00-->] 0.00  row@: 0x10ac82370 - 2020-12-23 05:56:45,685 - logic_logger - DEBUG
+........Customer[ALFKI] {Update - Adjusting Customer} Id: ALFKI, CompanyName: Alfreds Futterkiste, Balance:  [1016.00-->] 916.00, CreditLimit: 2000.00  row@: 0x10abbea00 - 2020-12-23 05:56:45,685 - logic_logger - DEBUG
+....PaymentAllocation[None] {Insert - Allocate Payment} Id: None, AmountAllocated: None, OrderId: None, PaymentId: None  row@: 0x10ac6a850 - 2020-12-23 05:56:45,686 - logic_logger - DEBUG
+....PaymentAllocation[None] {Formula AmountAllocated} Id: None, AmountAllocated: 330.00, OrderId: None, PaymentId: None  row@: 0x10ac6a850 - 2020-12-23 05:56:45,686 - logic_logger - DEBUG
+......Order[10702] {Update - Adjusting Order} Id: 10702, CustomerId: ALFKI, OrderDate: 2013-10-13, AmountTotal: 330.00, AmountPaid:  [0.00-->] 330.00, AmountOwed: 330.00  row@: 0x10ac824f0 - 2020-12-23 05:56:45,686 - logic_logger - DEBUG
+......Order[10702] {Formula AmountOwed} Id: 10702, CustomerId: ALFKI, OrderDate: 2013-10-13, AmountTotal: 330.00, AmountPaid:  [0.00-->] 330.00, AmountOwed:  [330.00-->] 0.00  row@: 0x10ac824f0 - 2020-12-23 05:56:45,686 - logic_logger - DEBUG
+........Customer[ALFKI] {Update - Adjusting Customer} Id: ALFKI, CompanyName: Alfreds Futterkiste, Balance:  [916.00-->] 586.00, CreditLimit: 2000.00  row@: 0x10abbea00 - 2020-12-23 05:56:45,686 - logic_logger - DEBUG
+....PaymentAllocation[None] {Insert - Allocate Payment} Id: None, AmountAllocated: None, OrderId: None, PaymentId: None  row@: 0x10ac6a9d0 - 2020-12-23 05:56:45,687 - logic_logger - DEBUG
+....PaymentAllocation[None] {Formula AmountAllocated} Id: None, AmountAllocated: 570.00, OrderId: None, PaymentId: None  row@: 0x10ac6a9d0 - 2020-12-23 05:56:45,687 - logic_logger - DEBUG
+......Order[10835] {Update - Adjusting Order} Id: 10835, CustomerId: ALFKI, OrderDate: 2014-01-15, AmountTotal: 851.00, AmountPaid:  [0.00-->] 570.00, AmountOwed: 851.00  row@: 0x10ac82550 - 2020-12-23 05:56:45,688 - logic_logger - DEBUG
+......Order[10835] {Formula AmountOwed} Id: 10835, CustomerId: ALFKI, OrderDate: 2014-01-15, AmountTotal: 851.00, AmountPaid:  [0.00-->] 570.00, AmountOwed:  [851.00-->] 281.00  row@: 0x10ac82550 - 2020-12-23 05:56:45,688 - logic_logger - DEBUG
+........Customer[ALFKI] {Update - Adjusting Customer} Id: ALFKI, CompanyName: Alfreds Futterkiste, Balance:  [586.00-->] 16.00, CreditLimit: 2000.00  row@: 0x10abbea00 - 2020-12-23 05:56:45,688 - logic_logger - DEBUG
+..Payment[None] {END Allocate Rule, creating: PaymentAllocation} Id: None, Amount: 1000, AmountUnAllocated: 0.00, CustomerId: None, CreatedOn: None  row@: 0x10970f610 - 2020-12-23 05:56:45,688 - logic_logger - DEBUG
+Logic Phase:		COMMIT   									 - 2020-12-23 05:56:45,689 - logic_logger - DEBUG
+Logic Phase:		FLUSH   (sqlalchemy flush processing       	 - 2020-12-23 05:56:45,689 - logic_logger - DEBUG
 
 add_payment, update completed
 ```
