@@ -67,6 +67,13 @@ We create the following rules:
 
 <figure><img src="../raw/main/images/allocation/logic.png" width="800"></figure>
 
+Observe that the allocation rule looks
+very much like our pattern:
+```python
+RuleExtension.allocate(provider=Payment,
+                       recipients=unpaid_orders,
+                       creating_allocation=PaymentAllocation)
+```
 #### Logic Logging
 The console log panel at the bottom illustrates how rules
 log their execution, including the rule and row state.
