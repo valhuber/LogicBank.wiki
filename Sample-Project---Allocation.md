@@ -110,11 +110,11 @@ which operates as follows:
       1. Invokes ```while_calling_allocator```, which
            1. Reduces ```Payment.AmountUnAllocated```
            1. Inserts the ```PaymentAllocation```, which runs the following rules:
-              1. ```PaymentAllocation.AmountAllocated``` is derived (formula, line 25); 
+              * r1 ```PaymentAllocation.AmountAllocated``` is derived (formula, line 25); 
                  this triggers the next rule...
-              1. ```Order.AmountPaid``` is adjusted (sum rule, line 23); that triggers...
-              1. ```Order.AmountOwed``` is derived (formula rule, line 22); that triggers
-              1. ```Customer.Balance``` is adjusted (sum rule, line 20)
+              * r2 ```Order.AmountPaid``` is adjusted (sum rule, line 23); that triggers... 
+              * r3 ```Order.AmountOwed``` is derived (formula rule, line 22); that triggers
+              * r4 ```Customer.Balance``` is adjusted (sum rule, line 20)
            1. Returns whether the```Payment.AmountUnAllocated``` has remaining value ( > 0 ).
         1. Tests the returned result
             1. If true (allocation remains), the loop continues for the next recipient
