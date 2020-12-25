@@ -91,8 +91,9 @@ passed a `LogicRow`, which includes
 * ```row``` - an instance of a SQLAlchemy mapped class (here, ```Order```)
   * Use code completion to access attributes (column values)
 * ```old_row``` - prior contents
-* ```logic_row ``` - wraps row and old_row, and includes important
-state such as nest level, ins_upd_dlt etc.
+* ```logic_row ``` - wraps row and old_row, and includes useful
+state such as nest level, ins_upd_dlt etc.  It is also the
+  rule engine executor for the wrapped row instance
 
 Python extensibility is shown on line 45, invoking
 the Python event-handler code on line 26:
@@ -106,6 +107,20 @@ the Python event-handler code on line 26:
             else:
                 logic_row.log(f'Hi, {sales_rep.Manager.FirstName}, congratulate {sales_rep.FirstName} on their new order')
 ```
+
+### Event Types: Early, (normal) Event, Commit Event
+SQLAlchemy ```beforeFlush``` events expose a list of rows altered by the client
+to the Logic Bank rule engine.  For each row, it creates a ```logic_row```,
+and initiates the insert / update / delete method as appropriate.  In the
+course of rule execution, it invokes Early and normal events:
+* Early Events run prior to rule execution
+* Events run after rule execution
+
+After all the rows have been processed, the rule engine cycles
+through them again, executing and ```CommitEvents```.  Since this
+is subsequent to row logic, and derivations have been performed,
+including multi-table rules.  In particular, parent rows reflect
+child sums and counts.
 
 
 ## Extended Rules
