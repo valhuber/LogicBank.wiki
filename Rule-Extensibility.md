@@ -67,7 +67,8 @@ session = session_maker()
 LogicBank.activate(session=session, activator=declare_logic)
 ```
 The activate function:
-* invokes ```declare_logic``` to load the rules define above
+* invokes ```declare_logic``` (shown in the screen shot above)
+  to verify and load the rules
 * installs Logic Bank event handlers to listen
 to SQLAlchemy ```beforeFlush``` events
 
@@ -87,11 +88,24 @@ That leads to the second key design objective:
 Python code is straightforward: your event handler is
 passed a `LogicRow`, which includes
 
-   * ```Row``` - an instance of a SQLAlchemy mapped class
-   * ```OldRow``` - prior contents
+* ```row``` - an instance of a SQLAlchemy mapped class (here, ```Order```)
+  * Use code completion to access attributes (column values)
+* ```old_row``` - prior contents
+* ```logic_row ``` - wraps row and old_row, and includes important
+state such as nest level, ins_upd_dlt etc.
 
 Python extensibility is shown on line 45, invoking
-the Python event-handler code on line 26.
+the Python event-handler code on line 26:
+
+```python
+    def congratulate_sales_rep(row: Order, old_row: Order, logic_row: LogicRow):
+        if logic_row.ins_upd_dlt == "ins":  # logic engine fills parents for insert
+            sales_rep = row.SalesRep  # type : Employee
+            if sales_rep is None:
+                logic_row.log("no salesrep for this order")
+            else:
+                logic_row.log(f'Hi, {sales_rep.Manager.FirstName}, congratulate {sales_rep.FirstName} on their new order')
+```
 
 
 ## Extended Rules
