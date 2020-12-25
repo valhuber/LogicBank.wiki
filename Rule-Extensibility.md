@@ -10,4 +10,4 @@ TDB
 
 ## Extended Rules
 
-<figure><img src="../raw/main/images/extensibility/rule-extension-audit.png" width="800"></figure>
+<figure><img src="../raw/main/images/extensibility/rule-extension-audit.png"></figure>
