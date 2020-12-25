@@ -111,3 +111,9 @@ the Python event-handler code on line 26:
 ## Extended Rules
 
 <figure><img src="../raw/main/images/extensibility/rule-extension-audit.png"></figure>
+
+### Rule Discovery
+
+### Rule Definition
+
+### Rule Execution
