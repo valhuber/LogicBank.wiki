@@ -89,7 +89,9 @@ Python code is straightforward: your event handler is
 passed a `LogicRow`, which includes
 
 * ```row``` - an instance of a SQLAlchemy mapped class (here, ```Order```)
-  * Use code completion to access attributes (column values)
+
+    * Use **code completion** to access attributes (column values)
+    * Observe SQLAlchemy rows provide **access to related rows** (e.g., `sales_rep.Manager.FirstName`)
 * ```old_row``` - prior contents
 * ```logic_row ``` - wraps row and old_row, and includes useful
 state such as nest level, ins_upd_dlt etc.  It is also the
