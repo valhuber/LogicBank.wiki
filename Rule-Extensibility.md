@@ -93,7 +93,8 @@ passed a `LogicRow`, which includes
 * ```old_row``` - prior contents
 * ```logic_row ``` - wraps row and old_row, and includes useful
 state such as nest level, ins_upd_dlt etc.  It is also the
-  rule engine executor for the wrapped row instance
+  rule engine executor for the wrapped row instance, via
+  methods for insert / update and delete.
 
 Python extensibility is shown on line 45, invoking
 the Python event-handler code on line 26:
