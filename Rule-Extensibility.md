@@ -108,7 +108,7 @@ the Python event-handler code on line 26:
                 logic_row.log(f'Hi, {sales_rep.Manager.FirstName}, congratulate {sales_rep.FirstName} on their new order')
 ```
 
-### Event Types: Early, (normal) Event, Commit Event
+#### Event Types: Early, (normal) Event, Commit Event
 SQLAlchemy ```beforeFlush``` events expose a list of rows altered by the client
 to the Logic Bank rule engine.  For each row, it creates a ```logic_row```,
 and initiates the insert / update / delete method as appropriate.  In the
@@ -127,8 +127,8 @@ child sums and counts.
 
 <figure><img src="../raw/main/images/extensibility/rule-extension-audit.png"></figure>
 
-### Rule Discovery
+#### Rule Discovery
 
-### Rule Definition
+#### Rule Definition
 
-### Rule Execution
+#### Rule Execution
