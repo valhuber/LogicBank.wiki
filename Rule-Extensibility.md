@@ -128,10 +128,22 @@ child sums and counts.
 
 ## Extended Rules
 
+Objective: TBD
+
 <figure><img src="../raw/main/images/extensibility/rule-extension-audit.png"></figure>
 
 #### Rule Discovery
+rules_bank.py (upper left code window) calls nw.rule_extensions.py, which “publishes” the
+rules via code completion.  Code completion also facilitates entering rule parameters.
+This call invokes the constructor of our extended rule, shown in the upper right panel.
 
 #### Rule Definition
+The constructor creates a rule instance of our “audit” rule, and saves the rule parameters
+in the rule instance.  Note this class extends Event.  
+
+It then calls the superclass constructor.  This logs in rule in the “rule bank”, an internal
+data structure that stores the rules for subsequent rule execution on ```session.commit()```.
 
 #### Rule Execution
+Since our rule extends Event, it is called when events are executed, passing the logic_row as a
+parameter.  Our code then executes at runtime.
