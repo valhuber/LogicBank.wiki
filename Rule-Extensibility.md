@@ -117,19 +117,19 @@ SQLAlchemy ```beforeFlush``` events expose a list of rows altered by the client
 to the Logic Bank rule engine.  For each row, it creates a ```logic_row```,
 and initiates the insert / update / delete method as appropriate.  In the
 course of rule execution, it invokes Early and normal events:
-* Early Events run prior to rule execution
-* Events run after rule execution
+* ```Early Events``` run prior to rule execution
+* ```Events``` run after rule execution
 
 After all the rows have been processed, the rule engine cycles
 through them again, executing and ```CommitEvents```.  Since this
-is subsequent to row logic, and derivations have been performed,
+is subsequent to row logic, all derivations have been performed,
 including multi-table rules.  In particular, parent rows reflect
 child sums and counts.
 
 
 ## Extended Rules
 
-You can Rule extensions that extend the 3 Event classes, using standard Python
+You can create Rule extensions that extend the 3 Event classes, using standard Python
 techniques shown below.  In this example, we want to define a reusable audit
 rule, that operates as shown in the lower left code window.
 
@@ -142,7 +142,7 @@ This call invokes the constructor of our extended rule, shown in the upper right
 
 #### Rule Definition
 The constructor creates a rule instance of our “audit” rule, and saves the rule parameters
-in the rule instance.  Note this class extends Event.  
+in the rule instance (here, ```copy_to``` etc).  Note this class **extends Event**.  
 
 It then calls the superclass constructor.  This logs in rule in the “rule bank”, an internal
 data structure that stores the rules for subsequent rule execution on ```session.commit()```.
