@@ -109,6 +109,9 @@ the Python event-handler code on line 26:
 
 This is just a simple example that logs a message... a real event might generate a RESTful call, or send an email message.
 
+The red dot in the left margin is a breakpoint, illustrating that you can standard Python debugger services -
+breakpoints, variable inspection, single step, etc.
+
 #### Event Types: Early, (normal) Event, Commit Event
 SQLAlchemy ```beforeFlush``` events expose a list of rows altered by the client
 to the Logic Bank rule engine.  For each row, it creates a ```logic_row```,
