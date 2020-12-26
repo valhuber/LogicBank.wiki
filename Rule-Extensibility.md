@@ -107,6 +107,8 @@ the Python event-handler code on line 26:
                 logic_row.log(f'Hi, {sales_rep.Manager.FirstName}, congratulate {sales_rep.FirstName} on their new order')
 ```
 
+This is just a simple example that logs a message... a real event might generate a RESTful call, or send an email message.
+
 #### Event Types: Early, (normal) Event, Commit Event
 SQLAlchemy ```beforeFlush``` events expose a list of rows altered by the client
 to the Logic Bank rule engine.  For each row, it creates a ```logic_row```,
