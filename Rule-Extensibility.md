@@ -128,7 +128,9 @@ child sums and counts.
 
 ## Extended Rules
 
-Objective: TBD
+You can Rule extensions that extend the 3 Event classes, using standard Python
+techniques shown below.  In this example, we want to define a reusable audit
+rule, that operates as shown in the lower left code window.
 
 <figure><img src="../raw/main/images/extensibility/rule-extension-audit.png"></figure>
 
