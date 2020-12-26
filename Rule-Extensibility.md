@@ -1,7 +1,3 @@
-# Under Construction
-
-
-
 ## Extensible Automation
 Logic Bank **automates transaction logic for databases** -
 multi-table constraints and derivations, and actions such
