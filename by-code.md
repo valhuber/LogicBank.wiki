@@ -57,7 +57,7 @@ order, and checking credit. The focus here
 is on multi-level roll-ups, to compute
 the balance and check it against the credit.
 
-Execution begins in [`nw/tests/add_order.py`](../blob/main/nw/tests/add_order.py).
+Execution begins in [`nw/tests/test_add_order.py`](../blob/main/nw/tests/test_add_order.py).
 
 The import statement `from nw.nw_logic import session` runs
 [`nw/logic/__init__`](../blob/main/nw/logic/__init__.py),
@@ -87,7 +87,7 @@ from the `add_order` test)
    
 ## Example 2 - Ship / Unship an Order: Adjust Balance
 
-Execution begins in [`nw/tests/upd_order_shipped.py`](../blob/main/nw/tests/upd_order_shipped.py),
+Execution begins in [`nw/tests/test_upd_order_shipped.py`](../blob/main/nw/tests/test_upd_order_shipped.py),
 and follows the same paths described above.
 
 Here we explore **old values** - we need
