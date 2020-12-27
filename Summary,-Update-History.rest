@@ -1,5 +1,5 @@
-Python Rules - Logic for SQLAlchemy
-===================================
+Logic Bank
+==========
 
 This package enables you to declare rules that govern SQLAlchemy
 update transaction logic (multi-table derivations, constraints,
