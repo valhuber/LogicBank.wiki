@@ -12,7 +12,7 @@ often nearly half.
 
 The premise of Logic Bank is automation, using **spreadsheet-like rules**.
 These address over 95% of typical database logic, but that's not
-enough.  Virtually all systems include complex logic that
+enough.  Virtually all systems include complex database logic that
 cannot be automated, as well as non-database logic such
 as sending emails or messages.
 
