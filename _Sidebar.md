@@ -12,6 +12,8 @@ User Project Operations
 
 >> [Declarative](Declarative)
 
+>> [Extensibility](Rule-Extensibility)
+
 >> [Referential Integrity](Referential-Integrity)
 
 >> [Denormalization](Denormalization)
