@@ -2,7 +2,7 @@
 Logic Bank **automates transaction logic for databases** -
 multi-table constraints and derivations, and actions such
 as sending messages or emails.  It is based on Python and
-SQLAlchemy, on Object Relational Mapper **(ORM)**,
+SQLAlchemy, an Object Relational Mapper **(ORM)**,
 
 Such backend logic is a significant element of database systems,
 often nearly half.
