@@ -172,6 +172,8 @@ logic.py (upper left code window) calls nw.rule_extensions.py, which “publishe
 rules via code completion.  Code completion also facilitates entering rule parameters.
 This call invokes the constructor of our extended rule, shown in the upper right panel.
 
+<figure><img src="../raw/main/images/extensibility/code-completion.png"></figure>
+
 #### Rule Definition
 The constructor creates a rule instance of our “audit” rule, and saves the rule parameters
 in the rule instance (here, ```copy_to``` etc).  Note this class **extends Event**.  
