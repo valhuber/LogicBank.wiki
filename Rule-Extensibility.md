@@ -19,18 +19,18 @@ It's therefore imperative to provide **extensibility**,
 using standard languages and paradigms.
 In this article, we'll discuss:
 
-* **Spreadsheet-like rules -** we'll briefly review these,
+1. **Spreadsheet-like rules -** we'll briefly review these,
 but the main focus is on 2 levels of extensibility...
 
-* **Event Handlers -** "ad hoc" and generic Python functions
+1. **Event Handlers -** "ad hoc" and generic Python functions
 
-* **Extensible Rules -** learn how to define new rule types, providing
+1. **Extensible Rules -** learn how to define new rule types, providing
 
     * **Reuse -** such rules can be used in multiple applications
 
     * **Discovery -** such rules need to be discoverable by colleagues
     
-## Spreadsheet-like Rules Automate the "Cocktail Napkin Spec"
+## 1. Spreadsheet-like Rules Automate the "Cocktail Napkin Spec"
 We’ve all seen how a clear specification -
 just a few lines - balloons into hundreds of lines of code.
 This leads to the key design objective for Logic Bank:
@@ -73,7 +73,7 @@ order them.  Internally, the Logic Bank event handlers
 call the Logic Bank rule engine to perform these services.
 For more on declarative, click [here](Declarative).
 
-## Event Handlers - Ad Hoc Python Functions
+## 2. Event Handlers - Ad Hoc Python Functions
 
 While rules are powerful, they cannot automate _everything_.
 That leads to the second key design objective:
@@ -149,7 +149,7 @@ This illustrates you can provide reusable services (here, time and
 date stamping) based on aspects such as your naming conventions.
 
 
-## Extended Rules
+## 3. Extended Rules
 
 You can create Rule extensions that extend the 3 Event classes, using standard Python
 techniques shown below.  In this example, we want to define a reusable audit
