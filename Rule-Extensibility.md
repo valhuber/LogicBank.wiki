@@ -29,8 +29,6 @@ but the main focus is on 2 levels of extensibility:
 
     * **Discovery -** such rules need to be discoverable by colleagues
     
-Find out more, [here](home).
-
 ## Spreadsheet-like Rules Automate the "Cocktail Napkin Spec"
 We’ve all seen how a clear specification -
 just a few lines - balloons into hundreds of lines of code.
