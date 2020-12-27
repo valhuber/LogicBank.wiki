@@ -70,6 +70,7 @@ to SQLAlchemy ```before_flush``` events
 Rules are declarative: you do not need to call them, or
 order them.  Internally, the Logic Bank event handlers
 call the Logic Bank rule engine to perform these services.
+For more on declarative, click [here](Declarative).
 
 ## Event Handlers - Ad Hoc Python Functions
 
