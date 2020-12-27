@@ -129,8 +129,8 @@ child sums and counts.
 
 Events described above are typically "tied" to a particular table (mapped class).
 You can also create **reusable** extensions:
-_Generic Event Handlers_ (described below), and
-_Extended Rules_ (described below).
+_Generic Event Handlers_ that apply to ***all*** tables, typically
+driven by meta data.
 
 In [`nw/logic/logic.py`](../blob/main/nw/logic/logic.py),
 you will find:
