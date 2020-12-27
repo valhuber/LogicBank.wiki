@@ -125,7 +125,7 @@ is subsequent to row logic, all derivations have been performed,
 including multi-table rules.  In particular, parent rows reflect
 child sums and counts.
 
-## Generic Event Handlers
+#### Generic Event Handlers
 
 Events described above are typically "tied" to a particular tab;le (mapped class).
 You can also create **reusable** extensions:
