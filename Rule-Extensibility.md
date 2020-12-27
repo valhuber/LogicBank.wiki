@@ -152,7 +152,13 @@ date stamping) based on aspects such as your naming conventions.
 
 You can create Rule extensions that extend the 3 Event classes, using standard Python
 techniques shown below.  In this example, we want to define a reusable audit
-rule, that operates as shown in the lower left code window.
+rule, that operates as shown in the upper left code window:
+
+```python
+    NWRuleExtension.nw_copy(copy_from=Employee,
+                            copy_to=EmployeeAudit,
+                            copy_when=lambda logic_row: logic_row.are_attributes_changed([Employee.Salary, Employee.Title]))
+```
 
 <figure><img src="../raw/main/images/extensibility/rule-extension-audit.png"></figure>
 
