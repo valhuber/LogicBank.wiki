@@ -165,6 +165,8 @@ where it is initialized with like-named attributes copied from ```Employee```.
 
 <figure><img src="../raw/main/images/extensibility/rule-extension-audit.png"></figure>
 
+Our rule extension operates are summarized in the diagram, and described below.
+
 #### Rule Discovery
 logic.py (upper left code window) calls nw.rule_extensions.py, which “publishes” the
 rules via code completion.  Code completion also facilitates entering rule parameters.
