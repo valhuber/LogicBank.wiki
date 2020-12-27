@@ -155,10 +155,13 @@ techniques shown below.  In this example, we want to define a reusable audit
 rule, that operates as shown in the upper left code window:
 
 ```python
-    NWRuleExtension.nw_copy(copy_from=Employee,
-                            copy_to=EmployeeAudit,
-                            copy_when=lambda logic_row: logic_row.are_attributes_changed([Employee.Salary, Employee.Title]))
+NWRuleExtension.nw_copy(copy_from=Employee,
+                        copy_to=EmployeeAudit,
+                        copy_when=lambda logic_row: logic_row.are_attributes_changed([Employee.Salary, Employee.Title]))
 ```
+
+This rule monitors ```Employee``` changes: if the ```Salary``` or ```Title``` are changed, a row is written to ```EmployeeAudit```,
+where it is initialized with like-named attributes copied from ```Employee```.
 
 <figure><img src="../raw/main/images/extensibility/rule-extension-audit.png"></figure>
 
