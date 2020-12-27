@@ -127,7 +127,7 @@ child sums and counts.
 
 #### Generic Event Handlers
 
-Events described above are typically "tied" to a particular tab;le (mapped class).
+Events described above are typically "tied" to a particular table (mapped class).
 You can also create **reusable** extensions:
 _Generic Event Handlers_ (described below), and
 _Extended Rules_ (described below).
