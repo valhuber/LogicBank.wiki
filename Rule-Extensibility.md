@@ -22,11 +22,11 @@ In this article, we'll discuss:
 1. **Spreadsheet-like rules -** we'll briefly review these,
 but the main focus is on 2 levels of extensibility...
 
-1. **Event Handlers -** Python functions:
+1. **Event Handlers -** Python event handlers (functions) that apply to:
    
-    * "ad hoc" functins that apply to a _specific_ table
+    * a _specific_ table ("ad hoc")
       
-    * "generic"  functions that apply to _all_ tables
+    * _all_ tables ("generic")
 
 1. **Extensible Rules -** learn how to define new rule types, providing
 
