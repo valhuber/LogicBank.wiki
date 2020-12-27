@@ -184,13 +184,13 @@ Emails get lost.  The new rule needs to be integrated into their IDE.
 ```nw.rule_extensions.py``` "publishes" the rule, and provides
 documentation, in conjunction with the Python / IDE (here, PyCharm).
 This enables you to build multiple rules, and make them all
-IDE discoverable, just by adding these helper functions.
+IDE discoverable as shown below, just by adding these helper functions.
 
 <figure><img src="../raw/main/images/extensibility/code-completion.png"></figure>
 
 #### Rule Definition
-The constructor creates a rule instance of our “audit” rule, and saves the rule parameters
-in the rule instance (here, ```copy_to``` etc).
+The constructor (```__init__```) creates a rule instance of our “audit” rule,
+and saves the rule parameters in the rule instance (here, ```copy_to``` etc).
 
 Note this class **extends Event**.  
 
@@ -199,8 +199,15 @@ It then calls the superclass constructor.  This logs the rule into the
 for subsequent rule execution on ```session.commit()```.
 
 #### Rule Execution
-Since our rule extends Event, it's ```execute()``` method is called
+Since our rule extends Event, it's ```execute()``` instance method is called
 when events are executed, with the ```logic_row``` as a parameter.
 Our code thus executes at runtime, with access to:
 * with rule parameters available as instance variables
 * the row (wrapped in ```logic_row```)
+
+For example, this executes the lambda function ```self.copy_when```
+saved in the rule instance, passing the ```logic_row``` as an argument:
+```python
+copy_from = logic_row
+do_copy = self.copy_when(copy_from)
+```
