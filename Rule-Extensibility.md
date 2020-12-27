@@ -10,15 +10,17 @@ often nearly half.
         Logic Bank can reduce 95% of your backend code by 40X,
         using a combination of spreadsheet-like Rules and (Python) code.
 
-While 95% automation is impressive, it's not enough.  
-Virtually all systems include complex database logic that
+While 95% automation is impressive, it's not enough. Virtually
+all systems include complex database logic that
 cannot be automated, as well as non-database logic such
 as sending emails or messages.
 
 It's therefore imperative to provide **extensibility**,
 using standard languages and paradigms.
-In this article, we'll briefly review the spreadsheet like rules,
-but the main focus is on 2 levels of extensibility:
+In this article, we'll discuss:
+
+* **Spreadsheet-like rules -** we'll briefly review these,
+but the main focus is on 2 levels of extensibility...
 
 * **Event Handlers -** "ad hoc" and generic Python functions
 
@@ -217,7 +219,7 @@ Copy was a pretty simple example.  The objective was to illustrate the technique
 so that you can detect your own patters, and devise reusable solutions, and
 publish them to your team.
 
-Logic Bank includes copy in the runtime.
+The Logic Bank runtime engine includes ```copy_row``` in the runtime.
 
-Logic Bank also includes a much more powerful example:
+The Logic Bank runtime also includes a much more powerful example:
 [Allocation](Sample-Project---Allocation).
