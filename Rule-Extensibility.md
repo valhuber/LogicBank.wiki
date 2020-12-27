@@ -211,3 +211,13 @@ saved in the rule instance, passing the ```logic_row``` as an argument:
 copy_from = logic_row
 do_copy = self.copy_when(copy_from)
 ```
+
+## Powerful Example: Allocation
+Copy was a pretty simple example.  The objective was to illustrate the technique,
+so that you can detect your own patters, and devise reusable solutions, and
+publish them to your team.
+
+Logic Bank includes copy in the runtime.
+
+Logic Bank also includes a much more powerful example:
+[Allocation](Sample-Project -- Allocation).
