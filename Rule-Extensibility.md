@@ -24,9 +24,9 @@ but the main focus is on 2 levels of extensibility...
 
 1. **Event Handlers -** Python functions:
    
-    * "ad hoc" that apply to a specific table
+    * "ad hoc" functins that apply to a _specific_ table
       
-    * "generic" Python functions that apply to all tables
+    * "generic"  functions that apply to _all_ tables
 
 1. **Extensible Rules -** learn how to define new rule types, providing
 
