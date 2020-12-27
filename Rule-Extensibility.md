@@ -94,8 +94,8 @@ state such as nest level, ins_upd_dlt etc.  It is also the
   rule engine executor for the wrapped row instance, via
   methods for insert / update and delete.
 
-Python extensibility is shown on line 45, invoking
-the Python event-handler code on line 26:
+Python extensibility is shown on line 51, invoking
+the Python event-handler code on line 32:
 
 ```python
     def congratulate_sales_rep(row: Order, old_row: Order, logic_row: LogicRow):
@@ -126,6 +126,28 @@ is subsequent to row logic, all derivations have been performed,
 including multi-table rules.  In particular, parent rows reflect
 child sums and counts.
 
+## Generic Event Handlers
+
+Events described above are typically "tied" to a particular tab;le (mapped class).
+You can also create **reusable** extensions:
+_Generic Event Handlers_ (described below), and
+_Extended Rules_ (described below).
+
+In [`nw/logic/logic.py`](../blob/master/nw/logic/logic.py),
+you will find:
+
+```python
+  def handle_all(logic_row: LogicRow):
+      row = logic_row.row
+      if logic_row.ins_upd_dlt == "ins" and hasattr(row, "CreatedOn"):
+          row.CreatedOn = datetime.datetime.now()
+          logic_row.log("early_row_event_all_classes - handle_all sets 'Created_on"'')
+
+  Rule.early_row_event_all_classes(early_row_event_all_classes=handle_all)
+```
+This illustrates you can provide reusable services (here, time and
+date stamping) based on aspects such as your naming conventions.
+
 
 ## Extended Rules
 
@@ -136,7 +158,7 @@ rule, that operates as shown in the lower left code window.
 <figure><img src="../raw/main/images/extensibility/rule-extension-audit.png"></figure>
 
 #### Rule Discovery
-rules_bank.py (upper left code window) calls nw.rule_extensions.py, which “publishes” the
+logic.py (upper left code window) calls nw.rule_extensions.py, which “publishes” the
 rules via code completion.  Code completion also facilitates entering rule parameters.
 This call invokes the constructor of our extended rule, shown in the upper right panel.
 
@@ -144,9 +166,10 @@ This call invokes the constructor of our extended rule, shown in the upper right
 The constructor creates a rule instance of our “audit” rule, and saves the rule parameters
 in the rule instance (here, ```copy_to``` etc).  Note this class **extends Event**.  
 
-It then calls the superclass constructor.  This logs in rule in the “rule bank”, an internal
+It then calls the superclass constructor.  This logs the rule into the “rule bank”, an internal
 data structure that stores the rules for subsequent rule execution on ```session.commit()```.
 
 #### Rule Execution
 Since our rule extends Event, it is called when events are executed, passing the logic_row as a
-parameter.  Our code then executes at runtime.
+parameter.  Our code then executes at runtime, with rule parameters
+as instance variables.

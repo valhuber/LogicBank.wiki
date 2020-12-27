@@ -2,7 +2,7 @@ This table briefly summarizes the rules.
 
 ## Defining Rules
 Rules are declared with function calls -
-see [rules-bank#declare_logic()](../blob/master/nw/logic/rules_bank.py),
+see [logic#declare_logic()](../blob/master/nw/logic/logic.py),
 which looks like this:
 ```python
 Rule.constraint(validate=Customer,

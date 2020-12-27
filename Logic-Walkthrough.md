@@ -22,7 +22,7 @@ Open questions:
 
 ### Declaring Rules
 Rules are declared with function calls -
-see [rules-bank](../blob/master/nw/logic/rules_bank.py),
+see [logic.py](../blob/master/nw/logic/logic.py),
 which looks like this:
 ```python
 Rule.constraint(validate=Customer, as_condition=lambda row: row.Balance <= row.CreditLimit,

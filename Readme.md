@@ -74,7 +74,7 @@ as shown in the diagrams below.
 
 #### Declare rules using Python
 Once you `pip install` LogicBank, logic is declared as spreadsheet-like rules as shown below
-from  [`nw/logic/rules_bank.py`](nw/logic/rules_bank.py),
+from  [`nw/logic/logic.py`](nw/logic/logic.py),
 which implements the *check credit* requirement.
 This illustrates the advantages of a _declarative_ approach
 relative to a legacy _procedural_ approach:

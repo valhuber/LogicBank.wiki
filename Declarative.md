@@ -50,8 +50,8 @@ passed a `LogicRow`, which includes
    * ```Row``` - an instance of a SQLAlchemy mapped class
    * ```OldRow``` - prior contents
 
-Python extensibility is shown on line 45, invoking
-the Python event-handler code on line 26.
+Python extensibility is shown on line 51, invoking
+the Python event-handler code on line 32.
 
 ----
 
@@ -68,7 +68,7 @@ Returning to our original question:
     They are both declarative...
 
 From our rule example above, consider the
-`Balance` **declarative** rule (line 37):
+`Balance` **declarative** rule (line 43):
 
 ```python
 Rule.sum(derive=Customer.Balance, as_sum_of=Order.AmountTotal,

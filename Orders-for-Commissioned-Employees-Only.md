@@ -49,7 +49,7 @@ The model changes will make the attribute visible, and SQLAlchemy will return th
 But, we *also* need to adjust the value as orders are added.
 
 The addition of the setter enables Logic Bank to adjust the value as orders are added.  We define the rule
-in [`nw/logic/rules_bank.py`](../blob/master/nw/logic/rules_bank.py),
+in [`nw/logic/logic.py`](../blob/master/nw/logic/logic.py),
 just as if the ```order_count``` were a persistent attribute:
 
 ```python

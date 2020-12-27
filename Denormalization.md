@@ -98,10 +98,10 @@ We can leverage this in Logic Bank, like this:
 So, this addresses well the Use Cases we imagined:
 
 1.  Place Order - the Logic Bank rule engine will:
-    1.  Adjust Employee.order_count, per the rule on line 72
-    2.  Verify our constraint on line 68
+    1.  Adjust Employee.order_count, per the rule on line 75
+    2.  Verify our constraint on line 71
 2.  Update Employee.IsCommissioned
-    1.  Verify our constraint on line 68
+    1.  Verify our constraint on line71
 
 #### Win #1: No Consistency Issues With "Derive on the Fly"
 Our design eliminated the consistency issues by not storing the employee_count.   Our "Derive on the Fly" approach also deals with situations where the schema was locked, and there was not even a choice to do performance denormalizations.

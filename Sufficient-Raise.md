@@ -3,7 +3,7 @@ Like your company, our company has HR guidelines that raises *must* exceed 20%.
 
 ## Logic
 
-You will find the following logic in [`nw/logic/rules_bank.py`](../blob/master/nw/logic/rules_bank.py):
+You will find the following logic in [`nw/logic/logic.py`](../blob/master/nw/logic/logic.py):
 
 ```python
     def raise_over_20_percent(row: Employee, old_row: Employee, logic_row: LogicRow):

@@ -65,7 +65,7 @@ To illustrate, we'll use the _check credit_ example above.
 #### Declare Rules using Python
 
 Logic is declared as spreadsheet-like rules as shown below (lines 34-48) from
-[`this example`](../blob/master/nw/logic/rules_bank.py),
+[`this example`](../blob/master/nw/logic/logic.py),
 which implements the _check credit_ requirement (the balance - a rollup of unshipped order totals - cannot exceed the credit limit).  This is _exactly our cocktail napkin spec,_ expressed in Python (here shown in PyCharm, a Python IDE):
 
 <figure><img src="../raw/main/images/overview/cocktail-logic-bank.png" width="800"></figure>
@@ -109,15 +109,15 @@ Let's see how.  Consider inserting the OrderDetails for an order: roll up to Am
 
 The diagram illustrates chaining as each OrderDetail is inserted:
 
-1.  The `OrderDetail.UnitPrice` (copy, line 43) references Product, so inserts cause it to be copied
+1.  The `OrderDetail.UnitPrice` (copy, line 49) references Product, so inserts cause it to be copied
     
-2.  `Amount` (formula, line 42) watches `UnitPrice`, so its new value recomputes `Amount`
+2.  `Amount` (formula, line 48) watches `UnitPrice`, so its new value recomputes `Amount`
     
-3.  `AmountTotal` (sum, line 40) watches `Amount`, so `AmountTotal` is adjusted (more on adjustment, below)
+3.  `AmountTotal` (sum, line 46) watches `Amount`, so `AmountTotal` is adjusted (more on adjustment, below)
     
-4.  `Balance` (sum, line 37) watches `AmountTotal`, so it is adjusted
+4.  `Balance` (sum, line 43) watches `AmountTotal`, so it is adjusted
     
-5.  And the Credit Limit constraint (line 34) is checked (exceptions are raised if constraints are violated, and the transaction is rolled back)
+5.  And the Credit Limit constraint (line 40) is checked (exceptions are raised if constraints are violated, and the transaction is rolled back)
     
 Check out more examples:
 * [**Ship Order**](wiki/Ship-Order) illustrates *cascade*, another form of multi-table logic
@@ -181,7 +181,7 @@ Extensibility: Standard Python
 
 While rules automate _much_, they don't automate _everything._ Every app has elements that integrate with outside systems, such as sending mail or messages.
 
-The screenshot above (see heading - "Declare Rules Using Python") includes a rule on line 45 that invokes the Python function on line 26.  So, whatever you can't do in rules, you have the full power of Python.
+The screenshot above (see heading - "Declare Rules Using Python") includes a rule on line 51 that invokes the Python function on line 32.  So, whatever you can't do in rules, you have the full power of Python.
 
 Scalability: Automatic Pruning and Optimization
 -----------------------------------------------
@@ -196,7 +196,7 @@ However, Logic Bank is specifically designed to address this.  Let’s see how.
 
 #### Optimizations: Adjustment (vs. nested `sum` queries)
 
-The `Customer.Balance` sum rule (line 37) "watches" changes to `Order.AmountTotal` - _a different table._  So, the "react" logic has to perform a _multi-table transaction,_ which brings our performance issue to bear.
+The `Customer.Balance` sum rule (line 43) "watches" changes to `Order.AmountTotal` - _a different table._  So, the "react" logic has to perform a _multi-table transaction,_ which brings our performance issue to bear.
 
 As is commonly the case (e.g. Rete engines, some ORM systems), you may reasonably expect this is executed as a SQL `select sum`.
 
@@ -222,11 +222,11 @@ Manageability: Standard Language, Tools
 
 The "Declare Rules" screenshot shows that rules are defined in Python.  You can use standard source control systems and procedures to manage your logic.  There are no databases, xml or json files to configure and manage.
 
-Python has recently been extended with type support, enabling your IDE to provide code completion, and spot many errors.  Logic Bank uses this type support (see line 26).
+Python has recently been extended with type support, enabling your IDE to provide code completion, and spot many errors.  Logic Bank uses this type support (see line 32).
 
 #### Debugging: Standard Debugger, Logic Logging
 
-The "Declare Rules" screenshot also illustrates that you can stop in your rule logic (the red dot on line 29), and use your IDE (here, PyCharm) to see variables, step through execution, etc.
+The "Declare Rules" screenshot also illustrates that you can stop in your rule logic (the red dot on line 35), and use your IDE (here, PyCharm) to see variables, step through execution, etc.
 
 In addition, Logic Bank logs all rules that fire, to aid in debugging.  If we run `add_order.py`, we get the following log (see the lower pane in the following screenshot):
 

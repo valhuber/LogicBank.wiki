@@ -89,7 +89,7 @@ as shown in the diagrams below.
 
 ##### Declare rules using Python
 Logic is declared as spreadsheet-like rules as shown below
-from  [`nw/logic/rules_bank.py`](../blob/master/nw/logic/rules_bank.py),
+from  [`nw/logic/logic.py`](../blob/master/nw/logic/logic.py),
 which implements the *check credit* requirement:
 ```python
 def activate_basic_check_credit_rules():
