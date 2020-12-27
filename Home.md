@@ -19,7 +19,7 @@ But what's hard to dismiss is that we can state specifications that are clear, c
 
 Consider this specification of the _check credit_ requirement, typical of so many transactions - we roll up some values and apply some constraints:
 
-<figure><img src="../raw/main/images/overview/cocktail-rules.png" width="800"></figure>
+<figure><img src="../raw/main/images/overview/cocktail-rules.png"></figure>
 
 Our cocktail napkin spec is really nothing more than a set of spreadsheet-like rules that govern how to derive and constrain our data.  And by conceiving of the rules as associated with the _data_ (instead of a UI button), we address all of these Use Cases:
 
@@ -33,7 +33,7 @@ Our cocktail napkin spec is really nothing more than a set of spreadsheet-like r
 The legacy implementation of this spec turns our 5 simple, transparent rules into over 200 lines of code
 ([view them here](https://github.com/valhuber/LogicBank/tree/main/nw/logic/legacy)):
 
-<figure><img src="../raw/main/images/overview/rules-vs-code.png" width="800"></figure>
+<figure><img src="../raw/main/images/overview/rules-vs-code.png"></figure>
 
 And that's the problem Logic Bank is trying to solve: _let's make these rules executable._
 
@@ -64,11 +64,11 @@ What: Declare Logic as Spreadsheet-like Rules
 To illustrate, we'll use the _check credit_ example above.
 #### Declare Rules using Python
 
-Logic is declared as spreadsheet-like rules as shown below (lines 34-48) from
+Logic is declared as spreadsheet-like rules as shown below (lines 40-49) from
 [`this example`](../blob/master/nw/logic/logic.py),
 which implements the _check credit_ requirement (the balance - a rollup of unshipped order totals - cannot exceed the credit limit).  This is _exactly our cocktail napkin spec,_ expressed in Python (here shown in PyCharm, a Python IDE):
 
-<figure><img src="../raw/main/images/overview/cocktail-logic-bank.png" width="800"></figure>
+<figure><img src="../raw/main/images/overview/cocktail-logic-bank.png"></figure>
 
 
 To activate the rules (`declare_logic` is the function shown in the screen above):
@@ -81,7 +81,7 @@ Observe these are not simple single-field validations - they address complex mul
 How: Logic Bank Execution
 -------------------------------------------------------------------------------------
 
-<figure><img src="../raw/main/images/architecture.png" width="800"></figure>
+<figure><img src="../raw/main/images/architecture.png"></figure>
 
 Logic Bank operates as a plugin to SQLAlchemy:  
 
@@ -104,7 +104,7 @@ Logic  expressed in Logic Bank does not apply to updates _outside_ SQLAlchemy, 
 
 Let's see how.  Consider inserting the OrderDetails for an order: roll up to AmountTotal / Balance and _check credit:
 
-<figure><img src="../raw/main/images/check-credit.png" width="800"></figure>
+<figure><img src="../raw/main/images/check-credit.png"></figure>
 
 
 The diagram illustrates chaining as each OrderDetail is inserted:
@@ -222,18 +222,21 @@ Manageability: Standard Language, Tools
 
 The "Declare Rules" screenshot shows that rules are defined in Python.  You can use standard source control systems and procedures to manage your logic.  There are no databases, xml or json files to configure and manage.
 
-Python has recently been extended with type support, enabling your IDE to provide code completion, and spot many errors.  Logic Bank uses this type support (see line 32).
+Python has recently been extended with type support, enabling your IDE to provide code completion, and spot many errors.  Logic Bank uses this type support (see line 32):
+```python
+    def congratulate_sales_rep(row: Order, old_row: Order, logic_row: LogicRow):
+```
 
 #### Debugging: Standard Debugger, Logic Logging
 
-The "Declare Rules" screenshot also illustrates that you can stop in your rule logic (the red dot on line 35), and use your IDE (here, PyCharm) to see variables, step through execution, etc.
+The "Declare Rules" screenshot also illustrates that you can stop in your rule logic (the red dot on line 29), and use your IDE (here, PyCharm) to see variables, step through execution, etc.
 
 In addition, Logic Bank logs all rules that fire, to aid in debugging.  If we run `add_order.py`, we get the following log (see the lower pane in the following screenshot):
 
 *   Each line represents a rule execution, showing row state (old/new values), and the _{reason}_ that caused the update (e.g., client, sum adjustment)
 *   Log indention shows multi-table chaining
 
-<figure><img src="../raw/main/images/overview/log.png" width="800"></figure>
+<figure><img src="../raw/main/images/overview/log.png"></figure>
 
 An Agile Perspective
 ----------------------------------------------------------------------------------------
@@ -250,7 +253,7 @@ Certainly business users are more easily able to read rules than code. But let's
 
 Business users relate best to actual working screens - _their_ interpretation of working software. The [fab-quick-start](https://github.com/valhuber/fab-quick-start/wiki) project enables you to build a basic web app in minutes, like this:
 
-<figure><img src="../raw/main/images/fab.png" width="800"></figure>  
+<figure><img src="../raw/main/images/fab.png"></figure>  
 
 #### Iteration Cycles: Automatic Logic Ordering
 
