@@ -220,4 +220,4 @@ publish them to your team.
 Logic Bank includes copy in the runtime.
 
 Logic Bank also includes a much more powerful example:
-[Allocation](Sample-Project--Allocation).
+[Allocation](Sample-Project---Allocation).
