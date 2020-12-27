@@ -10,6 +10,8 @@ User Project Operations
 
 > [Managing Rules](Managing-Rules)
 
+>> [Rule Summary](Rule-Summary)
+
 >> [Declarative](Declarative)
 
 >> [Extensibility](Rule-Extensibility)
