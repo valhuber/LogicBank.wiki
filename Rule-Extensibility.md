@@ -45,7 +45,7 @@ to _check credit:_
 
 <figure><img src="../raw/main/images/overview/cocktail-logic-bank.png" width="800"></figure>
 
-In the diagram above, the rules are declared on lines 34-43.
+In the diagram above, the rules are declared on lines 40-49.
 These 5 rules shown in the screen shot
 replace several hundred lines of code (40X),
 as [shown here](by-code).
