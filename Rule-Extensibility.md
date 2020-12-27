@@ -2,17 +2,16 @@
 Logic Bank **automates transaction logic for databases** -
 multi-table constraints and derivations, and actions such
 as sending messages or emails.  It is based on Python and
-SQLAlchemy, an Object Relational Mapper **(ORM)**,
+SQLAlchemy, an Object Relational Mapper **(ORM)**.
 
 Such backend logic is a significant element of database systems,
 often nearly half.
 
         Logic Bank can reduce 95% of your backend code by 40X,
-            using a combination of Rules and (Python) code.
+        using a combination of spreadsheet-like Rules and (Python) code.
 
-The premise of Logic Bank is automation, using **spreadsheet-like rules**.
-These address over 95% of typical database logic, but that's not
-enough.  Virtually all systems include complex database logic that
+While 95% automation is impressive, it's not enough.  
+Virtually all systems include complex database logic that
 cannot be automated, as well as non-database logic such
 as sending emails or messages.
 
@@ -21,7 +20,7 @@ using standard languages and paradigms.
 In this article, we'll briefly review the spreadsheet like rules,
 but the main focus is on 2 levels of extensibility:
 
-* **Event Handlers -** "ad hoc" Python functions that you can call
+* **Event Handlers -** "ad hoc" and generic Python functions
 
 * **Extensible Rules -** learn how to define new rule types, providing
 
@@ -97,13 +96,13 @@ Python extensibility is shown on line 51, invoking
 the Python event-handler code on line 32:
 
 ```python
-    def congratulate_sales_rep(row: Order, old_row: Order, logic_row: LogicRow):
-        if logic_row.ins_upd_dlt == "ins":  # logic engine fills parents for insert
-            sales_rep = row.SalesRep  # type : Employee
-            if sales_rep is None:
-                logic_row.log("no salesrep for this order")
-            else:
-                logic_row.log(f'Hi, {sales_rep.Manager.FirstName}, congratulate {sales_rep.FirstName} on their new order')
+def congratulate_sales_rep(row: Order, old_row: Order, logic_row: LogicRow):
+    if logic_row.ins_upd_dlt == "ins":  # logic engine fills parents for insert
+        sales_rep = row.SalesRep  # type : Employee
+        if sales_rep is None:
+            logic_row.log("no salesrep for this order")
+        else:
+            logic_row.log(f'Hi, {sales_rep.Manager.FirstName}, congratulate {sales_rep.FirstName} on their new order')
 ```
 
 This is just a simple example that logs a message... a real event might generate a RESTful call, or send an email message.
@@ -136,13 +135,13 @@ In [`nw/logic/logic.py`](../blob/main/nw/logic/logic.py),
 you will find:
 
 ```python
-  def handle_all(logic_row: LogicRow):
-      row = logic_row.row
-      if logic_row.ins_upd_dlt == "ins" and hasattr(row, "CreatedOn"):
-          row.CreatedOn = datetime.datetime.now()
-          logic_row.log("early_row_event_all_classes - handle_all sets 'Created_on"'')
+def handle_all(logic_row: LogicRow):
+    row = logic_row.row
+    if logic_row.ins_upd_dlt == "ins" and hasattr(row, "CreatedOn"):
+        row.CreatedOn = datetime.datetime.now()
+        logic_row.log("early_row_event_all_classes - handle_all sets 'Created_on"'')
 
-  Rule.early_row_event_all_classes(early_row_event_all_classes=handle_all)
+Rule.early_row_event_all_classes(early_row_event_all_classes=handle_all)
 ```
 This illustrates you can provide reusable services (here, time and
 date stamping) based on aspects such as your naming conventions.
@@ -155,9 +154,10 @@ techniques shown below.  In this example, we want to define a reusable audit
 rule, that operates as shown in the upper left code window:
 
 ```python
-NWRuleExtension.nw_copy(copy_from=Employee,
-                        copy_to=EmployeeAudit,
-                        copy_when=lambda logic_row: logic_row.are_attributes_changed([Employee.Salary, Employee.Title]))
+NWRuleExtension.nw_copy_row(copy_from=Employee,
+                            copy_to=EmployeeAudit,
+                            copy_when=lambda logic_row:
+                                logic_row.are_attributes_changed([Employee.Salary, Employee.Title]))
 ```
 
 This rule monitors ```Employee``` changes: if the ```Salary``` or ```Title``` are changed, a row is written to ```EmployeeAudit```,
