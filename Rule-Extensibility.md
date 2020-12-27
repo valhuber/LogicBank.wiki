@@ -165,23 +165,42 @@ where it is initialized with like-named attributes copied from ```Employee```.
 
 <figure><img src="../raw/main/images/extensibility/rule-extension-audit.png"></figure>
 
-Our rule extension operates are summarized in the diagram, and described below.
+Our rule extension operates are summarized in the diagram:
+
+1. ```logic.py``` (upper left code window) calls...
+
+1. ```nw.rule_extensions.py``` (lower left code window),
+which invokes the constructor of our extended rule...
+   
+1. ```nw_copy.py``` (upper right panel, above) is the implementation
+of our extended rule
+
 
 #### Rule Discovery
-logic.py (upper left code window) calls nw.rule_extensions.py, which “publishes” the
-rules via code completion.  Code completion also facilitates entering rule parameters.
-This call invokes the constructor of our extended rule, shown in the upper right panel.
+
+Creating an extended rule is of little value if colleagues don't find it.
+Emails get lost.  The new rule needs to be integrated into their IDE.
+
+```nw.rule_extensions.py``` "publishes" the rule, and provides
+documentation, in conjunction with the Python / IDE (here, PyCharm).
+This enables you to build multiple rules, and make them all
+IDE discoverable, just by adding these helper functions.
 
 <figure><img src="../raw/main/images/extensibility/code-completion.png"></figure>
 
 #### Rule Definition
 The constructor creates a rule instance of our “audit” rule, and saves the rule parameters
-in the rule instance (here, ```copy_to``` etc).  Note this class **extends Event**.  
+in the rule instance (here, ```copy_to``` etc).
 
-It then calls the superclass constructor.  This logs the rule into the “rule bank”, an internal
-data structure that stores the rules for subsequent rule execution on ```session.commit()```.
+Note this class **extends Event**.  
+
+It then calls the superclass constructor.  This logs the rule into the
+“rule bank”, an internal data structure that stores the rules
+for subsequent rule execution on ```session.commit()```.
 
 #### Rule Execution
-Since our rule extends Event, it is called when events are executed, passing the logic_row as a
-parameter.  Our code then executes at runtime, with rule parameters
-as instance variables.
+Since our rule extends Event, it's ```execute()``` method is called
+when events are executed, with the ```logic_row``` as a parameter.
+Our code thus executes at runtime, with access to:
+* with rule parameters available as instance variables
+* the row (wrapped in ```logic_row```)
