@@ -61,10 +61,10 @@ session = session_maker()
 LogicBank.activate(session=session, activator=declare_logic)
 ```
 The activate function:
-* invokes ```declare_logic``` (shown in the screen shot above)
-  to verify and load the rules
+* invokes ```declare_logic()``` (shown in the screen shot above)
+  to load and verify the rules
 * installs Logic Bank event handlers to listen
-to SQLAlchemy ```beforeFlush``` events
+to SQLAlchemy ```before_flush``` events
 
 #### Execute
 Rules are declarative: you do not need to call them, or
@@ -111,7 +111,7 @@ The red dot in the left margin is a breakpoint, illustrating that you can standa
 breakpoints, variable inspection, single step, etc.
 
 #### Event Types: Early, (normal) Event, Commit Event
-SQLAlchemy ```beforeFlush``` events expose a list of rows altered by the client
+SQLAlchemy ```before_flush``` events expose a list of rows altered by the client
 to the Logic Bank rule engine.  For each row, it creates a ```logic_row```,
 and initiates the insert / update / delete method as appropriate.  In the
 course of rule execution, it invokes Early and normal events:
