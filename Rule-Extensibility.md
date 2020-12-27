@@ -133,7 +133,7 @@ You can also create **reusable** extensions:
 _Generic Event Handlers_ (described below), and
 _Extended Rules_ (described below).
 
-In [`nw/logic/logic.py`](../blob/master/nw/logic/logic.py),
+In [`nw/logic/logic.py`](../blob/main/nw/logic/logic.py),
 you will find:
 
 ```python

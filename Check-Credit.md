@@ -24,7 +24,7 @@ Declare Rules using Python
 --------------------------
 
 Logic is declared as spreadsheet-like rules as shown below (lines 34-48) from
-[`this example`](../blob/master/nw/logic/logic.py),
+[`this example`](../blob/main/nw/logic/logic.py),
 which implements the _check credit_ requirement (the balance - a rollup of unshipped order totals - cannot exceed the credit limit).  This is _exactly our cocktail napkin spec,_ expressed in Python (here shown in PyCharm, a Python IDE):
 
 <figure><img src="../raw/main/images/overview/cocktail-logic-bank.png" width="800"></figure>

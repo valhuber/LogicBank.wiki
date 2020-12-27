@@ -71,7 +71,7 @@ def activate_basic_rules():
 ```
 
 ## Sample Transactions in `transfer_funds.py`
-Let's explore [`banking/tests/transfer_funds.py`](../blob/master/banking/tests/transfer_funds.py)
+Let's explore [`banking/tests/transfer_funds.py`](../blob/main/banking/tests/transfer_funds.py)
 
 #### Step 1 - Deposit To Checking - inserts a `CHECKINGTRANS`
 

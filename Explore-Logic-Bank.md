@@ -33,7 +33,7 @@ The project includes:
 [by-rules,](home)
 to facilitate comparison
    * control whether logic is via rules or code by altering`by_rules` in
-   [`__init__.py`](https://github.com/valhuber/python-rules/blob/master/nw/nw_logic/__init__.py)
+   [`__init__.py`](https://github.com/valhuber/python-rules/blob/main/nw/nw_logic/__init__.py)
 * a test folder that runs various sample transactions
 
 #### Testing

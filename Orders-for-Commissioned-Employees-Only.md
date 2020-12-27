@@ -20,7 +20,7 @@ if they are assigned orders.  So, our design is:
 
 ### Model
 Since we cannot alter the schema, we define a [hybrid attribute](https://docs.sqlalchemy.org/en/13/orm/mapped_sql_expr.html).
-We add the following to the [`nw/db/models.py`](../blob/master/nw/ldb/models.py) for the ```Employees``` class:
+We add the following to the [`nw/db/models.py`](../blob/main/nw/ldb/models.py) for the ```Employees``` class:
 
 ```python
     @hybrid_property

@@ -153,7 +153,7 @@ is watching
 * the foreign key from `Order` to `Customer`
 
 And, of course, these operate in combinations.  Consider
-the test [`upd_order_reuse.py`](../blob/master/nw/tests/upd_order_reuse.py),
+the test [`upd_order_reuse.py`](../blob/main/nw/tests/upd_order_reuse.py),
 which illustrates re-use with a number of changes:
 * reassign the order to a different customer
 * change an OrderDetail (eg, "I'll buy 1 WidgetSet, not 5 Widgets")

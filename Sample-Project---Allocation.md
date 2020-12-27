@@ -85,7 +85,7 @@ We'll explore the logic execution more below,
 but it's useful to see how it looks during actual development.
 
 ## Sample Transactions in `add_payment.py`
-Let's explore [`payment_allocation/tests/add_payment.py`](../blob/master/banking/tests/transfer_funds.py);
+Let's explore [`payment_allocation/tests/add_payment.py`](../blob/main/banking/tests/transfer_funds.py);
 here's the key segment that inserts a payment:
 
 ```python
@@ -123,7 +123,7 @@ which operates as follows:
 #### Default ```while_calling_allocator```
 This example does not supply an optional argument:
 ```while_calling_allocator```.
-The [`logic_bank/extensions/allocate.py`](../blob/master/logic_bank/extensions/allocate.py)
+The [`logic_bank/extensions/allocate.py`](../blob/main/logic_bank/extensions/allocate.py)
 provides a default, called ```while_calling_allocator_default```.
 
 This default presumes the attribute names shown in the code below.
@@ -166,7 +166,7 @@ implementation to your own, and specify it on the constructor
 Logic operation is visible in the log
 
 > Note: the test program
-[`payment_allocation/tests/add_payment.py`](../blob/master/banking/tests/transfer_funds.py)
+[`payment_allocation/tests/add_payment.py`](../blob/main/banking/tests/transfer_funds.py)
 shows some test data in comments at the end
 
 ```

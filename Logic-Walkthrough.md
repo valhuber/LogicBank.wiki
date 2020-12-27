@@ -22,7 +22,7 @@ Open questions:
 
 ### Declaring Rules
 Rules are declared with function calls -
-see [logic.py](../blob/master/nw/logic/logic.py),
+see [logic.py](../blob/main/nw/logic/logic.py),
 which looks like this:
 ```python
 Rule.constraint(validate=Customer, as_condition=lambda row: row.Balance <= row.CreditLimit,
@@ -44,24 +44,24 @@ Rule.formula(derive=Product.UnitsInStock, calling=units_shipped)
 Note code completion enables you to discover and code rules in IDEs.
 
 ## Implementation Overview
-The [logic_bank](../blob/master/logic_bank) package
+The [logic_bank](../blob/main/logic_bank) package
 provides for the definition and enforcement of rules.
 
 ### Rule Declared on Mapped Classes
-[logic_bank.py](../blob/master/logic_bank/logic_bank.py)
+[logic_bank.py](../blob/main/logic_bank/logic_bank.py)
 provides functions for rule definition.  Invoking these "deposits" rules in the
-[rules_bank](../blob/master/logic_bank/rule_bank), where
+[rules_bank](../blob/main/logic_bank/rule_bank), where
 the rules are stored in memory for the
 logic engine.
 
-Rule classes are in the [rule_type](../blob/master/logic_bank/rule_type)
+Rule classes are in the [rule_type](../blob/main/logic_bank/rule_type)
 package.  Instances of these are what is deposited in the RuleBank,
 and are executed when transactions are committed.
 
-The [rule_bank](../blob/master/logic_bank/rule_bank/rule_bank.py)
+The [rule_bank](../blob/main/logic_bank/rule_bank/rule_bank.py)
 is a singleton, which maintains the rules by table.
 
-[rule_bank_withdraw.py](../blob/master/logic_bank/rule_bank/rule_bank_withdraw.py) provides essentially
+[rule_bank_withdraw.py](../blob/main/logic_bank/rule_bank/rule_bank_withdraw.py) provides essentially
 instance methods in RuleBank, but had to be broken out to
 work around circular dependencies.  Better solution would be
 desirable.
@@ -71,7 +71,7 @@ desirable.
 Let's consider placing an order, and checking credit. The focus here is on multi-level roll-ups, to compute the balance and check it against the credit.
 
 #### Logic Activation
-Execution begins in [`nw/tests/test_add_order.py`](../blob/master/nw/tests/test_add_order.py).
+Execution begins in [`nw/tests/test_add_order.py`](../blob/main/nw/tests/test_add_order.py).
 
 ```logic_bank_utils.add_python_path``` is called.  This ensures imports work, even if run outside PyCharm (e.g., command line).
 
@@ -85,10 +85,10 @@ Next, we issue:
     from nw.logic import session, engine  # opens db, activates rules <--
 ```
 
-This calls [`nw/logic/__init__.py`](../blob/master/nw/logic/__init__.py), which performs critical setup functions:
+This calls [`nw/logic/__init__.py`](../blob/main/nw/logic/__init__.py), which performs critical setup functions:
 1. set up logging
 1. opens the database (create engine, session etc)
-   * Critically, the engine is closed in [`nw/tests/__init__.py#tearDown()`](../blob/master/nw/tests/__init__.py),
+   * Critically, the engine is closed in [`nw/tests/__init__.py#tearDown()`](../blob/main/nw/tests/__init__.py),
 otherwise multiple commands are logged for each verb 
 1. calls `LogicBank.activate(session=session, activator=declare_logic)`,
 which
@@ -108,9 +108,9 @@ Logic Bank is not involved until the user issues (as usual) `commit.`
 ##### SQLAlchemy ```before_flush``` Listeners - create / run ```LogicRows```
 
 When `test_add_order.py` issues commit, SQLAlchemy prepares a list of inserted, updated and deleted rows, and invokes
-[`logic_bank/exec_trans_logic/listeners.py`](../blob/master/logic_bank/exec_trans_logic/listeners.py),
+[`logic_bank/exec_trans_logic/listeners.py`](../blob/main/logic_bank/exec_trans_logic/listeners.py),
 which, for each row in the list:
-1. Creates a [LogicRow instance](../blob/master/logic_bank/exec_row_logic/logic_row.py): this wraps the row and old_row
+1. Creates a [LogicRow instance](../blob/main/logic_bank/exec_row_logic/logic_row.py): this wraps the row and old_row
 2. LogicRow implements the logic for for `insert`, `delete` and `update` rows.
 This is the **core of the rules engine.**
 
@@ -145,7 +145,7 @@ did the salary change?)
 
 ```
 LogicRow finds the rules for that mapped table from the RuleBank,
-and executes the [rule_type instance](../blob/master/logic_bank/rule_type).
+and executes the [rule_type instance](../blob/main/logic_bank/rule_type).
 
 For example, here are `formula_rules`:
 ```python
@@ -167,7 +167,7 @@ adjust the Order, which adjusts the Customer.
 
 This can be seen in the following log, resulting from client insertion
 of an `Order` and 2 `OrderDetails` in 
-[`add_order.py`](../blob/master/nw/logic_tests/add_order.py).  
+[`add_order.py`](../blob/main/nw/logic_tests/add_order.py).  
 * The indention indicates the chaining of multi-table logic across tables.
 * Row state is shown for each column, including *old values* [in brackets].
 
@@ -217,7 +217,7 @@ attributes
 
 Each `formula` rule definition has an `_exec_order`, which determines
 execution order.  It is set in
-[`rule_bank_setup.validate()`](../blob/master/logic_bank/rule_bank/rule_bank_setup.py),
+[`rule_bank_setup.validate()`](../blob/main/logic_bank/rule_bank/rule_bank_setup.py),
 (and yes, detects cycles).
 
 Formula instance execution is pruned if their dependent attributes
@@ -225,7 +225,7 @@ are unchanged.  This is driven by `formula._dependencies`,
 which is list of attributes this rule refers to, including parent.attribute.
 
 This is set in the formula constructor which calls
-[`AbstractRule#parse_dependencies`](../blob/master/logic_bank/rule_type/abstractrule.py).
+[`AbstractRule#parse_dependencies`](../blob/main/logic_bank/rule_type/abstractrule.py).
 
 ### Aggregates - Adjustments (1 per parent)
 The objective here is adjustment processing.  Also,
@@ -281,7 +281,7 @@ eg,
 This of course requires we track
 the child references to a parent, by role.
 We obtain that via
-[`rule_bank_withdraw.get_referring_children`](../blob/master/logic_bank/rule_bank/rule_bank_withdraw.py):
+[`rule_bank_withdraw.get_referring_children`](../blob/main/logic_bank/rule_bank/rule_bank_withdraw.py):
 ```
 def get_referring_children(parent_logic_row: LogicRow) -> dict:
     """
