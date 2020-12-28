@@ -10,7 +10,9 @@ if use_rules:  # insert this....
     rule_bank_setup.validate(db.session, db.engine)  # checks for cycles, etc
 
 ```
-<figure><img src="../raw/master/images/fab/activate-rules.png" width="800"><figcaption>Activate Rules</figcaption></figure>
+<figure><img src="../raw/main/images/fab/activate-rules.png" width="800"><figcaption>Activate Rules</figcaption></figure>
+<figure><img src="../raw/main/images/overview/cocktail-logic-bank.png" width="800"></figure>
+
 The code above requires several imports.
 Depending on your project structure,
 you may need to update Python's search
