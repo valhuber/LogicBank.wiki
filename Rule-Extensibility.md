@@ -84,7 +84,8 @@ That leads to the second key design objective:
     and manageability (debugging, source control, etc). 
 
 Python event handlers are straightforward.  You declare your event handler
-function (line 51, above), and the rules engine calls it (lines 32-38), providing
+function (line 51, above - ```congratulate_sales_rep```),
+and the rules engine calls it (lines 32-38), providing:
 
 * ```row``` - an instance of a SQLAlchemy mapped class (here, ```Order```)
 
@@ -92,7 +93,7 @@ function (line 51, above), and the rules engine calls it (lines 32-38), providin
     * Observe SQLAlchemy rows provide **access to related rows** (e.g., `sales_rep.Manager.FirstName`)
 * ```old_row``` - prior contents
 * ```logic_row ``` - wraps row and old_row, and includes useful
-state such as nest level, ins_upd_dlt etc.  It is also the
+state such as ```nest_level```, ```ins_upd_dlt``` etc.  It is also the
   rule engine executor for the wrapped row instance, via
   methods for insert / update and delete.
 
@@ -111,8 +112,8 @@ def congratulate_sales_rep(row: Order, old_row: Order, logic_row: LogicRow):
 
 This is just a simple example that logs a message... a real event might generate a RESTful call, or send an email message.
 
-The red dot in the left margin is a breakpoint, illustrating that you can standard Python debugger services -
-breakpoints, variable inspection, single step, etc.
+The red dot in the left margin is a breakpoint, illustrating that you can use
+standard Python debugger services - breakpoints, variable inspection, single step, etc.
 
 #### Event Types: Early, (normal) Event, Commit Event
 SQLAlchemy ```before_flush``` events expose a list of rows altered by the client
