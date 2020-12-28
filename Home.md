@@ -70,13 +70,20 @@ which implements the _check credit_ requirement (the balance - a rollup of unshi
 
 <figure><img src="../raw/main/images/overview/cocktail-logic-bank.png"></figure>
 
-
+#### Activate
 To activate the rules (`declare_logic` is the function shown in the screen above):
 ```python
 LogicBank.activate(session=session, activator=`declare_logic`)
 ```
 
-Observe these are not simple single-field validations - they address complex multi-field, multi-table logic.
+#### Execute - session.commit()
+Rules are declarative: you do not need to call them, or
+order them.  Internally, the Logic Bank event handlers
+call the Logic Bank rules engine to execute your logic.
+For more on declarative, click [here](Declarative).
+
+Observe these are not simple single-field validations -
+they address complex multi-field, multi-table logic.
 
 How: Logic Bank Execution
 -------------------------------------------------------------------------------------
