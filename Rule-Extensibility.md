@@ -46,12 +46,12 @@ The subsections below show how to declare, activate and execute rules.
 
 #### Declare
 Below is the implementation of our cocktail napkin spec
-to _check credit:_
+(blue rectangle, upper right) to _check credit:_
 
 <figure><img src="../raw/main/images/overview/cocktail-logic-bank.png" width="800"></figure>
 
-In the diagram above, the rules are declared on lines 40-49.
-These 5 rules replace several hundred lines of code (40X),
+In the diagram above, the rules are declared on lines 40-49 -
+1:1 with the spec. These 5 rules replace several hundred lines of code (40X),
 as [shown here](by-code).
 
 #### Activate
@@ -85,7 +85,7 @@ That leads to the second key design objective:
 
 Python event handlers are straightforward.  You declare your event handler
 function (line 51, above - ```congratulate_sales_rep```),
-and the rules engine calls it (lines 32-38), providing:
+and the rules engine calls it (lines 32-38), providing arguments:
 
 * ```row``` - an instance of a SQLAlchemy mapped class (here, ```Order```)
 
@@ -143,18 +143,20 @@ There are still some tedious things we'd like to automate...
 
 #### Generic Event Handlers
 
-Imagine we wish to set *time and date stamps* for our tables that have them.
-We follow database naming conventions, so we want to set ```CreatedOn```.
+Imagine we wish to set *date / time stamps*.
+We follow database naming conventions, so we want to set ```CreatedOn``` for
+all tables that have this column,
 
 We could certainly write a rule, or an event.  But we may have hundreds of
 tables, and we just want to do this once. The problem is,
 events and rules are "tied" to a particular table (mapped class).
 
-You can also create **reusable** extensions:
-_Generic Event Handlers_ that apply to ***all*** tables, typically
-driven by meta data.  Logic Bank defines a rule for that:
-```early_row_event_all_classes```.  Let's see how to use it.
+To enable us to address this with one single event,
+Logic Bank provides a rule called ```early_row_event_all_classes```.
+This is a _Generic Event Handler_ that
+applies to ***all*** tables, typically driven by meta data.
 
+Let's use it to address date / time stamps.
 In [`nw/logic/logic.py`](../blob/main/nw/logic/logic.py),
 you will find:
 
