@@ -116,15 +116,18 @@ The red dot in the left margin is a breakpoint, illustrating that you can use
 standard Python debugger services - breakpoints, variable inspection, single step, etc.
 
 #### Event Types: Early, (normal) Event, Commit Event
+There are actually 3 types of events.  The Logic Bank rules engine
+invokes them at different points in logic execution, as follows.
+
 SQLAlchemy ```before_flush``` events expose a list of rows altered by the client
-to the Logic Bank rule engine.  For each row, it creates a ```logic_row```,
-and initiates the insert / update / delete method as appropriate.  In the
+to the Logic Bank rule engine.  For each row, Logic Bank creates a ```logic_row```,
+and calls the insert / update / delete method as appropriate.  In the
 course of rule execution, it invokes Early and normal events:
-* ```Early Events``` run prior to rule execution
-* ```Events``` run after rule execution
+* ```Early Events``` run _prior_ to rule execution
+* ```Events``` run _after_ rule execution
 
 After all the rows have been processed, the rule engine cycles
-through them again, executing and ```CommitEvents```.  Since this
+through them again, executing any ```CommitEvents```.  Since this
 is subsequent to row logic, all derivations have been performed,
 including multi-table rules.  In particular, parent rows reflect
 child sums and counts.
@@ -148,8 +151,8 @@ def handle_all(logic_row: LogicRow):
 
 Rule.early_row_event_all_classes(early_row_event_all_classes=handle_all)
 ```
-This illustrates you can provide reusable services (here, time and
-date stamping) based on aspects such as your naming conventions.
+This illustrates you can provide reusable services (here, time /
+date stamping), based on your naming conventions.
 
 
 ## 3. Extended Rules
