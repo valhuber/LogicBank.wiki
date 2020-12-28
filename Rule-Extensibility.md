@@ -275,25 +275,37 @@ RuleExtension.copy_row(copy_from=Employee,
 The Logic Bank runtime also includes a much more powerful example:
 [Allocation](Sample-Project---Allocation):
 
+<figure><img src="../raw/main/images/allocation/db.png"></figure>
+
+Here's the entire implementation:
+
 ```python
-Rule.sum(derive=Customer.Balance, as_sum_of=Order.AmountOwed)
 
-Rule.formula(derive=Order.AmountOwed, as_expression=lambda row: row.AmountTotal - row.AmountPaid)
-Rule.sum(derive=Order.AmountPaid, as_sum_of=PaymentAllocation.AmountAllocated)
+def unpaid_orders(provider: LogicRow):
+    """ returns Payments' Customers' Orders, where AmountOwed > 0, by OrderDate """
+    customer_of_payment = provider.row.Customer
+    unpaid_orders_result = provider.session.query(Order)\
+        .filter(Order.AmountOwed > 0, Order.CustomerId == customer_of_payment.Id)\
+        .order_by(Order.OrderDate).all()
+    return unpaid_orders_result
 
-Rule.formula(derive=PaymentAllocation.AmountAllocated, as_expression=lambda row:
-    min(Decimal(row.Payment.AmountUnAllocated), Decimal(row.Order.AmountOwed)))
 
-RuleExtension.allocate(provider=Payment,
-                       recipients=unpaid_orders,
-                       creating_allocation=PaymentAllocation)
+def declare_logic():
+
+    Rule.sum(derive=Customer.Balance, as_sum_of=Order.AmountOwed)
+
+    Rule.formula(derive=Order.AmountOwed, as_expression=lambda row: row.AmountTotal - row.AmountPaid)
+    Rule.sum(derive=Order.AmountPaid, as_sum_of=PaymentAllocation.AmountAllocated)
+
+    Rule.formula(derive=PaymentAllocation.AmountAllocated, as_expression=lambda row:
+        min(Decimal(row.Payment.AmountUnAllocated), Decimal(row.Order.AmountOwed)))
+
+    RuleExtension.allocate(provider=Payment,
+                           recipients=unpaid_orders,
+                           creating_allocation=PaymentAllocation)
 ```
 Details are provided in the link, but to summarize -
 when we insert a payment:
 * the last rule allocates a payment to a set of outstanding orders.
 * the other rules determine the ```AmountAllocated```, and
 adjust the ```Customer.Balance```.
-  
-<figure><img src="../raw/main/images/allocation/db.png"></figure>
-
-The entire implementation is shown above - no code is required.
