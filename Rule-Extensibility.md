@@ -144,14 +144,14 @@ There are still some tedious things we'd like to automate...
 #### Generic Event Handlers
 
 Imagine we wish to set *date / time stamps*.
-We follow database naming conventions, so we want to set ```CreatedOn``` for
-all tables that have this column,
+Our database follows naming conventions, so we want to set
+```CreatedOn``` for all tables that have this column.
 
 We could certainly write a rule, or an event.  But we may have hundreds of
-tables, and we just want to do this once. The problem is,
+tables, and we want to do this just once. The problem is,
 events and rules are "tied" to a particular table (mapped class).
 
-To enable us to address this with one single event,
+To enable us to address this with a _single_ event,
 Logic Bank provides a rule called ```early_row_event_all_classes```.
 This is a _Generic Event Handler_ that
 applies to ***all*** tables, typically driven by meta data.
