@@ -277,7 +277,8 @@ The Logic Bank runtime also includes a much more powerful example:
 
 <figure><img src="../raw/main/images/allocation/db.png"></figure>
 
-Here's the entire implementation:
+The entire implementation is in
+[`payment_allocation/logic/rules_bank.py`](../blob/main/payment_allocation/logic/rules_bank.py):
 
 ```python
 
