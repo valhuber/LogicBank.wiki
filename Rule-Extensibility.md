@@ -36,7 +36,7 @@ but the main focus is on 2 levels of extensibility...
     
 ## 1. Spreadsheet-like Rules Automate the "Cocktail Napkin Spec"
 We’ve all seen how a clear specification -
-just a few lines - balloons into hundreds of lines of code.
+just a cocktail napkin spec - balloons into *hundreds* of lines of code.
 This leads to the key design objective for Logic Bank:
 
     Introduce Spreadsheet-like Rules to
@@ -51,8 +51,7 @@ to _check credit:_
 <figure><img src="../raw/main/images/overview/cocktail-logic-bank.png" width="800"></figure>
 
 In the diagram above, the rules are declared on lines 40-49.
-These 5 rules shown in the screen shot
-replace several hundred lines of code (40X),
+These 5 rules replace several hundred lines of code (40X),
 as [shown here](by-code).
 
 #### Activate
@@ -65,11 +64,10 @@ session = session_maker()
 
 LogicBank.activate(session=session, activator=declare_logic)
 ```
-The activate function:
-* invokes ```declare_logic()``` (shown in the screen shot above)
-  to load and verify the rules
-* installs Logic Bank event handlers to listen
-to SQLAlchemy ```before_flush``` events
+The ```activate``` function:
+* invokes your ```declare_logic()``` function (shown in the screen shot above) to load your rules
+* verifies them (e.g., check for cycles)
+* installs the Logic Bank event handlers to listen to SQLAlchemy ```before_flush``` events
 
 #### Execute
 Rules are declarative: you do not need to call them, or
