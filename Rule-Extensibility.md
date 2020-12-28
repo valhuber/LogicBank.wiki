@@ -176,15 +176,22 @@ date stamping), based on your naming conventions.
 ## 3. Extended Rules
 
 Ok, good, but what if we want a new rule altogether?  After all, the
-trick of Logic Bank is identify patterns, and then create rules
+trick of Logic Bank is to identify patterns, and then create rules
 to automate them.  The fun should not be restricted to Logic Bank
 authors - it should be enabled for everybody.
 
 Here's how.
 
-You can create Rule extensions that extend the 3 Event classes, using standard Python
-techniques shown below.  In this example, we want to define a reusable audit
-rule, that operates as shown in the upper left code window:
+In this example, we want to define a reusable audit
+rule that monitors ```Employee``` changes:
+
+    if the ```Salary``` or ```Title``` are changed,
+    insert a row into ```EmployeeAudit```,
+    initialized with like-named ```Employee``` attributes.
+
+Providers can create Rule extensions that extend the 3 Event classes,
+and publish them as new rule types.  Here, we utilize such a
+rule called ```nw_copy_row```:
 
 ```python
 NWRuleExtension.nw_copy_row(copy_from=Employee,
@@ -192,9 +199,6 @@ NWRuleExtension.nw_copy_row(copy_from=Employee,
                             copy_when=lambda logic_row:
                                 logic_row.are_attributes_changed([Employee.Salary, Employee.Title]))
 ```
-
-This rule monitors ```Employee``` changes: if the ```Salary``` or ```Title``` are changed, a row is written to ```EmployeeAudit```,
-where it is initialized with like-named attributes copied from ```Employee```.
 
 <figure><img src="../raw/main/images/extensibility/rule-extension-audit.png"></figure>
 
