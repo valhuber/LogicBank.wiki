@@ -272,8 +272,7 @@ RuleExtension.copy_row(copy_from=Employee,
                           logic_row.are_attributes_changed([Employee.Salary, Employee.Title]))
 ```
 
-The Logic Bank runtime also includes a much more powerful example:
-[Allocation](Sample-Project---Allocation):
+The Logic Bank runtime also includes a much more powerful example: Allocation.
 
 <figure><img src="../raw/main/images/allocation/db.png"></figure>
 
@@ -305,8 +304,9 @@ def declare_logic():
                            recipients=unpaid_orders,
                            creating_allocation=PaymentAllocation)
 ```
-Details are provided in the link, but to summarize -
-when we insert a payment:
-* the last rule allocates a payment to a set of outstanding orders.
-* the other rules determine the ```AmountAllocated```, and
-adjust the ```Customer.Balance```.
+Details are provided [here](Sample-Project---Allocation),
+but to summarize... when we insert a payment:
+* the last rule allocates the payment to a set of outstanding orders.
+* the other rules determine the ```AmountAllocated```, and adjust the ```Customer.Balance```.
+* ```unpaid_orders``` is a function that returns the recipient orders
+  
