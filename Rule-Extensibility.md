@@ -223,13 +223,13 @@ Emails get lost.  The new rule needs to be integrated into their IDE.
 ```nw.rule_extensions.py``` "publishes" the rule, and provides
 documentation, in conjunction with the Python / IDE (here, PyCharm).
 This enables you to build multiple rules, and make them all
-IDE discoverable as shown below, just by adding these helper functions.
+IDE-discoverable as shown below, just by adding these helper functions.
 
 <figure><img src="../raw/main/images/extensibility/code-completion.png"></figure>
 
 #### Rule Definition
-The constructor (```__init__```) creates a rule instance of our “audit” rule,
-and saves the rule parameters in the rule instance (here, ```copy_to``` etc).
+The ```NWCopyRow``` constructor (```__init__```) creates a rule instance
+of our “audit” rule, and saves the rule parameters in the rule instance (here, ```copy_to``` etc).
 
 Note this class **extends Event**.  
 
@@ -238,25 +238,39 @@ It then calls the superclass constructor.  This logs the rule into the
 for subsequent rule execution on ```session.commit()```.
 
 #### Rule Execution
-Since our rule extends Event, it's ```execute()``` instance method is called
+Since our rule extends Event and been logged into the "rule bank",
+it's visible to the Logic Bank rule engine.
+That means its ```execute()``` instance method is called
 when events are executed, with the ```logic_row``` as a parameter.
+
 Our code thus executes at runtime, with access to:
 * with rule parameters available as instance variables
 * the row (wrapped in ```logic_row```)
 
-For example, this executes the lambda function ```self.copy_when```
-saved in the rule instance, passing the ```logic_row``` as an argument:
+For example, the ```NWCopyRow``` code below executes
+the lambda function ```self.copy_when```
+(saved by the constructor in the rule instance),
+passing  ```logic_row``` as an argument:
 ```python
 copy_from = logic_row
 do_copy = self.copy_when(copy_from)
 ```
 
 ## Powerful Example: Allocation
-Copy was a pretty simple example.  The objective was to illustrate the technique,
-so that you can detect your own patters, and devise reusable solutions, and
-publish them to your team.
+Copy was a pretty simple example.  The objective was to
+illustrate the technique, so that you can detect your own patterns,
+and devise reusable solutions, and publish them to your team.
 
 The Logic Bank runtime engine includes ```copy_row``` in the runtime.
+That means you have access to the audit service when you
+```pip install logicbank```:
+
+```python
+RuleExtension.copy_row(copy_from=Employee,
+                       copy_to=EmployeeAudit,
+                       copy_when=lambda logic_row:
+                          logic_row.are_attributes_changed([Employee.Salary, Employee.Title]))
+```
 
 The Logic Bank runtime also includes a much more powerful example:
 [Allocation](Sample-Project---Allocation).
