@@ -212,7 +212,7 @@ which invokes the constructor of our extended rule...
 1. ```nw_copy.py``` (upper right panel, above), which is the implementation
 of our extended rule
    
-Let's review some key aspects of this technique in the sectins below.
+Let's review some key aspects of this technique in the sections below.
 
 
 #### Rule Discovery
