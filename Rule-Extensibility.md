@@ -189,9 +189,9 @@ rule that monitors ```Employee``` changes:
     insert a row into ```EmployeeAudit```,
     initialized with like-named ```Employee``` attributes.
 
-Providers can create Rule extensions that extend the 3 Event classes,
-and publish them as new rule types.  Here, we utilize such a
-rule called ```nw_copy_row```:
+Logic Bank enables providers to create Rule extensions
+that extend the 3 Event classes, and publish them as new rule types.
+Here, we utilize such a rule called ```nw_copy_row```:
 
 ```python
 NWRuleExtension.nw_copy_row(copy_from=Employee,
@@ -204,13 +204,15 @@ NWRuleExtension.nw_copy_row(copy_from=Employee,
 
 Our rule extension operates are summarized in the diagram:
 
-1. ```logic.py``` (upper left code window) calls...
+1. Our ```logic.py``` rule declaration (upper left code window) calls...
 
 1. ```nw.rule_extensions.py``` (lower left code window),
 which invokes the constructor of our extended rule...
    
-1. ```nw_copy.py``` (upper right panel, above) is the implementation
+1. ```nw_copy.py``` (upper right panel, above), which is the implementation
 of our extended rule
+   
+Let's review some key aspects of this technique in the sectins below.
 
 
 #### Rule Discovery
