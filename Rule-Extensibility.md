@@ -132,12 +132,28 @@ is subsequent to row logic, all derivations have been performed,
 including multi-table rules.  In particular, parent rows reflect
 child sums and counts.
 
+###### Enough??
+At this point, we can define rules for 95% of our logic, and code Python
+Event Handlers for the rest.  For most people, that should be enough...
+
+    Not us.
+
+There are still some tedious things we'd like to automate...
+
+
 #### Generic Event Handlers
 
-Events described above are typically "tied" to a particular table (mapped class).
+Imagine we wish to set *time and date stamps* for our tables that have them.
+We follow database naming conventions, so we want to set ```CreatedOn```.
+
+We could certainly write a rule, or an event.  But we may have hundreds of
+tables, and we just want to do this once. The problem is,
+events and rules are "tied" to a particular table (mapped class).
+
 You can also create **reusable** extensions:
 _Generic Event Handlers_ that apply to ***all*** tables, typically
-driven by meta data.
+driven by meta data.  Logic Bank defines a rule for that:
+```early_row_event_all_classes```.  Let's see how to use it.
 
 In [`nw/logic/logic.py`](../blob/main/nw/logic/logic.py),
 you will find:
@@ -156,6 +172,13 @@ date stamping), based on your naming conventions.
 
 
 ## 3. Extended Rules
+
+Ok, good, but what if we want a new rule altogether?  After all, the
+trick of Logic Bank is identify patterns, and then create rules
+to automate them.  The fun should not be restricted to Logic Bank
+authors - it should be enabled for everybody.
+
+Here's how.
 
 You can create Rule extensions that extend the 3 Event classes, using standard Python
 techniques shown below.  In this example, we want to define a reusable audit
