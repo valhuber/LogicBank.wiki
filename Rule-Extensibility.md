@@ -72,7 +72,7 @@ The ```activate``` function:
 #### Execute
 Rules are declarative: you do not need to call them, or
 order them.  Internally, the Logic Bank event handlers
-call the Logic Bank rule engine to perform these services.
+call the Logic Bank rules engine to execute your logic.
 For more on declarative, click [here](Declarative).
 
 ## 2. Event Handlers - Ad Hoc Python Functions
@@ -83,8 +83,8 @@ That leads to the second key design objective:
     Rules must be complemented by code for extensibility,
     and manageability (debugging, source control, etc). 
 
-Python code is straightforward: your event handler is
-passed a `LogicRow`, which includes
+Python event handlers are straightforward.  You declare your event handler
+function (line 51, above), and the rules engine calls it (lines 32-38), providing
 
 * ```row``` - an instance of a SQLAlchemy mapped class (here, ```Order```)
 
