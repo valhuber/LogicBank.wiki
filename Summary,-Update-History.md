@@ -110,3 +110,5 @@ to avoid 'flush already in progress' when using flask_sqlalchemy
 - Minor rename of logic class in `nw`.  Some screen shots may still show the old name (`rules_bank.py`) instead of `logic.py`.
 
 - Bug Fix: (normal) row events weren't firing (other events - early and commit events - were fine)
+
+0.6.1 - Improved docstrings
