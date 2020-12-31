@@ -147,7 +147,23 @@ Imagine we wish to set *date / time stamps*.
 Our database follows naming conventions, so we want to set
 ```CreatedOn``` for all tables that have this column.
 
-We could certainly write a rule, or an event.  But we may have hundreds of
+We could certainly write an event:
+
+```python
+def audit_by_event(row: Employee, old_row: Employee, logic_row: LogicRow):
+    tedious = False  # tedious code to repeat for every audited class
+    if tedious:      # see instead the following rule extension - nw_copy_row
+        if logic_row.are_attributes_changed([Employee.Salary, Employee.Title]):
+            copy_to_logic_row = logic_row.new_logic_row(EmployeeAudit)
+            copy_to_logic_row.link(to_parent=logic_row)
+            copy_to_logic_row.set_same_named_attributes(logic_row)
+            copy_to_logic_row.insert(reason="Manual Copy " + copy_to_logic_row.name)  # triggers rules...
+            # logic_row.log("audit_by_event (Manual Copy) complete")
+
+Rule.commit_row_event(on_class=Employee, calling=audit_by_event)
+```
+
+But we may have hundreds of
 tables, and we want to do this just once. The problem is,
 events and rules are "tied" to a particular table (mapped class).
 
