@@ -15,7 +15,7 @@ Our cocktail napkin spec is really nothing more than a set of spreadsheet-like r
 *   add/delete Order Detail
 
 The legacy implementation of this spec turns our 5 simple, transparent rules into over 200 lines of code
-([view them here](https://github.com/valhuber/LogicBank/tree/main/nw/logic/legacy)):
+([view them here](https://github.com/valhuber/LogicBank/tree/main/examples/nw/logic/legacy)):
 
 <figure><img src="../raw/main/images/overview/rules-vs-code.png" width="800"></figure>
 
@@ -24,7 +24,7 @@ Declare Rules using Python
 --------------------------
 
 Logic is declared as spreadsheet-like rules as shown below (lines 34-48) from
-[`this example`](../blob/main/nw/logic/logic.py),
+[`this example`](../blob/main/examples/nw/logic/logic.py),
 which implements the _check credit_ requirement (the balance - a rollup of unshipped order totals - cannot exceed the credit limit).  This is _exactly our cocktail napkin spec,_ expressed in Python (here shown in PyCharm, a Python IDE):
 
 <figure><img src="../raw/main/images/overview/cocktail-logic-bank.png" width="800"></figure>

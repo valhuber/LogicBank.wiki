@@ -3,7 +3,7 @@ Like your company, our company has HR guidelines that raises *must* exceed 20%.
 
 ## Logic
 
-You will find the following logic in [`nw/logic/logic.py`](../blob/main/nw/logic/logic.py):
+You will find the following logic in [`examples/nw/logic/logic.py`](../blob/main/examples/nw/logic/logic.py):
 
 ```python
     def raise_over_20_percent(row: Employee, old_row: Employee, logic_row: LogicRow):
@@ -28,9 +28,9 @@ to encode the logic into the rule.  Again,
 > logic = rules + python
 
 ## Test
-You can test this as follows by running [`nw/tests/upd_employee_salary.py`](../blob/main/nw/tests/upd_employee_salary.py)
+You can test this as follows by running [`examples/nw/tests/upd_employee_salary.py`](../blob/main/examples/nw/tests/upd_employee_salary.py)
 ```
-cd logicbank/nw/tests
+cd logicbank/examples/nw/tests
 python upd_employee_salary.py
 ```
 #### Illustrates constraint exceptions

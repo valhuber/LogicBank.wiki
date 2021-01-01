@@ -3,7 +3,7 @@ This illustrates complex logic, including multiple sums,
 integrated with a Python event.
 
 ```
-cd banking/tests
+cd examples/banking/tests
 python transfer_funds.py
 ```
 
@@ -11,7 +11,7 @@ python transfer_funds.py
 ## Data Model
 `Customers` have `Checking` and `Savings` accounts, with `_Trans` details for deposits and withdrawals.
 
-<figure><img src="../raw/main/images/banking/BankingDemoSchema.PNG" width="800"></figure>
+<figure><img src="../raw/main/images/examples/banking/BankingDemoSchema.PNG" width="800"></figure>
 
 
 ## Logic
@@ -71,7 +71,7 @@ def activate_basic_rules():
 ```
 
 ## Sample Transactions in `transfer_funds.py`
-Let's explore [`banking/tests/transfer_funds.py`](../blob/main/banking/tests/transfer_funds.py)
+Let's explore [`examples/banking/tests/transfer_funds.py`](../blob/main/examples/banking/tests/transfer_funds.py)
 
 #### Step 1 - Deposit To Checking - inserts a `CHECKINGTRANS`
 
@@ -120,7 +120,7 @@ Operates as follows:
 2. Sum rules adjust `Savings.Deposits`
 3. Which chains to adjust `Customer.CheckingAcctBal`
 
-<figure><img src="../raw/main/images/banking/banking-transfer.png" width="800"></figure>
+<figure><img src="../raw/main/images/examples/banking/banking-transfer.png" width="800"></figure>
 
 
 ```python

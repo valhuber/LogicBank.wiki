@@ -62,7 +62,7 @@ The _interesting_ rules (sums, counts, parent references) depend on
 relationships.  It's great to have these in the database, but
 if that's not possible, you can still define them in SQLAlchemy:
 ```python
-    # from nw/db/models.py, for Customer...
+    # from examples/nw/db/models.py, for Customer...
     OrderList = relationship("Order",
                              backref="Customer",
                              cascade="all, delete",

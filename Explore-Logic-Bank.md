@@ -20,10 +20,8 @@ Using your IDE or command line:
 ```
 git fork / clone
 cd LogicBank
-cd nw/basic_web_app
-# windows set FLASK_APP=app
-export FLASK_APP=app
-flask run
+cd examples/nw/basic_web_app
+python run.py
 ```
 The project includes:
 * the logic engine that executes the rules
@@ -33,11 +31,11 @@ The project includes:
 [by-rules,](home)
 to facilitate comparison
    * control whether logic is via rules or code by altering`by_rules` in
-   [`__init__.py`](https://github.com/valhuber/python-rules/blob/main/nw/nw_logic/__init__.py)
+   [`__init__.py`](../blob/main/examples/nw/nw_logic/__init__.py)
 * a test folder that runs various sample transactions
 
 #### Testing
-You can run the programs in the `nw/tests` folder
+You can run the programs in the `examples/nw/tests` folder
 (note the generated log),
 and/or review this readme and the wiki.
 

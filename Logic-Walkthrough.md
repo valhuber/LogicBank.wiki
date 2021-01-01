@@ -22,7 +22,7 @@ Open questions:
 
 ### Declaring Rules
 Rules are declared with function calls -
-see [logic.py](../blob/main/nw/logic/logic.py),
+see [logic.py](../blob/main/examples/nw/logic/logic.py),
 which looks like this:
 ```python
 Rule.constraint(validate=Customer, as_condition=lambda row: row.Balance <= row.CreditLimit,
@@ -71,7 +71,7 @@ desirable.
 Let's consider placing an order, and checking credit. The focus here is on multi-level roll-ups, to compute the balance and check it against the credit.
 
 #### Logic Activation
-Execution begins in [`nw/tests/test_add_order.py`](../blob/main/nw/tests/test_add_order.py).
+Execution begins in [`examples/nw/tests/test_add_order.py`](../blob/main/examples/nw/tests/test_add_order.py).
 
 ```logic_bank_utils.add_python_path``` is called.  This ensures imports work, even if run outside PyCharm (e.g., command line).
 
@@ -85,10 +85,10 @@ Next, we issue:
     from nw.logic import session, engine  # opens db, activates rules <--
 ```
 
-This calls [`nw/logic/__init__.py`](../blob/main/nw/logic/__init__.py), which performs critical setup functions:
+This calls [`examples/nw/logic/__init__.py`](../blob/main/examples/nw/logic/__init__.py), which performs critical setup functions:
 1. set up logging
 1. opens the database (create engine, session etc)
-   * Critically, the engine is closed in [`nw/tests/__init__.py#tearDown()`](../blob/main/nw/tests/__init__.py),
+   * Critically, the engine is closed in [`examples/nw/tests/__init__.py#tearDown()`](../blob/main/examples/nw/tests/__init__.py),
 otherwise multiple commands are logged for each verb 
 1. calls `LogicBank.activate(session=session, activator=declare_logic)`,
 which
@@ -167,7 +167,7 @@ adjust the Order, which adjusts the Customer.
 
 This can be seen in the following log, resulting from client insertion
 of an `Order` and 2 `OrderDetails` in 
-[`add_order.py`](../blob/main/nw/logic_tests/add_order.py).  
+[`add_order.py`](../blob/main/examples/nw/logic_tests/add_order.py).  
 * The indention indicates the chaining of multi-table logic across tables.
 * Row state is shown for each column, including *old values* [in brackets].
 

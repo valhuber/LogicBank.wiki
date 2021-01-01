@@ -2,7 +2,7 @@
 When Orders are shipped, reduce the ```Customer.Balance```, and ```Product.UnitsInStock```.
 
 ```
-cd nw/tests
+cd examples/nw/tests
 python test_upd_order_shipped.py
 ```
 
@@ -41,7 +41,7 @@ Rule.sum(derive=Customer.Balance, as_sum_of=Order.AmountTotal,
 
 #### Reduce Product Units In Stock
 In addition, we want to reduce the `UnitsInStock` value.  We require
-3 more rules in [`logic.py`](../blob/main/nw/logic/logic.py)
+3 more rules in [`logic.py`](../blob/main/examples/nw/logic/logic.py)
 ```python
     Rule.formula(derive=OrderDetail.ShippedDate, as_expression=lambda row: row.OrderHeader.ShippedDate)
     

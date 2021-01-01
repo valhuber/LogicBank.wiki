@@ -1,14 +1,11 @@
 ## Update app module
 
-Alter your [`nw/basic_web_app/app/__init__.py`](../blob/main/nw/basic_web_app/app/__init__.py):
+Alter your [`examples/nw/basic_web_app/app/__init__.py`](../blob/main/examples/nw/basic_web_app/app/__init__.py):
 ```
 appbuilder = AppBuilder(app, db.session)
 
 if use_rules:  # insert this....
-    rule_bank_setup.setup(db.session, db.engine)
-    activate_basic_check_credit_rules()
-    rule_bank_setup.validate(db.session, db.engine)  # checks for cycles, etc
-
+    LogicBank.activate(session=db.session, activator=declare_logic)
 ```
 <figure><img src="../raw/main/images/fab/activate-rules.png" width="800"><figcaption>Activate Rules</figcaption></figure>
 

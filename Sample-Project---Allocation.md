@@ -3,7 +3,7 @@
 This illustrates the allocation pattern:
 
 ```
-cd payment_allocation/tests
+cd examples/payment_allocation/tests
 python add_payment.py
 ```
 
@@ -85,7 +85,7 @@ We'll explore the logic execution more below,
 but it's useful to see how it looks during actual development.
 
 ## Sample Transactions in `add_payment.py`
-Let's explore [`payment_allocation/tests/add_payment.py`](../blob/main/banking/tests/transfer_funds.py);
+Let's explore [`examples/payment_allocation/tests/add_payment.py`](../blob/main/examples/banking/tests/transfer_funds.py);
 here's the key segment that inserts a payment:
 
 ```python
@@ -166,7 +166,7 @@ implementation to your own, and specify it on the constructor
 Logic operation is visible in the log
 
 > Note: the test program
-[`payment_allocation/tests/add_payment.py`](../blob/main/banking/tests/transfer_funds.py)
+[`examples/payment_allocation/tests/add_payment.py`](../blob/main/examples/banking/tests/transfer_funds.py)
 shows some test data in comments at the end
 
 ```

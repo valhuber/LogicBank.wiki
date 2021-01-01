@@ -38,10 +38,10 @@ is changed, adjust the Customers balance
 
 ## Legacy code
 These requirements required over 200 lines of legacy code (not counting shareable logic in utils):
-* 45 in `nw/logic/legacy/setup.py` to set up listeners ([code here](../blob/main/nw/logic/legacy/setup.py))
-* 90 in `nw/logic/legacy/order_code.py` for Order code ([code here](../blob/main/nw/logic/legacy/order_code.py))
-* 90 in `nw/logic/legacy/order_detail_code.py` for OrderDetail code ([code here](../blob/main/nw/logic/legacy/order_detail_code.py))
-* 27 in `nw/logic/legacy/customer_code.py` for OrderDetail code ([code here](../blob/main/nw/logic/legacy/customer_code.py))
+* 45 in `examples/nw/logic/legacy/setup.py` to set up listeners ([code here](../blob/main/examples/nw/logic/legacy/setup.py))
+* 90 in `examples/nw/logic/legacy/order_code.py` for Order code ([code here](../blob/main/examples/nw/logic/legacy/order_code.py))
+* 90 in `examples/nw/logic/legacy/order_detail_code.py` for OrderDetail code ([code here](../blob/main/examples/nw/logic/legacy/order_detail_code.py))
+* 27 in `examples/nw/logic/legacy/customer_code.py` for OrderDetail code ([code here](../blob/main/examples/nw/logic/legacy/customer_code.py))
 
 To facilitate comparison, the legacy code is strictly focused on the 5 rules above:
 
@@ -57,17 +57,17 @@ order, and checking credit. The focus here
 is on multi-level roll-ups, to compute
 the balance and check it against the credit.
 
-Execution begins in [`nw/tests/test_add_order.py`](../blob/main/nw/tests/test_add_order.py).
+Execution begins in [`examples/nw/tests/test_add_order.py`](../blob/main/examples/nw/tests/test_add_order.py).
 
 The import statement `from nw.nw_logic import session` runs
-[`nw/logic/__init__`](../blob/main/nw/logic/__init__.py),
+[`examples/nw/logic/__init__`](../blob/main/examples/nw/logic/__init__.py),
 which opens the database and registers the listeners.
 
 When `add_order.py` issues commit, sqlalchemy invokes the
-[`listeners`](../blob/main/nw/logic/legacy/setup.py).
+[`listeners`](../blob/main/examples/nw/logic/legacy/setup.py).
 These forward `before_flush` events to 
-[`nw/logic/legacy/order_details_code.py`](../blob/main/nw/logic/legacy/order_detail_code.py)
-and [`nw/logic/legacy/order_code.py`](../blob/main/nw/logic/legacy/order_code.py).
+[`examples/nw/logic/legacy/order_details_code.py`](../blob/main/examples/nw/logic/legacy/order_detail_code.py)
+and [`examples/nw/logic/legacy/order_code.py`](../blob/main/examples/nw/logic/legacy/order_code.py).
 
 
 #### Adjustment Logic
@@ -87,7 +87,7 @@ from the `add_order` test)
    
 ## Example 2 - Ship / Unship an Order: Adjust Balance
 
-Execution begins in [`nw/tests/test_upd_order_shipped.py`](../blob/main/nw/tests/test_upd_order_shipped.py),
+Execution begins in [`examples/nw/tests/test_upd_order_shipped.py`](../blob/main/examples/nw/tests/test_upd_order_shipped.py),
 and follows the same paths described above.
 
 Here we explore **old values** - we need

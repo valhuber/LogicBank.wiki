@@ -31,7 +31,7 @@ Our cocktail napkin spec is really nothing more than a set of spreadsheet-like r
 *   add/delete Order Detail
 
 The legacy implementation of this spec turns our 5 simple, transparent rules into over 200 lines of code
-([view them here](https://github.com/valhuber/LogicBank/tree/main/nw/logic/legacy)):
+([view them here](../blob/main/examples/nw/logic/legacy)):
 
 <figure><img src="../raw/main/images/overview/rules-vs-code.png"></figure>
 
@@ -65,7 +65,7 @@ To illustrate, we'll use the _check credit_ example above.
 #### Declare Rules using Python
 
 Logic is declared as spreadsheet-like rules as shown below (lines 40-49) from
-[`this example`](../blob/main/nw/logic/logic.py),
+[`this example`](../blob/main/examples/nw/logic/logic.py),
 which implements the _check credit_ requirement (the balance - a rollup of unshipped order totals - cannot exceed the credit limit).  This is _exactly our cocktail napkin spec,_ expressed in Python (here shown in PyCharm, a Python IDE):
 
 <figure><img src="../raw/main/images/overview/cocktail-logic-bank.png"></figure>
@@ -140,7 +140,7 @@ We have 2 data points:
 
 #### Logic Bank “Add Order” Example - Legacy Code Comparison
 
-The 5 rules above represent the same logic as 200 lines of Python legacy code - [view them here](https://github.com/valhuber/LogicBank/tree/main/nw/logic/legacy).  This 40X (5 rules vs. 200 lines) is proportional - even in a medium sized system, this is tens of thousands of lines of code.  Such code is a corporate liability - it reduces time to market, is costly to develop and maintain, and is not transparent to business users.
+The 5 rules above represent the same logic as 200 lines of Python legacy code - [view them here](../blob/main/examples/nw/logic/legacy).  This 40X (5 rules vs. 200 lines) is proportional - even in a medium sized system, this is tens of thousands of lines of code.  Such code is a corporate liability - it reduces time to market, is costly to develop and maintain, and is not transparent to business users.
 
 ##### **Automated Dependency Management, Automatic Reuse**
 

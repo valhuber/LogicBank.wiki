@@ -51,15 +51,14 @@ Either in your IDE or the command line,
 you can run tests and examine the logs
 that depict logic execution and chaining:
 ```
-(venv)$ cd nw/trans_tests
+(venv)$ cd examples/nw/trans_tests
 (venv)$ python upd_order_reuse.py
 ```
 
 You can also run the pre-created fab application:
 ```
 (venv)$ cd ../../nw_app
-(venv)$ export FLASK_APP=app
-(venv)$ flask run
+(venv)$ python run.py
 ```
 Start your browser [here](http://127.0.0.1:5000/),
 login as admin, p.
@@ -112,12 +111,12 @@ create a models file to match it.
 For existing databases, consider using
 [`sqlacodegen`](https://pypi.org/project/sqlacodegen/).
 Here, we'll use `nw` as our example;
-we already have a sqlite database in our `nw/db` folder
-([download a copy](/nw/db/nw.db)) so:
+we already have a sqlite database in our `examples/nw/db` folder
+([download a copy](/examples/nw/db/nw.db)) so:
 
 ```
 (venv)$ cd db
-(venv)$ sqlacodegen sqlite:///nw.db --noviews > nw/nw_logic/app/models.py
+(venv)$ sqlacodegen sqlite:///nw.db --noviews > examples/nw/nw_logic/app/models.py
 (venv)$ sqlacodegen sqlite:///Northwind_small.sqlite --noviews > ../nw_logic/models.py
 ```
 The first parameter identifies your database location;
@@ -144,7 +143,7 @@ as shown in the diagrams below.
 
 ##### Declare rules using Python
 Logic is declared as spreadsheet-like rules as shown below
-from  [`nw/nw_logic/logic.py`](nw/logic/logic.py),
+from  [`examples/nw/nw_logic/logic.py`](examples/nw/logic/logic.py),
 which implements the *check credit* requirement:
 ```python
 def activate_basic_check_credit_rules():
@@ -168,13 +167,14 @@ def activate_basic_check_credit_rules():
 
 ##### Activate Rules
 To test our rules, we use
-[`nw/trans_tests/add_order.py`](nw/trans_tests/add_order.py).
+[`examples/nw/trans_tests/add_order.py`](examples/nw/trans_tests/add_order.py).
 It activates the rules using this import:
+
 ```python
-from nw.nw_logic import session  # opens db, activates logic listener <--
+from examples.nw import session  # opens db, activates logic listener <--
 ```
  
-This executes [`nw/logic/__init__.py`](nw/logic/__init__.py),
+This executes [`examples/nw/logic/__init__.py`](examples/nw/logic/__init__.py),
 which sets up the rule engine:
 ```python
 by_rules = True  # True => use rules, False => use hand code (for comparison)
@@ -215,10 +215,10 @@ You should see a structure as shown in the screen shot in the next section.
 We now have a well-formed empty project.  We now need to acquire and __configure a database__, set up SQLAlchemy ORM __`models.py`__, and define our pages with __`views.py`__.
 
 #### 2 - Configure Database
-Update your `nw/basic_web_app/config.py` file to denote this database name (illustrated below).
+Update your `examples/nw/basic_web_app/config.py` file to denote this database name (illustrated below).
 Your project will look something like this:
 
-<figure><img src="images/nw/nw-setup.png" width="700"><figcaption>Project Structure</figcaption></figure>
+<figure><img src="images/examples/nw/nw-setup.png" width="700"><figcaption>Project Structure</figcaption></figure>
 
 ##### Key FAB inputs can become tedious: `models.py` and `views.py`
 FAB requires that we edit __2 key files__ to make our "empty" project interact with the database.  These can get __tedious,__ due to per-page code required for _each_ table / page.  For more information, [see here](https://github.com/valhuber/fab-quick-start/wiki/Tedious-per-page-code).
@@ -228,7 +228,7 @@ The following sections show how to __use generators to avoid the tedious hand cr
 #### 3 - Create `models.py`
 We have already created our `models.py` file.
 However, it has not been been discovered how to use it,
-so copy the `models.py` to your `nw/app` folder.
+so copy the `models.py` to your `examples/nw/app` folder.
 
 #### 4 - Define `views.py`
 Finally, we need to define some pages.  That's also a bit of work to do that by hand, so let's use __fab-quick-start__
@@ -237,7 +237,7 @@ to create the `views.py` file from the `app/models.py` file (__hit enter__ to ac
 ```
 (venv)$ fab-quick-start run --favorites="name description" --non_favorites="id" > app/views.py
 ```
-This overwrites your `nw/nw-app/app/views.py` file.  For more information, see the [FAB Quick Start Utility docs](https://github.com/valhuber/fab-quick-start#readme).
+This overwrites your `examples/nw/nw-app/app/views.py` file.  For more information, see the [FAB Quick Start Utility docs](https://github.com/valhuber/fab-quick-start#readme).
 
 #### 5 - Create Admin
 The FAB system can create tables in your database for authenticating and authorizing users (tables such as `ab_user`, `ab_user_role`, etc).  You create these as follows (Username: `admin`, Password: `p`):

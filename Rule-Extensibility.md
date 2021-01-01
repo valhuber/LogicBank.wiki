@@ -173,7 +173,7 @@ This is a _Generic Event Handler_ that
 applies to ***all*** tables, typically driven by meta data.
 
 Let's use it to address date / time stamps.
-In [`nw/logic/logic.py`](../blob/main/nw/logic/logic.py),
+In [`examples/nw/logic/logic.py`](../blob/main/examples/nw/logic/logic.py),
 you will find:
 
 ```python
@@ -293,7 +293,7 @@ The Logic Bank runtime also includes a much more powerful example: Allocation.
 <figure><img src="../raw/main/images/allocation/db.png"></figure>
 
 The entire implementation is in
-[`payment_allocation/logic/rules_bank.py`](../blob/main/payment_allocation/logic/rules_bank.py):
+[`examples/payment_allocation/logic/rules_bank.py`](../blob/main/examples/payment_allocation/logic/rules_bank.py):
 
 ```python
 

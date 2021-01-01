@@ -74,12 +74,12 @@ as shown in the diagrams below.
 
 #### Declare rules using Python
 Once you `pip install` LogicBank, logic is declared as spreadsheet-like rules as shown below
-from  [`nw/logic/logic.py`](nw/logic/logic.py),
+from  [`examples/nw/logic/logic.py`](examples/nw/logic/logic.py),
 which implements the *check credit* requirement.
 This illustrates the advantages of a _declarative_ approach
 relative to a legacy _procedural_ approach:
 
-* **Conciseness:** these 5 rules replace [**these 200 lines of legacy code**](nw/logic/legacy).
+* **Conciseness:** these 5 rules replace [**these 200 lines of legacy code**](examples/nw/logic/legacy).
 They are essentially an executable specification: _far_ simpler to understand,
 even for business users.
 
@@ -107,13 +107,14 @@ common logic execution patterns, described below.
 
 #### Activate Rules
 To test our rules, we use
-[`nw/tests/add_order.py`](nw/tests/add_order.py).
+[`examples/nw/tests/add_order.py`](examples/nw/tests/add_order.py).
 It activates the rules using this import:
+
 ```python
-from nw.logic import session  # opens db, activates logic listener <--
+from examples.nw import session  # opens db, activates logic listener <--
 ```
  
-This executes [`nw/logic/__init__.py`](nw/logic/__init__.py),
+This executes [`examples/nw/logic/__init__.py`](examples/nw/logic/__init__.py),
 which activates the logic engine:
 ```python
 by_rules = True  # True => use rules, False => use legacy hand code (for comparison)
@@ -171,7 +172,7 @@ Here's how rules can help.
 
 #### Working Software _Now_
 The examples above illustrate how just a few rules can replace 
-[pages of code](nw/logic/legacy).
+[pages of code](examples/nw/logic/legacy).
 
 #### Collaboration: Running Screens - Automatic Basic Web App
 
@@ -261,10 +262,8 @@ pip install -r requirements.txt
 
 ```
 cd LogicBank
-cd nw/basic_web_app
-# windows set FLASK_APP=app
-export FLASK_APP=app
-flask run
+cd examples/nw/basic_web_app
+python run.py
 ```
 You then start the app (use **new window**) with [`http://127.0.0.1:5000/`]( http://127.0.0.1:5000/)
 > **Login** (upper right): user = admin, password = p
@@ -283,13 +282,13 @@ You can
     * The logic for this update [is interesting](../../wiki/Ship-Order) -
     check out the console log
 
-##### Run the `nw/tests`
-Run the `nw/tests` programs under your IDE or the
+##### Run the `examples/nw/tests`
+Run the `examples/nw/tests` programs under your IDE or the
 command line; start with `add_order` and `upd_order_shipped,`
 and see the [walk-throughs here](../../wiki/home#logic-execution-watch-react-chain).
 
 ```
-cd nw/tests
+cd examples/nw/tests
 python add_order.py
 ```
 
@@ -301,18 +300,18 @@ Logic Bank consists of:
 * Two test database systems - `nw` and `banking`;
 these both contain
 
-    * [Databases](nw/db) sqlite - no install required
+    * [Databases](examples/nw/db) sqlite - no install required
 
-    * [Test folders](nw/tests) than run key transactions - just run the scripts
+    * [Test folders](examples/nw/tests) than run key transactions - just run the scripts
 (note the logs)
 
-    * [Flask AppBuilder apps](nw/basic_web_app) (as described above)
+    * [Flask AppBuilder apps](examples/nw/basic_web_app) (as described above)
     
-    * [Logic](nw/logic) - models and rules (and for `nw`,
+    * [Logic](examples/nw/logic) - models and rules (and for `nw`,
     the manual `legacy` code for contrast to rules)
     
 * The `nw` sample illustrates comparisons of Business logic, both
-[by code](nw/logic/legacy) and by rules (shown above).
+[by code](examples/nw/logic/legacy) and by rules (shown above).
 
 * The `logic_bank` engine source code
 

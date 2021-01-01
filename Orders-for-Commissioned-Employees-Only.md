@@ -20,7 +20,7 @@ if they are assigned orders.  So, our design is:
 
 ### Model
 Since we cannot alter the schema, we define a [hybrid attribute](https://docs.sqlalchemy.org/en/13/orm/mapped_sql_expr.html).
-We add the following to the [`nw/db/models.py`](../blob/main/nw/ldb/models.py) for the ```Employees``` class:
+We add the following to the [`examples/nw/db/models.py`](../blob/main/examples/nw/ldb/models.py) for the ```Employees``` class:
 
 ```python
     @hybrid_property
@@ -49,16 +49,16 @@ The model changes will make the attribute visible, and SQLAlchemy will return th
 But, we *also* need to adjust the value as orders are added.
 
 The addition of the setter enables Logic Bank to adjust the value as orders are added.  We define the rule
-in [`nw/logic/logic.py`](../blob/main/nw/logic/logic.py),
+in [`examples/nw/logic/logic.py`](../blob/main/examples/nw/logic/logic.py),
 just as if the ```order_count``` were a persistent attribute:
 
 ```python
 
-    Rule.constraint(validate=Employee,
-                    as_condition=lambda row: row.IsCommissioned == 1 or row.order_count == 0,
-                    error_msg="{row.LastName} is not commissioned - cannot have orders")
+Rule.constraint(validate=Employee,
+                as_condition=lambda row: row.IsCommissioned == 1 or row.order_count == 0,
+                error_msg="{row.LastName} is not commissioned - cannot have orders")
 
-    Rule.count(derive=Employee.order_count, as_count_of=Order)
+Rule.count(derive=Employee.order_count, as_count_of=Order)
 ```
 
 #### Illustrates Pattern: using count as existence check

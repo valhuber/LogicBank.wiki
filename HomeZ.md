@@ -89,7 +89,7 @@ as shown in the diagrams below.
 
 ##### Declare rules using Python
 Logic is declared as spreadsheet-like rules as shown below
-from  [`nw/logic/logic.py`](../blob/main/nw/logic/logic.py),
+from  [`examples/nw/logic/logic.py`](../blob/main/examples/nw/logic/logic.py),
 which implements the *check credit* requirement:
 ```python
 def activate_basic_check_credit_rules():
@@ -151,13 +151,14 @@ That _defines_ the rules; we _activate_ them as follows.
 
 ##### Activate Rules
 One of the test programs is 
-[`nw/tests/add_order.py`](../blob/main/nw/tests/add_order.py).
+[`examples/nw/tests/add_order.py`](../blob/main/examples/nw/tests/add_order.py).
 It activates the rules using this import:
+
 ```python
-from nw.nw_logic import session  # opens db, activates logic listener <--
+from examples.nw import session  # opens db, activates logic listener <--
 ```
  
-This executes [`nw/logic/__init__.py`](../blob/main/nw/logic/__init__.py),
+This executes [`examples/nw/logic/__init__.py`](../blob/main/examples/nw/logic/__init__.py),
 which sets up the rule engine:
 ```python
 by_rules = True  # True => use rules, False => use legacy hand code (for comparison)
@@ -380,7 +381,7 @@ once you've finished the Installation process:
 
 ```
 cd Logic-Bank
-cd nw/basic_web_app
+cd examples/nw/basic_web_app
 # windows set FLASK_APP=app
 export FLASK_APP=app
 flask run
@@ -416,7 +417,7 @@ Customers, Orders, OrderDetails and Products.
 
 **Important** - the by-code and by-rules approaches both
 share the same 
-[`init` module](../blob/main/nw/logic/__init__.py)
+[`init` module](../blob/main/examples/nw/logic/__init__.py)
 which opens the database.
 
 * It also copies a fresh database, so if you alter
