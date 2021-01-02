@@ -28,14 +28,17 @@ to enforce your logic.
 
 Verify Execution
 ----------------
-Verify that the following runs, but fails:
+1. Install as described in the Readme.
+
+2. Verify that the following runs, but fails:
 ```bash
 cd examples/tutorial/tests
 python run_tutorial.py
 ```
 
 It failed our assert that the balance increased.
-This is expected, because there are no rules.
+This is __expected,__ because there are no rules
+to derive the balance.
 
 Declaring Rules
 ---------------
@@ -83,8 +86,7 @@ as described in the [Logic Bank Wiki](Managing-Rules).
 Rule Execution - Sum
 --------------------
 You don't invoke the rules directly; the Logic Base
-Rule Engine handles `before_flush` events
-to
+Rule Engine handles `before_flush` events to
 
 * **watch** for changes to referenced attributes
 * **react** by running the referencing rules
