@@ -53,7 +53,7 @@ Let's fix that: add the following to ```examples/tutorial/logic/rules_bank.py```
 You can paste these rules, or build them with an IDE such as PyCharm using code
 completion:
 
-<figure><img src="../raw/main/images/tutorial/building-rules.png" width="500"></figure>  
+<figure><img src="../raw/main/images/tutorial/building-rules.png"></figure>  
 
 
 Activating Rules
