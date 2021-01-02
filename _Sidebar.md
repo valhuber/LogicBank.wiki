@@ -2,6 +2,8 @@
 
 [Overview](Home)
 
+> [Tutorial](Tutorial)
+
 > [Rule Engines](Rules-Engines)
 
 User Project Operations
