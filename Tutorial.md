@@ -114,7 +114,8 @@ You can explore [scalability, here](home#scalability-automatic-pruning-and-optim
 Rule Execution - Constraint
 ---------------------------
 
-Find this line in ```tests/add_order.py```, and change the 500 to 1000:
+Find this line in ```examples/tutorial/tests/run_tutorial.py```,
+and change the 500 to 1000:
 
 ```python
 amount_total = 500  # 500 should work; change to 1000 to see constraint fire
