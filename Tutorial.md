@@ -50,8 +50,8 @@ Let's fix that: add the following to ```examples/tutorial/logic/rules_bank.py```
     Rule.sum(derive=Customer.Balance, as_sum_of=Order.AmountTotal)
 
 ```
-You can paste these rules, or build them with an IDE such as PyCharm using code
-completion:
+You can paste these rules (see lines 14-18, below),
+or build them with an IDE such as PyCharm using code completion:
 
 <figure><img src="../raw/main/images/tutorial/building-rules.png"></figure>  
 
@@ -77,7 +77,7 @@ print("\n" + prt("END - connected, session created, listeners registered\n"))
 ```
 
 Note rules are based on your data model.  **Important considerations apply,**
-as described in the [Logic Bank Wiki](wiki/Managing-Rules).
+as described in the [Logic Bank Wiki](Managing-Rules).
 
 Rule Execution - Sum
 --------------------
@@ -132,14 +132,14 @@ So, our ```sum``` rule will also ***react*** if you delete an order, or
 update an order with the ```AmountTotal``` changed.
 
 This is because rules are 
-the [declarative, as described here](wiki/Declarative).
+the [declarative, as described here](Declarative).
 
 Rule Chaining
 -------------
 
 This completes our simple example.  You will typically have more rules that
 fire on a transaction.  You can explore a more typical set of rules in
-the [Logic Bank examples](wiki/Examples).
+the [Logic Bank examples](Examples).
 
 
 Extensibility
@@ -147,6 +147,6 @@ Extensibility
 
 In this example, our logic was strictly spreadsheet-like rules.  You will
 typically need to extend rules with Python code, as illustrated in
-[extensibility, here](wiki/Rule-Extensibility).
+[extensibility, here](Rule-Extensibility).
 
 Just as with regular Python, you can set breakpoints, perform logging, etc.
