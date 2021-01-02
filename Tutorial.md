@@ -2,19 +2,20 @@ Logic Bank Tutorial
 ===================
 
 This project explores the shortest possible example of multi-table
-logic, to illustrate the use of [LogicBank](https://github.com/valhuber/LogicBank):
+logic, to illustrate the use of Logic Bank:
 
 * Add an Order to a Customer
-* Rules declared to
+* Declare rules to
    * Adjust the Customer Balance, and
    * Verify the Balance <= 2000
 
 
 Background
 ----------
-Use Logic Bank to govern SQLAlchemy
-update transaction logic - multi-table derivations, constraints,
-and actions such as sending mail or messages. Logic consists of _both:_
+Use Logic Bank to govern SQLAlchemy update transaction logic -
+multi-table derivations, constraints,
+and actions such as sending mail or messages.
+Logic consists of _both:_
 
 * **Rules - 40X** more concise
 using a spreadsheet-like paradigm, and
@@ -107,7 +108,7 @@ existing Balance with a 1 row (adjustment) update - __not__ an expensive
 * __Pruning -__ parent (Customer) updates are eliminated altogether if
 there is no change to the summed field, the qualification, or the foreign key.
   
-You can explore [scalability, here](wiki#scalability-automatic-pruning-and-optimization).
+You can explore [scalability, here](home#scalability-automatic-pruning-and-optimization).
 
 
 Rule Execution - Constraint
