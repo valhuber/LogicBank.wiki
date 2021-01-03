@@ -39,9 +39,14 @@ It failed our assert that the balance increased.
 This is __expected,__ because there are no rules
 to derive the balance.
 
+Let's fix that.  In the following sections, we'll see how to:
+1. Declare Rules
+2. Activate Rules
+3. Execute Rules
+
 # 1. Declaring Rules
 
-Let's fix that: add the following to ```examples/tutorial/logic/rules_bank.py```:
+To delcare rules, add the following to ```examples/tutorial/logic/rules_bank.py```:
 
 ```python
     Rule.constraint(validate=Customer,
