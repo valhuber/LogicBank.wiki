@@ -64,7 +64,7 @@ or build them with an IDE such as PyCharm using code completion:
 # 2. Activating Rules
 
 ```examples/tutorial/tests/run_tutorial.py``` illustrates the code
-that opens the database and registers the rules:
+that opens the database and registers the rules (see the yellow highlight):
 
 ```python
 LogicBank.activate(session=session, activator=declare_logic)
