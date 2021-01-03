@@ -100,9 +100,14 @@ amount_total = 500  # 500 should work; change to 1000 to see constraint fire
 
 Re-run the test; it should now fail with a constraint exception.
 
+Key Concepts
+------------
+This completes our simple example.  It has
+illustrated some of the key concepts of
+logic, as described below.
 
-Rule Reuse
-----------
+### Rule Reuse
+
 
 Just as a spreadsheet reacts to inserts, updates and deletes to a summed column,
 rules automate adding, deleting and updating orders.
@@ -115,8 +120,8 @@ update an order with the ```AmountTotal``` changed.
 This is because rules are [declarative, as described here](Declarative).
 
 
-Scalability
------------
+### Scalability
+
 Scalability depends on SQL tuning.  Logic Base addresses this with
 techniques such as:
 
@@ -130,16 +135,16 @@ there is no change to the summed field, the qualification, or the foreign key.
 You can explore [scalability, here](home#scalability-automatic-pruning-and-optimization).
 
 
-Rule Chaining
--------------
+### Rule Chaining
 
-This completes our simple example.  You will typically have more rules that
-fire on a transaction.  You can explore a more typical set of rules in
+In this simple example, the ```sum``` rule changes lead (_chained_) to
+the execution of the ```constraint``` rule.  You will typically have more rules that
+fire on a transaction, where the chaining enables you to
+address complex transactions.  You can explore a more typical set of rules in
 the [Logic Bank examples](Examples).
 
 
-Extensibility
--------------
+### Extensibility
 
 In this example, our logic was strictly spreadsheet-like rules.  You will
 typically need to extend rules with Python code, as illustrated in
