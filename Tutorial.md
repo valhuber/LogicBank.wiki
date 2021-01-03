@@ -1,5 +1,4 @@
-Logic Bank Tutorial
-===================
+# Logic Bank Tutorial
 
 This project explores the shortest possible example of multi-table
 logic, to illustrate the use of Logic Bank:
@@ -10,8 +9,8 @@ logic, to illustrate the use of Logic Bank:
    * Verify the Balance <= 2000
 
 
-Background
-----------
+# Background
+
 Use Logic Bank to govern SQLAlchemy update transaction logic -
 multi-table derivations, constraints,
 and actions such as sending mail or messages.
@@ -26,8 +25,8 @@ using standard tools and techniques
 Logic Bank is based on SQLAlchemy - it handles `before_flush` events
 to enforce your logic.
 
-Verify Execution
-----------------
+# Verify Execution
+
 1. Install as described in the Readme
 
 2. Verify that the following runs, but fails:
@@ -40,19 +39,16 @@ It failed our assert that the balance increased.
 This is __expected,__ because there are no rules
 to derive the balance.
 
-Declaring Rules
----------------
+# 1. Declaring Rules
 
 Let's fix that: add the following to ```examples/tutorial/logic/rules_bank.py```:
 
 ```python
-
     Rule.constraint(validate=Customer,
                     error_msg="balance ({row.Balance}) exceeds 2000)",
                     as_condition=lambda row: row.Balance <= 2000)
 
     Rule.sum(derive=Customer.Balance, as_sum_of=Order.AmountTotal)
-
 ```
 You can paste these rules (see lines 14-18, below - right pane),
 or build them with an IDE such as PyCharm using code completion:
@@ -60,8 +56,8 @@ or build them with an IDE such as PyCharm using code completion:
 <figure><img src="../raw/main/images/tutorial/building-rules.png"></figure>  
 
 
-Activating Rules
-----------------
+# 2. Activating Rules
+
 ```examples/tutorial/tests/run_tutorial.py``` illustrates the code
 that opens the database and registers the rules:
 
@@ -72,8 +68,7 @@ LogicBank.activate(session=session, activator=declare_logic)
 Note rules are based on your data model.  **Important considerations apply,**
 as described in the [Logic Bank Wiki](Managing-Rules).
 
-Rule Execution - Sum
---------------------
+# 3. Rule Execution - Like a Spreadsheet
 You don't invoke the rules directly; the Logic Base
 Rule Engine handles SQLAlchemy `before_flush` events to
 
@@ -84,12 +79,22 @@ Rule Engine handles SQLAlchemy `before_flush` events to
 You can re-run the test, which should now succeed.
 In the screen shot above, note the **log**, which shows all the rules that fire.
 
-> Here, the insertion of an Order with ```AmountTotal``` triggers the
-> ```Customer.Balance``` rule.
+Just as a spreadsheet reacts to inserts, updates and deletes to a summed column,
+rules automate adding, deleting and updating orders.
+This is how 5 rules represent the same logic as 200 lines of code,
+and help ensure quality through automatic and consistent execution.
 
 
-Rule Execution - Constraint
----------------------------
+## Rule Execution - Sum
+Our ```sum``` rule **watches** Orders for Inserts, updates and deletes.
+In our test, the rule **reacts** to the insert by
+adjusting the customer balance.
+
+```python
+Rule.sum(derive=Customer.Balance, as_sum_of=Order.AmountTotal)
+```
+
+## Rule Execution - Constraint
 
 Find this line in ```examples/tutorial/tests/run_tutorial.py```,
 and change the 500 to 1000:
@@ -100,27 +105,21 @@ amount_total = 500  # 500 should work; change to 1000 to see constraint fire
 
 Re-run the test; it should now fail with a constraint exception.
 
-Key Concepts
-------------
+# Key Concepts
+
 This completes our simple example.  It has
 illustrated some of the key concepts of
 logic, as described below.
 
-### Rule Reuse
+## Rule Reuse
 
-
-Just as a spreadsheet reacts to inserts, updates and deletes to a summed column,
-rules automate adding, deleting and updating orders.
-This is how 5 rules represent the same logic as 200 lines of code,
-and help ensure quality through automatic and consistent execution.
-
-So, our ```sum``` rule will also ***react*** if you delete an order, or
-update an order with the ```AmountTotal``` changed.
+We might have designed the ```sum``` rule to address
+adding orders.  But, like a spreadsheet, it also addresses
+deleting orders, updating Order Amounts, etc.
 
 This is because rules are [declarative, as described here](Declarative).
 
-
-### Scalability
+## Scalability
 
 Scalability depends on SQL tuning.  Logic Base addresses this with
 techniques such as:
@@ -135,7 +134,7 @@ there is no change to the summed field, the qualification, or the foreign key.
 You can explore [scalability, here](home#scalability-automatic-pruning-and-optimization).
 
 
-### Rule Chaining
+## Rule Chaining
 
 In this simple example, the ```sum``` rule changes lead (_chained_) to
 the execution of the ```constraint``` rule.  You will typically have more rules that
@@ -144,7 +143,7 @@ address complex transactions.  You can explore a more typical set of rules in
 the [Logic Bank examples](Examples).
 
 
-### Extensibility
+## Extensibility
 
 In this example, our logic was strictly spreadsheet-like rules.  You will
 typically need to extend rules with Python code, as illustrated in
