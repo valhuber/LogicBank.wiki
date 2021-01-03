@@ -1,15 +1,8 @@
-# Logic Bank Tutorial
+# Orientation
+This exercise explores the shortest possible example of multi-table
+logic, to illustrate the use of Logic Bank.
 
-This project explores the shortest possible example of multi-table
-logic, to illustrate the use of Logic Bank:
-
-* Add an Order to a Customer
-* Declare rules to
-   * Adjust the Customer Balance, and
-   * Verify the Balance <= 2000
-
-
-# Background
+## Background - Logic Bank
 
 Use Logic Bank to govern SQLAlchemy update transaction logic -
 multi-table derivations, constraints,
@@ -25,7 +18,16 @@ using standard tools and techniques
 Logic Bank is based on SQLAlchemy - it handles `before_flush` events
 to enforce your logic.
 
-# Verify Execution
+## Sample Problem
+We will address a 2 table application - Customers and Orders:
+
+* Add an Order to a Customer
+* Declare rules to
+   * Adjust the Customer Balance, and
+   * Verify the Balance <= 2000
+  
+
+## Verify Readiness
 
 1. Install as described in the Readme
 
@@ -39,6 +41,7 @@ It failed our assert that the balance increased.
 This is __expected,__ because there are no rules
 to derive the balance.
 
+## Exercise Objectives
 Let's fix that.  In the following sections, we'll see how to:
 1. Declare Rules
 2. Activate Rules
@@ -82,7 +85,8 @@ Rule Engine handles SQLAlchemy `before_flush` events to
 * changes can **chain** to other rules
 
 You can re-run the test, which should now succeed.
-In the screen shot above, note the **log**, which shows all the rules that fire.
+
+> In the screen shot above, note the **log**, which shows all the rules that fire.
 
 Just as a spreadsheet reacts to inserts, updates and deletes to a summed column,
 rules automate adding, deleting and updating orders.
@@ -91,18 +95,21 @@ and help ensure quality through automatic and consistent execution.
 
 
 ## Rule Execution - Sum
-Our ```sum``` rule **watches** Orders for Inserts, updates and deletes.
-In our test, the rule **reacts** to the insert by
-adjusting the customer balance.
+Like spreadsheet cell formulas, derivation rules (like ```sum```)
+are _end-conditions_ that the system will ensure are met on commit:
 
 ```python
 Rule.sum(derive=Customer.Balance, as_sum_of=Order.AmountTotal)
 ```
+Our ```sum``` rule **watches** Orders for Inserts, updates and deletes.
+In our test, the rule **reacts** to the insert by
+adjusting the customer balance.
 
 ## Rule Execution - Constraint
 
-Find this line in ```examples/tutorial/tests/run_tutorial.py```,
-and change the 500 to 1000:
+Constraint rules are boolean expressions that must be true for
+transactions to commit.  Find this line in
+```examples/tutorial/tests/run_tutorial.py```,  and change the 500 to 1000:
 
 ```python
 amount_total = 500  # 500 should work; change to 1000 to see constraint fire
@@ -112,17 +119,18 @@ Re-run the test; it should now fail with a constraint exception.
 
 # Key Concepts
 
-This completes our simple example.  It has
-illustrated some of the key concepts of
-logic, as described below.
+This completes our simple example.  It has illustrated some
+key concepts of logic, as described below.
 
 ## Rule Reuse
 
 We might have designed the ```sum``` rule to address
-adding orders.  But, like a spreadsheet, it also addresses
+_adding_ orders.  But, like a spreadsheet, it also addresses
 deleting orders, updating Order Amounts, etc.
 
-This is because rules are [declarative, as described here](Declarative).
+This is because, unlike sql statements that perform an action and
+are done, rules are end-conditions that apply to _all_ future transactions
+to _all_ rows.  In other words, rules are [declarative, as described here](Declarative).
 
 ## Scalability
 
@@ -141,7 +149,7 @@ You can explore [scalability, here](home#scalability-automatic-pruning-and-optim
 
 ## Rule Chaining
 
-In this simple example, the ```sum``` rule changes lead (_chained_) to
+In this simple example, the ```sum``` rule changes leads (_chains_) to
 the execution of the ```constraint``` rule.  You will typically have more rules that
 fire on a transaction, where the chaining enables you to
 address complex transactions.  You can explore a more typical set of rules in
