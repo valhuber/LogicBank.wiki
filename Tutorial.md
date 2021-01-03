@@ -28,7 +28,7 @@ to enforce your logic.
 
 Verify Execution
 ----------------
-1. Install as described in the Readme.
+1. Install as described in the Readme
 
 2. Verify that the following runs, but fails:
 ```bash
@@ -54,7 +54,7 @@ Let's fix that: add the following to ```examples/tutorial/logic/rules_bank.py```
     Rule.sum(derive=Customer.Balance, as_sum_of=Order.AmountTotal)
 
 ```
-You can paste these rules (see lines 14-18, below),
+You can paste these rules (see lines 14-18, below - right pane),
 or build them with an IDE such as PyCharm using code completion:
 
 <figure><img src="../raw/main/images/tutorial/building-rules.png"></figure>  
@@ -82,24 +82,10 @@ Rule Engine handles SQLAlchemy `before_flush` events to
 * changes can **chain** to other rules
 
 You can re-run the test, which should now succeed.
+In the screen shot above, note the **log**, which shows all the rules that fire.
 
 > Here, the insertion of an Order with ```AmountTotal``` triggers the
 > ```Customer.Balance``` rule.
-
-In the screen shot above, note the log, which shows all the rules that fire.
-
-#### Scalability
-Scalability depends on SQL tuning.  Logic Base addresses this with
-techniques such as:
-
-* __Adjustments -__ in the example above, observe the system added 500 to the 
-existing Balance with a 1 row (adjustment) update - __not__ an expensive
-```Select sum``` query
-
-* __Pruning -__ parent (Customer) updates are eliminated altogether if
-there is no change to the summed field, the qualification, or the foreign key.
-  
-You can explore [scalability, here](home#scalability-automatic-pruning-and-optimization).
 
 
 Rule Execution - Constraint
@@ -118,14 +104,31 @@ Re-run the test; it should now fail with a constraint exception.
 Rule Reuse
 ----------
 
-Note rules are not tied to a specific verb, but rather to the data.
-That means they apply to (are reused over) _all transactions._
+Just as a spreadsheet reacts to inserts, updates and deletes to a summed column,
+rules automate adding, deleting and updating orders.
+This is how 5 rules represent the same logic as 200 lines of code,
+and help ensure quality through automatic and consistent execution.
 
 So, our ```sum``` rule will also ***react*** if you delete an order, or
 update an order with the ```AmountTotal``` changed.
 
-This is because rules are 
-the [declarative, as described here](Declarative).
+This is because rules are [declarative, as described here](Declarative).
+
+
+Scalability
+-----------
+Scalability depends on SQL tuning.  Logic Base addresses this with
+techniques such as:
+
+* __Adjustments -__ in the example above, observe the system added 500 to the 
+existing Balance with a 1 row _adjustment_ update - __not__ an expensive
+```Select sum``` query
+
+* __Pruning -__ parent (Customer) updates are eliminated altogether if
+there is no change to the summed field, the qualification, or the foreign key.
+  
+You can explore [scalability, here](home#scalability-automatic-pruning-and-optimization).
+
 
 Rule Chaining
 -------------
