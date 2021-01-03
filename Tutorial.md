@@ -62,22 +62,11 @@ or build them with an IDE such as PyCharm using code completion:
 
 Activating Rules
 ----------------
-The ```logic/__init__``` file contains the code
-that opens the database and registers the rules,
-near the end:
+```examples/tutorial/tests/run_tutorial.py``` illustrates the code
+that opens the database and registers the rules:
 
 ```python
-
-conn_string = "sqlite:///" + db_loc
-engine = sqlalchemy.create_engine(conn_string, echo=False)  # sqlalchemy sqls...
-
-session_maker = sqlalchemy.orm.sessionmaker()
-session_maker.configure(bind=engine)
-session = session_maker()
-
 LogicBank.activate(session=session, activator=declare_logic)
-
-print("\n" + prt("END - connected, session created, listeners registered\n"))
 ```
 
 Note rules are based on your data model.  **Important considerations apply,**
@@ -86,7 +75,7 @@ as described in the [Logic Bank Wiki](Managing-Rules).
 Rule Execution - Sum
 --------------------
 You don't invoke the rules directly; the Logic Base
-Rule Engine handles `before_flush` events to
+Rule Engine handles SQLAlchemy `before_flush` events to
 
 * **watch** for changes to referenced attributes
 * **react** by running the referencing rules
