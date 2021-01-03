@@ -46,7 +46,7 @@ Let's fix that.  In the following sections, we'll see how to:
 
 # 1. Declaring Rules
 
-To delcare rules, add the following to ```examples/tutorial/logic/rules_bank.py```:
+To declare rules, add the following to ```examples/tutorial/logic/rules_bank.py```:
 
 ```python
     Rule.constraint(validate=Customer,
