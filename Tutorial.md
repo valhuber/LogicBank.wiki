@@ -1,6 +1,7 @@
 # Orientation
-This exercise explores the shortest possible example of multi-table
-logic, to illustrate the use of Logic Bank.
+This exercise explores the smallest possible example of multi-table
+logic, to illustrate the use of Logic Bank.  It's interactive -
+you'll implement some rules, with virtually no Python background required.
 
 ## Background - Logic Bank
 
