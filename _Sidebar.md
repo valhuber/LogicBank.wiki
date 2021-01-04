@@ -38,6 +38,8 @@ User Project Operations
 
 > [Allocation](Sample-Project---Allocation)
 
+> [Exceptions](Custom-Constraint-Handling)
+
 > [Banking](Sample-Project---Banking)
 
 Logic Bank Internals
