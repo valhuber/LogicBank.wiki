@@ -35,7 +35,7 @@ We will address a 2 table application - Customers and Orders:
 2. Verify that the following runs, but fails:
 ```bash
 cd examples/tutorial/tests
-python run_tutorial.py
+python run_custom_constraints.py
 ```
 
 It failed our assert that the balance increased.
