@@ -28,7 +28,8 @@ provides support for custom exception handling, as described below.
 Custom Constraint Handler
 =========================
 
-See `examples/custom_exceptions/tests/run_custom_constraints`:
+See `examples/custom_exceptions/tests/run_custom_constraints`
+(Note the 3rd argument to activate, below):
 
 ```
 class MyConstraintException(ConstraintException):
