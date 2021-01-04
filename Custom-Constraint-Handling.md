@@ -23,7 +23,7 @@ else:
 
 Some containers (e.g., Flask) expect constraints
 to derive from a specific class.  Logic Bank
-provides support for exceptions, as described below.
+provides support for custom exception handling, as described below.
 
 Custom Constraint Handler
 =========================
