@@ -148,13 +148,13 @@ there is no change to the summed field, the qualification, or the foreign key.
 You can explore [scalability, here](home#scalability-automatic-pruning-and-optimization).
 
 
-## Rule Chaining
+## Complexity Handling
 
 In this simple example, the ```sum``` rule changes leads (_chains_) to
 the execution of the ```constraint``` rule.  You will typically have more rules that
-fire on a transaction, where the chaining enables you to
-address complex transactions.  You can explore a more typical set of rules in
-the [Logic Bank examples](Examples).
+fire on a transaction, where the chaining simplifies complex transaction logic.
+
+You can explore [more complex examples here](Examples).
 
 
 ## Extensibility
