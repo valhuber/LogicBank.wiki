@@ -89,11 +89,6 @@ You can re-run the test, which should now succeed.
 
 > In the screen shot above, note the **log**, which shows all the rules that fire.
 
-Just as a spreadsheet reacts to inserts, updates and deletes to a summed column,
-rules automate adding, deleting and updating orders.
-This is how 5 rules represent the same logic as 200 lines of code,
-and help ensure quality through automatic and consistent execution.
-
 
 ## Rule Execution - Sum
 Like spreadsheet cell formulas, derivation rules (like ```sum```)
@@ -105,6 +100,29 @@ Rule.sum(derive=Customer.Balance, as_sum_of=Order.AmountTotal)
 Our ```sum``` rule **watches** Orders for Inserts, updates and deletes.
 In our test, the rule **reacts** to the insert by
 adjusting the customer balance.
+
+### Automatic Reuse
+Just as a spreadsheet reacts to inserts, updates and deletes to a summed column,
+rules automate adding, deleting and updating orders.  Let's see this in action.
+
+Find this line in
+```examples/tutorial/tests/run_tutorial.py```,  and change `False` to `True`:
+
+```
+show_reuse = False  # set True to observe reuse in console log
+```
+Now re-run the test; in the console log below, note how
+the balance was reduced - the same rule that
+caused it to be increased, above:
+
+```
+Logic Phase:		BEFORE COMMIT          						 - 2021-01-05 13:25:43,925 - logic_logger - DEBUG
+Logic Phase:		ROW LOGIC (sqlalchemy before_flush)			 - 2021-01-05 13:25:43,925 - logic_logger - DEBUG
+..Order[11081] {Update - client} Id: 11081, CustomerId: ALFKI, OrderDate: None, AmountTotal:  [500.00-->] 490.00  row@: 0x109479340 - 2021-01-05 13:25:43,925 - logic_logger - DEBUG
+....Customer[ALFKI] {Update - Adjusting Customer} Id: ALFKI, CompanyName: Alfreds Futterkiste, Balance:  [1516.00-->] 1506.00, CreditLimit: 2000.00  row@: 0x1095702e0 - 2021-01-05 13:25:43,926 - logic_logger - DEBUG
+Logic Phase:		COMMIT   									 - 2021-01-05 13:25:43,926 - logic_logger - DEBUG
+Logic Phase:		FLUSH   (sqlalchemy flush processing       	 - 2021-01-05 13:25:43,926 - logic_logger - DEBUG
+```
 
 ## Rule Execution - Constraint
 
