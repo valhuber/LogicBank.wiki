@@ -194,7 +194,8 @@ other desired global behaviors, such as
 
     ensure derived attributes cannot be altered by clients
 
-We extend the technique above:
+We extend the technique above, here in
+[`examples/custom_exceptions/logic/rules_bank.py`](../blob/main/examples/custom_exceptions/logic/rules_bank.py):
 ```python
 def handle_all(logic_row: LogicRow):
     row = logic_row.row
