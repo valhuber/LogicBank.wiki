@@ -40,7 +40,7 @@ See `examples/custom_exceptions/tests/run_custom_constraints`
 class MyConstraintException(ConstraintException):
     pass
 
-def constraint_handler(message: str):
+def constraint_handler(message: str, constraint: Constraint, logic_row: LogicRow):
     raise MyConstraintException("Custom constraint_handler for: " + message)
 
 
