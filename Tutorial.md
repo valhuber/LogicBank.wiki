@@ -123,15 +123,39 @@ Re-run the test; it should now fail with a constraint exception.
 This completes our simple example.  It has illustrated some
 key concepts of logic, as described below.
 
-## Rule Reuse
+## Time to Market, Agility
 
-We might have designed the ```sum``` rule to address
-_adding_ orders.  But, like a spreadsheet, it also addresses
+In this [more complex example](Check-Credit), observe that
+
+     5 rules represent the same logic as 200 lines of code
+
+This is because rules are [declarative](Declarative), providing
+
+* **Automatic Reuse:** we might have designed the ```sum``` rule to address
+_adding_ orders.  But, like a spreadsheet, they are reused to address
 deleting orders, updating Order Amounts, etc.
+  
+  
+* **Automatic Ordering:** rule execution is automatically ordered by dependencies,
+eliminating the maintenance headache of where to introduce new logic
+  so that it is always called, in the proper order
+  
+  
+## Complexity Handling
 
-This is because, unlike sql statements that perform an action and
-are done, rules are end-conditions that apply to _all_ future transactions
-to _all_ rows.  In other words, rules are [declarative, as described here](Declarative).
+In this simple example, the ```sum``` rule changes leads (_chains_) to
+the execution of the ```constraint``` rule.  You will typically have more rules that
+fire on a transaction, where the chaining simplifies complex transaction logic.
+
+You can explore [more complex examples here](Examples).
+  
+## Extensibility
+
+In this example, our logic was strictly spreadsheet-like rules.  You will
+typically need to extend rules with Python code, as illustrated in
+[extensibility, here](Rule-Extensibility).
+
+Just as with regular Python, you can set breakpoints, perform logging, etc.
 
 ## Scalability
 
@@ -146,21 +170,3 @@ existing Balance with a 1 row _adjustment_ update - __not__ an expensive
 there is no change to the summed field, the qualification, or the foreign key.
   
 You can explore [scalability, here](home#scalability-automatic-pruning-and-optimization).
-
-
-## Complexity Handling
-
-In this simple example, the ```sum``` rule changes leads (_chains_) to
-the execution of the ```constraint``` rule.  You will typically have more rules that
-fire on a transaction, where the chaining simplifies complex transaction logic.
-
-You can explore [more complex examples here](Examples).
-
-
-## Extensibility
-
-In this example, our logic was strictly spreadsheet-like rules.  You will
-typically need to extend rules with Python code, as illustrated in
-[extensibility, here](Rule-Extensibility).
-
-Just as with regular Python, you can set breakpoints, perform logging, etc.
