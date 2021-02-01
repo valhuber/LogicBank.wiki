@@ -28,7 +28,7 @@ These requirements required over 200 lines of legacy code (not counting shareabl
 * 90 in `examples/nw/logic/legacy/order_detail_code.py` for OrderDetail code ([code here](../blob/main/examples/nw/logic/legacy/order_detail_code.py))
 * 27 in `examples/nw/logic/legacy/customer_code.py` for OrderDetail code ([code here](../blob/main/examples/nw/logic/legacy/customer_code.py))
 
-To facilitate comparison, the legacy code is strictly focused on the 5 rules above:
+To facilitate comparison, the legacy code is strictly focused on the 5 requirements above:
 
 * The by-hand code **does not** address the cascade of ShippedDate into OrderDetails,
 nor its adjustment to Products.
