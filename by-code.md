@@ -5,6 +5,8 @@ manual legacy code.  Contrast first
 require the 200 lines of code 
 described here.
 
+<figure><img src="../raw/main/images/overview/rules-vs-code.png"></figure>
+
 > For a conceptual background, see [Declarative](Declarative)
 
 ## Logic Specifications (recap)
