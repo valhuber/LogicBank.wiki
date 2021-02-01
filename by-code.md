@@ -9,25 +9,6 @@ described here.
 
 > For a conceptual background, see [Declarative](Declarative)
 
-## Logic Specifications (recap)
-The logic requirements can be summarized in the
-following rule-based specification:
-```python
-Rule.constraint(validate=Customer,
-                as_condition=lambda row: row.Balance <= row.CreditLimit,
-                error_msg="balance ({row.Balance}) exceeds credit ({row.CreditLimit})")
-Rule.sum(derive=Customer.Balance,
-         as_sum_of=Order.AmountTotal,
-         where=lambda row: row.ShippedDate is None)
-
-Rule.sum(derive=Order.AmountTotal,
-         as_sum_of=OrderDetail.Amount)
-
-Rule.formula(derive=OrderDetail.Amount,
-             as_expression=lambda row: row.UnitPrice * row.Quantity)
-Rule.copy(derive=OrderDetail.UnitPrice,
-          from_parent=Product.UnitPrice)
-```
 
 The specification addresses around a
 dozen transactions.  Here we look at:
@@ -38,7 +19,7 @@ and rollup to AmountTotal / Balance to check CreditLimit
 * **Ship / Unship an Order (Adjust Balance) -** when an Order's DateShippped
 is changed, adjust the Customers balance
 
-## Legacy code
+# Legacy code
 These requirements required over 200 lines of legacy code (not counting shareable logic in utils):
 * 45 in `examples/nw/logic/legacy/setup.py` to set up listeners ([code here](../blob/main/examples/nw/logic/legacy/setup.py))
 * 90 in `examples/nw/logic/legacy/order_code.py` for Order code ([code here](../blob/main/examples/nw/logic/legacy/order_code.py))
@@ -102,3 +83,23 @@ Observe the service to get an old_row, so you can code
 things like `if a_row.ShippedDate != an_old_row.ShippedDate:`
 Flow is as described above, reaching `nw_logic/order_logic.py`
 Note the call to `logic_engine/util.get_old_row`.
+
+# By Logic
+The logic "cocktail napkin" requirements are implemented with the
+following rule-based specification:
+```python
+Rule.constraint(validate=Customer,
+                as_condition=lambda row: row.Balance <= row.CreditLimit,
+                error_msg="balance ({row.Balance}) exceeds credit ({row.CreditLimit})")
+Rule.sum(derive=Customer.Balance,
+         as_sum_of=Order.AmountTotal,
+         where=lambda row: row.ShippedDate is None)
+
+Rule.sum(derive=Order.AmountTotal,
+         as_sum_of=OrderDetail.Amount)
+
+Rule.formula(derive=OrderDetail.Amount,
+             as_expression=lambda row: row.UnitPrice * row.Quantity)
+Rule.copy(derive=OrderDetail.UnitPrice,
+          from_parent=Product.UnitPrice)
+```
