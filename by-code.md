@@ -1,6 +1,10 @@
-This page contrasts a conventional approach to building logic by
-manual legacy code (200 lines of code, below),
-vs. the same requirements solved with declarative logic (5 rules, at end).
+This page contrasts
+
+* a conventional approach to building logic by
+manual legacy code (200 lines of code, below), vs. 
+
+* the same requirements solved with declarative logic (5 rules, at end)
+
 We begin with the requirements, shown below as a "cocktail napkin spec".
 
 <figure><img src="../raw/main/images/overview/rules-vs-code.png"></figure>
