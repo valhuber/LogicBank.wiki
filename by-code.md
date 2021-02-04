@@ -87,6 +87,9 @@ Flow is as described above, reaching `nw_logic/order_logic.py`
 Note the call to `logic_engine/util.get_old_row`.
 
 # By Logic
+
+<figure><img src="../raw/main/images/overview/cocktail-logic-bank.png"></figure>
+
 The logic "cocktail napkin" requirements are implemented with the
 following rule-based specification:
 ```python
