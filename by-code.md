@@ -1,19 +1,11 @@
-This page contrasts
+This page contrasts the same requirements implemented by:
 
-* a conventional approach to building logic by
-manual legacy code (200 lines of code, below), vs. 
+* declarative logic (5 rules)
 
-* the same requirements solved with declarative logic (5 rules, at end)
+* a conventional procedural approach (200 lines of legacy code)
 
-We begin with the requirements, shown below as a "cocktail napkin spec".
-
-<figure><img src="../raw/main/images/overview/rules-vs-code.png"></figure>
-
-> For a conceptual background, see [Declarative](Declarative)
-
-
-The specification addresses around a
-dozen transactions.  Here we look at:
+The specification addresses around a dozen transactions.
+Let's focus on just two:
 
 * **Add Order (Check Credit) -** enter an order/orderdetails,
 and rollup to AmountTotal / Balance to check CreditLimit
@@ -21,7 +13,18 @@ and rollup to AmountTotal / Balance to check CreditLimit
 * **Ship / Unship an Order (Adjust Balance) -** when an Order's DateShippped
 is changed, adjust the Customers balance
 
+# By Logic
+The logic "cocktail napkin" requirements are implemented with the
+following rule-based specification:
+
+<figure><img src="../raw/main/images/overview/cocktail-logic-bank.png"></figure>
+
+
 # Legacy code
+We begin with the requirements, shown below as a "cocktail napkin spec".
+
+<figure><img src="../raw/main/images/overview/rules-vs-code.png"></figure>
+
 These requirements required over 200 lines of legacy code (not counting shareable logic in utils):
 * 45 in `examples/nw/logic/legacy/setup.py` to set up listeners ([code here](../blob/main/examples/nw/logic/legacy/setup.py))
 * 90 in `examples/nw/logic/legacy/order_code.py` for Order code ([code here](../blob/main/examples/nw/logic/legacy/order_code.py))
@@ -86,25 +89,20 @@ things like `if a_row.ShippedDate != an_old_row.ShippedDate:`
 Flow is as described above, reaching `nw_logic/order_logic.py`
 Note the call to `logic_engine/util.get_old_row`.
 
-# By Logic
+# Why is the Difference So Large?
+In a declarative approach, the following are **automated:**
 
-<figure><img src="../raw/main/images/overview/cocktail-logic-bank.png"></figure>
+* **Re-use -** like a spreadsheet, the rules are automatically applied to
+different operations (insert, update, delete)
 
-The logic "cocktail napkin" requirements are implemented with the
-following rule-based specification:
-```python
-Rule.constraint(validate=Customer,
-                as_condition=lambda row: row.Balance <= row.CreditLimit,
-                error_msg="balance ({row.Balance}) exceeds credit ({row.CreditLimit})")
-Rule.sum(derive=Customer.Balance,
-         as_sum_of=Order.AmountTotal,
-         where=lambda row: row.ShippedDate is None)
-
-Rule.sum(derive=Order.AmountTotal,
-         as_sum_of=OrderDetail.Amount)
-
-Rule.formula(derive=OrderDetail.Amount,
-             as_expression=lambda row: row.UnitPrice * row.Quantity)
-Rule.copy(derive=OrderDetail.UnitPrice,
-          from_parent=Product.UnitPrice)
-```
+* **Dependency Management -** it requires a good deal of manual code
+to check for ```what attributes are changed,``` to prune the paths that
+  require SQL commands
+  
+* **Persistence -** manual code is required to issue sql commands to
+read and iterate through data
+  
+The declarative approach is not only more concise,
+it ensures higher quality, and is easier to maintain
+ 
+> For more information, see [Declarative.](Declarative)
