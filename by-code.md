@@ -19,7 +19,7 @@ following 5 rules (which note exactly match the requirements):
 
 <figure><img src="../raw/main/images/overview/cocktail-logic-bank.png"></figure>
 
-For more information, and the data model, [see Check Credit.](Check-Credit)
+For more information, including the data model, [see Check Credit.](Check-Credit)
 
 # Legacy code
 We begin with the requirements, shown below as a "cocktail napkin spec".
