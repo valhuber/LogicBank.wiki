@@ -23,15 +23,14 @@ following 5 rules (which note exactly match the requirements):
 
 
 # Legacy code
-We begin with the requirements, shown below as a "cocktail napkin spec".
-
-<figure><img src="../raw/main/images/overview/rules-vs-code.png"></figure>
-
-These requirements required over 200 lines of legacy code (not counting shareable logic in utils):
+The same "cocktail napkin spec" requires over 200 lines of legacy code (not counting shareable logic in utils):
 * 45 in `examples/nw/logic/legacy/setup.py` to set up listeners ([code here](../blob/main/examples/nw/logic/legacy/setup.py))
 * 90 in `examples/nw/logic/legacy/order_code.py` for Order code ([code here](../blob/main/examples/nw/logic/legacy/order_code.py))
 * 90 in `examples/nw/logic/legacy/order_detail_code.py` for OrderDetail code ([code here](../blob/main/examples/nw/logic/legacy/order_detail_code.py))
 * 27 in `examples/nw/logic/legacy/customer_code.py` for OrderDetail code ([code here](../blob/main/examples/nw/logic/legacy/customer_code.py))
+
+<figure><img src="../raw/main/images/overview/rules-vs-code.png"></figure>
+
 
 To facilitate comparison, the legacy code is strictly focused on the 5 requirements above:
 
