@@ -13,13 +13,14 @@ and rollup to AmountTotal / Balance to check CreditLimit
 * **Ship / Unship an Order (Adjust Balance) -** when an Order's DateShippped
 is changed, adjust the Customers balance
 
+For more information, including the data model, [see Check Credit.](Check-Credit)
+
 # By Logic
 The logic "cocktail napkin" requirements are implemented with the
 following 5 rules (which note exactly match the requirements):
 
 <figure><img src="../raw/main/images/overview/cocktail-logic-bank.png"></figure>
 
-For more information, including the data model, [see Check Credit.](Check-Credit)
 
 # Legacy code
 We begin with the requirements, shown below as a "cocktail napkin spec".
