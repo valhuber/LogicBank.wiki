@@ -15,10 +15,11 @@ is changed, adjust the Customers balance
 
 # By Logic
 The logic "cocktail napkin" requirements are implemented with the
-following rule-based specification:
+following 5 rules (which note exactly match the requirements):
 
 <figure><img src="../raw/main/images/overview/cocktail-logic-bank.png"></figure>
 
+For more information, and the data model, [see Check Credit.](Check-Credit)
 
 # Legacy code
 We begin with the requirements, shown below as a "cocktail napkin spec".
