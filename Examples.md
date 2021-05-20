@@ -1,3 +1,5 @@
+> **Coming from ApiLogicServer?** you must first install the LogicBank project to run these examples
+
 The best way to learn Logic Bank:
 
 1. Review the [Overview](Home) and [Managing Rules](Managing-Rules)
