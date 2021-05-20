@@ -7,7 +7,7 @@ for a conceptual background
 
 1. Next, work through the
 [Tutorial](https://github.com/valhuber/LogicBankTutorial#readme)
-to familarize yourself with basic operations
+to familiarize yourself with basic operations
 
 1. Then, review the examples below:
 
