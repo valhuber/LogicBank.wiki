@@ -1,11 +1,13 @@
 The best way to learn Logic Bank:
 
+>>> **Coming from ApiLogicServer?** you must first [install the LogicBank](https://github.com/valhuber/LogicBank#installation) project to run these examples
+
 1. Review the [Overview](Home) and [Managing Rules](Managing-Rules)
 for a conceptual background
 
 1. Next, work through the
 [Tutorial](https://github.com/valhuber/LogicBankTutorial#readme)
-to familarize yourself with basic operations
+to familiarize yourself with basic operations
 
 1. Then, review the examples below:
 
