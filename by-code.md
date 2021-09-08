@@ -1,3 +1,5 @@
+# Contrast Rules vs. Code
+
 This page contrasts the same requirements implemented by:
 
 * declarative logic (5 rules)
