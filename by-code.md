@@ -1,3 +1,5 @@
+# Contrast Rules vs. Code
+
 This page contrasts the same requirements implemented by:
 
 * declarative logic (5 rules)
@@ -15,7 +17,7 @@ is changed, adjust the Customers balance
 
 For more information, including the data model, [see Check Credit.](Check-Credit)
 
-# By Logic
+# By Rules
 The logic "cocktail napkin" requirements are implemented with the
 following 5 rules (which note exactly match the requirements):
 
