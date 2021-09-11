@@ -1,6 +1,7 @@
-This project is a complement to [logicbank](https://github.com/valhuber/logicbank),
-which explains the concepts of rules, as well being used for 
-development of `logicbank`.
+The easiest way to configure Logic Bank
+is to use [ApiLogicCreator](https://github.com/valhuber/ApiLogicServer#readme).
+This page shows the underlying details if you
+want to use Logic Bank with an existing project.
 
 Here we focus on the practicalities of installation and configuration,
 with 2 (unrelated) samples:
@@ -184,95 +185,6 @@ else:
     # ... conventional after_flush listeners (to see rules/code contrast)
 ```
 
-## FAB Quick Start
-[Python Flask Application Builder (fab)](https://flask-appbuilder.readthedocs.io/en/latest/)
-creates "basic" applications for database crud operations quickly,
-with minimal coding.  Typical fab pages can look like this:
-
-1. __Multi-page:__ apps include 1 page per table
-1. __Multi-table:__ pages include `related_views` for each related child table, and join in parent data
-1. __Favorite field first:__ first-displayed field is "name", or _contains_ "name" (configurable)
-1. __Predictive joins:__ favorite field of each parent is shown (product _name_ - not the foreign key `product_id_`)
-1. __Ids last:__ such boring fields are not shown on lists, and at the end on other pages
-
-<figure><img src="../raw/master/images/fab.png" width="800"></figure>
-
-***
-
-
-#### 1 - Create Empty fab Project
-Create a default empty FAB app:
-```
-# cd to nw folder
-(venv)$ flask fab create-app
-```
-You will then be prompted for the project name and your db engine type.  When prompted:
-* Use the default engine
-* Name the project `nw_app`
-
-You should see a structure as shown in the screen shot in the next section.
-
-We now have a well-formed empty project.  We now need to acquire and __configure a database__, set up SQLAlchemy ORM __`models.py`__, and define our pages with __`views.py`__.
-
-#### 2 - Configure Database
-Update your `examples/nw/basic_web_app/config.py` file to denote this database name (illustrated below).
-Your project will look something like this:
-
-<figure><img src="images/examples/nw/nw-setup.png" width="700"><figcaption>Project Structure</figcaption></figure>
-
-##### Key FAB inputs can become tedious: `models.py` and `views.py`
-FAB requires that we edit __2 key files__ to make our "empty" project interact with the database.  These can get __tedious,__ due to per-page code required for _each_ table / page.  For more information, [see here](https://github.com/valhuber/fab-quick-start/wiki/Tedious-per-page-code).
-
-The following sections show how to __use generators to avoid the tedious hand creation__ of the `views.py` and the `models.py` files.
-
-#### 3 - Create `models.py`
-We have already created our `models.py` file.
-However, it has not been been discovered how to use it,
-so copy the `models.py` to your `examples/nw/app` folder.
-
-#### 4 - Define `views.py`
-Finally, we need to define some pages.  That's also a bit of work to do that by hand, so let's use __fab-quick-start__
-to create the `views.py` file from the `app/models.py` file (__hit enter__ to accept defaults when prompted):
-
-```
-(venv)$ fab-quick-start run --favorites="name description" --non_favorites="id" > app/views.py
-```
-This overwrites your `examples/nw/nw-app/app/views.py` file.  For more information, see the [FAB Quick Start Utility docs](https://github.com/valhuber/fab-quick-start#readme).
-
-#### 5 - Create Admin
-The FAB system can create tables in your database for authenticating and authorizing users (tables such as `ab_user`, `ab_user_role`, etc).  You create these as follows (Username: `admin`, Password: `p`):
-```
-(venv)$ export FLASK_APP=app
-(venv)$ flask fab create-admin
-Username [admin]:
-User first name [admin]:
-User last name [user]:
-Email [admin@fab.org]:
-Password:
-Repeat for confirmation:
-```
-Ignore the error "user already exists", since the admin data was pre-loaded.
-
-You can verify your data and admin data like this (mac/unix only):
-```
-sqlite3 nw.db  # mac only
-> .tables
-> .schema Order
-> select * from ab_user;
-> select * from Territory;
-> .quit
-```
-
-#### 6 - Run `nw` App
-You've now created a app with a dozen pages or so; run it like this:
-```
-(venv)$ # still cd'd to nw-app
-(venv)$ export FLASK_APP=app
-(venv)$ flask run
-```
-Start your browser [here](http://127.0.0.1:5000/).
-
-***
 
 ## Status
 

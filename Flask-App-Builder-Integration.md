@@ -1,3 +1,18 @@
+# See ApiLogicServer
+Flask AppBuilder is based on SQLAlchemy, so is naturally
+integrated with Logic Bank.  There are 2 approaches:
+
+* [ApiLogicServer](https://github.com/valhuber/ApiLogicServer#readme)
+creates an executable, customizable project from
+your database.  It is the most straight-forward
+approach for use Flask AppBuilder.  Please examine
+it for a working example.  
+
+
+* You can also integrate Logic Bank into your existing
+Flask AppBuilder application.  The sections below outline
+some of the key considerations.
+
 ## Update app module
 
 Alter your [`examples/nw/basic_web_app/app/__init__.py`](../blob/main/examples/nw/basic_web_app/app/__init__.py):
