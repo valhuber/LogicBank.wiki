@@ -238,6 +238,8 @@ Python has recently been extended with type support, enabling your IDE to provid
 
 The "Declare Rules" screenshot also illustrates that you can stop in your rule logic (the red dot on line 29), and use your IDE (here, PyCharm) to see variables, step through execution, etc.
 
+> Logging is performed using standard Python logging, with a logger named `logic_logger`.  Use `info` for tracing, and `debug` for additional information (e.g., a declared rules are logged).
+
 In addition, Logic Bank logs all rules that fire, to aid in debugging.  If we run `add_order.py`, we get the following log (see the lower pane in the following screenshot):
 
 *   Each line represents a rule execution, showing row state (old/new values), and the _{reason}_ that caused the update (e.g., client, sum adjustment)
