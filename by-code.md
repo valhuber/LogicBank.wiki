@@ -6,7 +6,7 @@ This page contrasts the same requirements implemented by:
 
 * declarative logic (5 rules)
 
-* a conventional procedural approach (200 lines of legacy code - a factor of **40x**)
+* a conventional procedural approach using Python code (200 lines of legacy code - a factor of **40x**)
 
 The specification addresses around a dozen transactions.
 Let's focus on just two:
