@@ -19,8 +19,7 @@ about 1/3 of applications.
 Some examples are briefly described below.
 
 #### Benefits, over Time Period
-In an unemployment system, benefits are allocated over a period
-of time.  The allocation pattern eliminated _hundreds_ of lines of code
+In an unemployment system, benefits are allocated to a set of time periods.  The allocation pattern eliminated _hundreds_ of lines of code
 that had taken months to develop, was running in minutes instead
 of seconds, and was getting the wrong answer.
 
