@@ -134,3 +134,5 @@ can be used to enforce behaviors such as
 
 1.0.1 - Replace print with logging for listing rules
 
+1.4.0 - Upgrade dependency to SQLAlchemy 4.1 (use 1.0.1 for earlier versions of SQLAlchemy)
+
