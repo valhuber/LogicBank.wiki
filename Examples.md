@@ -1,13 +1,28 @@
+As shown in the Rules Summary, the list of rules is small.  You can learn them in under an hour.
+
+Rules are the "words", and, like writing, their power comes from using them _in combination._. This page summarizes the rules, and illustrates combining them to solve several non-trivial examples.
+
+
+## Rules Summary
+The table shows excerpts only; see the ```nw``` sample for full syntax.
+
+| Rule | Summary   | Example | Notes |
+| :-------------: |:-------------:| :-----:| :-----:|
+| Constraint     | Boolean function must be True<br>else transaction rolled back | ```row.Balance <= row.CreditLimit```<br>```row.Salary >= Decimal('1.20') * old_row.Salary``` | Multi-field<br>```old_row``` |
+| Formula | Function computes column value | row.UnitPrice * row.Quantity<br>row.OrderHeader.ShippedDate | lambda, or function<br>Parent ```(OrderHeader)``` references |
+| Sum | Derive parent-attribute as sum of designated child attribute; optional child qualification | ```Rule.sum(derive=Customer.Balance, as_sum_of=Order.AmountTotal,where=lambda row: row.ShippedDate is None)``` | Parent attribute can be hybrid (virtual)<br>scalable: pruning, adjustment |
+| Count | Derive parent-attribute as count of child rows; optional child qualification | ```Rule.sum(derive=Customer.Balance, as_sum_of=Order.AmountTotal,where=lambda row: row.ShippedDate is None)``` | Parent attribute can be hybrid (virtual)<br>scalable: pruning, adjustment |
+| Copy      | Child value set from Parent     | OrderDetail.ProductPrice = copy(Product.Price) | Unlike formula references, parent changes are not propagated<br>e.g, Order totals for Monday are not affected by a Tuesday price increase |
+| Event      | Python Function    | on insert, call ```congratulate_sales_rep``` | See [Extensibility](Extensibility) for a information on early, row and commit events |
+| Parent Check      | Ensure Parent row exists | Orders must have a Customer | See [Referential Integrity](Referential-Integrity) |
+| Allocation      | Allocate a provider amount to recipients | allocate a payment to outstanding orders | See [Allocation](Sample-Project__Allocation) for an example |
+| Copy Row      | Create child row by copying parent | audit Employee Salary changes to EmployeeAudit | See [Rule Extensibility](Rule-Extensibility) |
+
+# Learning Rules
+
 The best way to learn Logic Bank:
 
->>> **Coming from ApiLogicServer?** you must first [install the LogicBank](https://github.com/valhuber/LogicBank#installation) project to run these examples
-
-1. Review the [Overview](Home) and [Managing Rules](Managing-Rules)
-for a conceptual background
-
-1. Next, work through the
-[Tutorial](https://github.com/valhuber/LogicBankTutorial#readme)
-to familiarize yourself with basic operations
+1. Review the list of rules above
 
 1. Then, review the examples below:
 
