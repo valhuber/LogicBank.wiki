@@ -2,6 +2,7 @@ As shown in the Rules Summary, the list of rules is small.  You can learn them i
 
 Rules are the "words", and, like writing, their power comes from using them _in combination._. This page summarizes the rules, and illustrates combining them to solve several non-trivial examples.
 
+&nbsp;&nbsp;&nbsp;
 
 ## Rules Summary
 The table shows excerpts only; see the ```nw``` sample for full syntax.
@@ -17,6 +18,8 @@ The table shows excerpts only; see the ```nw``` sample for full syntax.
 | Parent Check      | Ensure Parent row exists | Orders must have a Customer | See [Referential Integrity](Referential-Integrity) |
 | Allocation      | Allocate a provider amount to recipients | allocate a payment to outstanding orders | See [Allocation](Sample-Project__Allocation) for an example |
 | Copy Row      | Create child row by copying parent | audit Employee Salary changes to EmployeeAudit | See [Rule Extensibility](Rule-Extensibility) |
+
+&nbsp;&nbsp;&nbsp;
 
 # Learning Rules
 
