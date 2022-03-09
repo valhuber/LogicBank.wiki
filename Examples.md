@@ -17,7 +17,7 @@ The table shows excerpts only; see the ```nw``` sample for full syntax.
 | Event      | Python Function    | on insert, call ```congratulate_sales_rep``` | See [Extensibility](Extensibility) for a information on early, row and commit events |
 | Parent Check      | Ensure Parent row exists | Orders must have a Customer | See [Referential Integrity](Referential-Integrity) |
 | Allocation      | Allocate a provider amount to recipients | allocate a payment to outstanding orders | See [Allocation](Sample-Project__Allocation) for an example |
-| Copy Row      | Create child row by copying parent | audit Employee Salary changes to EmployeeAudit | See [Rule Extensibility](Rule-Extensibility) |
+| Copy Row      | Create child row by copying parent | audit Employee Salary changes to EmployeeAudit | See [Rule-Extensibility](Rule-Extensibility) |
 
 &nbsp;&nbsp;&nbsp;
 
