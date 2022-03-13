@@ -138,3 +138,5 @@ can be used to enforce behaviors such as
 
 1.4.3 - isinstance failing in ApiLogicServer (flask) - see https://github.com/valhuber/LogicBank/issues/6
 
+1.5.0 - show rules actually used in transaction
+
