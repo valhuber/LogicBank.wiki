@@ -142,5 +142,5 @@ can be used to enforce behaviors such as
 
 1.5.1 - show rules for failed transactions too
 
-1.5.3 - fix `improper aggregate adjustments on delete <https://github.com/valhuber/LogicBank/issues/8>`
+1.5.3 - fix `improper aggregate adjustments on delete <https://github.com/valhuber/LogicBank/issues/8>`_
 
