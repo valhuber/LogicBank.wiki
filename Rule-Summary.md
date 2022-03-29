@@ -40,3 +40,6 @@ The table shows excerpts only; see the ```nw``` sample for full syntax.
 | Allocation      | Allocate a provider amount to recipients | allocate a payment to outstanding orders | See [Allocation](Sample-Project__Allocation) for an example |
 | Copy Row      | Create child row by copying parent | audit Employee Salary changes to EmployeeAudit | See [Rule Extensibility](Rule-Extensibility) |
 
+## Rule Patterns
+
+
