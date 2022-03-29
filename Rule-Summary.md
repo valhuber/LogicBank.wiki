@@ -43,7 +43,7 @@ The table shows excerpts only; see the ```nw``` sample for full syntax.
 ## Rule Patterns
 
 | Pattern | Notes |
-| :-------------: | :-----:|
+| :------------- | :-----|
 | **Chain Up** | parent sums and counts mean that child row changes can ***adjust*** parents
 | **Chain Down** | child copy and parent references mean that parent row changes can ***cascade*** to children
 | **Constrain a Derived Result** | constraints (like _check credit_ may require derived values (like _customer.balance_)
