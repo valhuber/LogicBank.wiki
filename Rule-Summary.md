@@ -44,9 +44,10 @@ The table shows excerpts only; see the ```nw``` sample for full syntax.
 
 | Pattern | Notes |
 | :-------------: | :-----:|
-| Chain Up | notes
-| Chain Down | notes
-| Constrain a Derived Result | notes
-| Auditing | notes
+| **Chain Up** | parent sums and counts mean that child row changes can ***adjust*** parents
+| **Chain Down** | child copy and parent references mean that parent row changes can ***cascade*** to children
+| **Constrain a Derived Result** | constraints (like _check credit_ may require derived values (like _customer.balance_)
+| **Auditing** | Note the Copy Row rule
+| **oldrow** | useful for state transition logic
 
 
