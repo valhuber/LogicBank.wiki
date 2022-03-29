@@ -42,4 +42,11 @@ The table shows excerpts only; see the ```nw``` sample for full syntax.
 
 ## Rule Patterns
 
+| Pattern | Notes |
+| :-------------: | :-----:|
+| Chain Up | notes
+| Chain Down | notes
+| Constrain a Derived Result | notes
+| Auditing | notes
+
 
