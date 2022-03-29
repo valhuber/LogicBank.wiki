@@ -44,10 +44,10 @@ The table shows excerpts only; see the ```nw``` sample for full syntax.
 
 | Pattern | Notes | Example
 | :------------- | :-----| :---- |
-| **Chain Up** | parent sums and counts mean that child row changes can ***adjust*** parents | example
-| **Chain Down** | child copy and parent references mean that parent row changes can ***cascade*** to children | example
-| **Constrain a Derived Result** | constraints (like _check credit_ may require derived values (like _customer.balance_) | example
-| **Auditing** | Note the Copy Row rule | example
-| **oldrow** | useful for state transition logic | example
+| **Chain Up** | parent sums and counts mean that child row changes can ***adjust*** parents | [Derive Balance](https://github.com/valhuber/ApiLogicServer/wiki/Logic:-Tutorial#scenario-bad-order-custom-service)
+| **Chain Down** | child copy and parent references mean that parent row changes can ***cascade*** to children | [Ship Order](https://github.com/valhuber/ApiLogicServer/wiki/Logic:-Tutorial#scenario-set-shipped---adjust-logic-reuse) 
+| **Constrain a Derived Result** | constraints may require derived values | [Balance < creditLimit](https://github.com/valhuber/ApiLogicServer/wiki/Logic:-Tutorial#scenario-bad-order-custom-service)
+| **Auditing** | Note the Copy Row rule | [Salary Audit](https://github.com/valhuber/ApiLogicServer/wiki/Logic:-Tutorial#scenario-audit-salary-change)
+| **oldrow** | useful for state transition logic | [Meaningful Raise](https://github.com/valhuber/ApiLogicServer/wiki/Logic:-Tutorial#scenario-raise-must-be-meaningful)
 
 
