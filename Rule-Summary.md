@@ -48,6 +48,6 @@ The table shows excerpts only; see the ```nw``` sample for full syntax.
 | **Chain Down** | child copy and parent references mean that parent row changes can ***cascade*** to children | [Ship Order](https://github.com/valhuber/ApiLogicServer/wiki/Logic:-Tutorial#scenario-set-shipped---adjust-logic-reuse) 
 | **Constrain a Derived Result** | constraints may require derived values | [Balance < creditLimit](https://github.com/valhuber/ApiLogicServer/wiki/Logic:-Tutorial#scenario-bad-order-custom-service)
 | **Auditing** | Note the Copy Row rule | [Salary Audit](https://github.com/valhuber/ApiLogicServer/wiki/Logic:-Tutorial#scenario-audit-salary-change)
-| **oldrow** | useful for state transition logic | [Meaningful Raise](https://github.com/valhuber/ApiLogicServer/wiki/Logic:-Tutorial#scenario-raise-must-be-meaningful)
+| **old_row** | useful for state transition logic | [Meaningful Raise](https://github.com/valhuber/ApiLogicServer/wiki/Logic:-Tutorial#scenario-raise-must-be-meaningful)
 
 
