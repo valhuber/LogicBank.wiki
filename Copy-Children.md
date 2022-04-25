@@ -87,3 +87,8 @@ Logic Phase:		ROW LOGIC(session=0x10c7ba610) (sqlalchemy before_flush)			 - 2022
 Observe how the `which_children` argument enables you to copy children of children:
 
 <figure><img src="https://github.com/valhuber/ApiLogicServer/wiki/images/behave/clone-project.png?raw=true"></figure>
+
+For this database:
+
+<figure><img src="https://github.com/valhuber/LogicBank/blob/main/examples/copy_children/db/copy_children_db_diagram.png?raw=true"></figure>
+
