@@ -1,3 +1,7 @@
+## API Logic Server Example
+
+The API Logic Server sample app includes a simple (no nesting) example of `copy_children`.
+
 ### Scenario: Clone Existing Order
 &emsp;  Scenario: Clone Existing Order  
 &emsp;&emsp;    Given Shipped Order  
@@ -77,3 +81,9 @@ Logic Phase:		ROW LOGIC(session=0x10c7ba610) (sqlalchemy before_flush)			 - 2022
 
 ```
 </details>
+
+## Clone Project
+
+Observe how the `which_children` argument enables you to copy children of children:
+
+<figure><img src="https://github.com/valhuber/ApiLogicServer/wiki/images/behave/clone-project.png?raw=true"></figure>
