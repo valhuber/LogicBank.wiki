@@ -148,15 +148,16 @@ LogicRow finds the rules for that mapped table from the RuleBank,
 and executes the [rule_type instance](../blob/main/logic_bank/rule_type).
 
 For example, here are `formula_rules`:
+
 ```python
     def formula_rules(self):
-        """ execute un-pruned formulae, in dependency order """
-        self.log_engine("formula_rules")
-        formula_rules = rule_bank_withdraw.rules_of_class(self, Formula)
-        formula_rules.sort(key=lambda formula: formula._exec_order)
-        for each_formula in formula_rules:
-            if not self.is_formula_pruned(each_formula):
-                each_formula.execute(self)
+    """ execute un-pruned formulae, in dependency order """
+    self.log_engine("formula_rules")
+    formula_rules = rule_bank_withdraw.rules_of_class(self, Formula)
+    formula_rules.sort(key=lambda formula: formula._exec_order)
+    for each_formula in formula_rules:
+        if not self._is_formula_pruned(each_formula):
+            each_formula.execute(self)
 
 ```
 ##### Logic Chaining

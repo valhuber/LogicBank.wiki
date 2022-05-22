@@ -196,6 +196,7 @@ other desired global behaviors, such as
 
 We extend the technique above, here in
 [`examples/custom_exceptions/logic/rules_bank.py`](../blob/main/examples/custom_exceptions/logic/rules_bank.py):
+
 ```python
 def handle_all(logic_row: LogicRow):
     row = logic_row.row
@@ -204,10 +205,11 @@ def handle_all(logic_row: LogicRow):
         logic_row.log("early_row_event_all_classes - handle_all sets 'Created_on"'')
 
     if logic_row.nest_level == 0:  # client updates should not alter derivations
-        derived_attributes = logic_row.get_derived_attributes()
+        derived_attributes = logic_row._get_derived_attributes()
         if logic_row.are_attributes_changed(derived_attributes):
             # NOTE: this does not trigger constraint_event registered in activate
             raise ConstraintException("One or more derived attributes are changed")
+
 
 Rule.early_row_event_all_classes(early_row_event_all_classes=handle_all)
 ```
