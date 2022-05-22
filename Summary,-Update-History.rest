@@ -144,3 +144,7 @@ can be used to enforce behaviors such as
 
 1.5.3 - fix `improper aggregate adjustments on delete <https://github.com/valhuber/LogicBank/issues/8>`_
 
+1.7.0 - protect functions in LogicRow, for shorter/better code completion in declaring rules
+
+
+
