@@ -1,7 +1,7 @@
 Background
 ==========
 
-Default Contraint Exception Hanlding
+Default Contraint Exception Handling
 ------------------------------------
 
 By default, Logic Bank raises ```ConstraintExceptions```
