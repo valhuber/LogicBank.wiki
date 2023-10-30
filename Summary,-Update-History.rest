@@ -148,5 +148,7 @@ can be used to enforce behaviors such as
 
 1.7.1 - Rules examples corrections
 
+1.10.0 - Support for insert parent (see API Logic Server for more info)
+
 
 
